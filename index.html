@@ -740,6 +740,136 @@
     }
 
     // =========================================================================
+    // COUNTERFACTUAL GENERATOR ("If you had said [guessed card]...")
+    // Shows players what the original WOULD have looked like with their guess!
+    // =========================================================================
+    const HOUSE_BY_VERB = {
+      polish: SVG_HOUSE_POLISH,
+      cleanup: SVG_HOUSE_CLEANUP,
+      tighten: SVG_HOUSE_TIGHTEN,
+      sharpen: SVG_HOUSE_SHARPEN,
+      streamline: SVG_HOUSE_STREAMLINE,
+      harden: SVG_HOUSE_HARDEN
+    };
+
+    function getHouseCounterfactual(verbId, targetId) {
+      if (targetId === 'atmosphere' && verbId === 'polish') return SVG_HOUSE_DUSK;
+      if (targetId === 'materials' && verbId === 'polish') return SVG_HOUSE_CRAFT;
+      if (targetId === 'materials' && verbId === 'harden') return SVG_HOUSE_HARDEN;
+      if (targetId === 'proportions' && verbId === 'cleanup') return SVG_HOUSE_PROPORTIONS;
+      if (targetId === 'proportions' && verbId === 'tighten') return SVG_HOUSE_TIGHTEN;
+      return HOUSE_BY_VERB[verbId] || SVG_HOUSE_CLEANUP;
+    }
+
+    function compactQuote(text) {
+      return `<div class="p-3.5 text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${text}</div>`;
+    }
+
+    const TEXT_ALT = {
+      'w1-cleanup': {
+        polish: '“Today I embarked on a curated culinary excursion to acquire artisanal milk, bread, and eggs, inadvertently overlooking butter.”',
+        tighten: '“Bought milk, bread, and eggs today. Forgot butter.”',
+        sharpen: '“Three staples in the bag — milk, bread, eggs. One mission failed: butter.”',
+        streamline: '“Bought: milk, bread, eggs. Still needed: butter.”',
+        harden: '“Purchased milk, bread, and eggs today; butter was missed and needs a backup run before dinner.”'
+      },
+      'w1-polish': {
+        cleanup: '“I went to the shops today and picked up groceries for dinner.” (Already clean — barely changes.)',
+        tighten: '“Picked up dinner groceries.”',
+        sharpen: '“Dinner’s locked in — fresh groceries on the counter.”',
+        streamline: '“Done: dinner groceries picked up.”',
+        harden: '“Picked up dinner groceries; check the pantry for oil and salt before starting to cook.”'
+      },
+      'w1-tighten': {
+        polish: '“I am delighted to reach out and warmly inquire whether your schedule might graciously accommodate a brief collaborative sync tomorrow.”',
+        cleanup: '“I just wanted to reach out and check in to see if you have any free time to meet tomorrow.”',
+        sharpen: '“Let’s grab 15 minutes tomorrow to lock this down.”',
+        streamline: '“1. Pick a time tomorrow. 2. I’ll send the calendar invite.”',
+        harden: '“Can we meet tomorrow between 10 AM and 3 PM? If not, send two backup slots so we don’t slip Friday.”'
+      },
+      'w1-sharpen': {
+        polish: '“Experience our exquisitely engineered footwear, seamlessly crafted to elevate your daily running journey in supreme comfort.”',
+        cleanup: '“Our new running shoe is comfortable and can help you run faster than before.”',
+        tighten: '“A comfortable shoe built to help you run faster.”',
+        streamline: '“Lace up, step out, run faster.”',
+        harden: '“Tested over 500 road miles with a 60-day wear guarantee — return them used if they don’t cut your time.”'
+      },
+      'w1-streamline': {
+        polish: '“To seamlessly initiate your badge renewal journey, kindly liaise with Sarah to gracefully complete our official verification dossier.”',
+        cleanup: '“To reset your badge, email Sarah first, wait for her form, print and sign it, scan it back, and drop it at reception.”',
+        tighten: '“Email Sarah for the badge form, sign and scan it, then drop it at reception.”',
+        sharpen: '“Get Sarah’s form signed before noon — or you’re locked out of the building.”',
+        harden: '“Email Sarah for the form (allow 24h). If Sarah is out, request a 48-hour temp pass at Security.”'
+      },
+      'w1-harden': {
+        polish: '“We are thrilled to lovingly prepare your upcoming shipment next week and remain joyfully at your service.”',
+        cleanup: '“We’ll try to ship your package next week. If anything goes wrong, please let us know.”',
+        tighten: '“Ships next week. Message us if there’s an issue.”',
+        sharpen: '“Ships Monday — zero excuses.”',
+        streamline: '“1. Ships next week. 2. Track via email. 3. Tap Help if needed.”'
+      },
+      'l2a-3': {
+        polish: '“I am delighted to share a brief update confirming that our collaborative draft has been seamlessly brought to completion.”',
+        cleanup: '“I wanted to drop you a quick note today to let you know that I finished the draft.”',
+        sharpen: '“Draft’s done. Ready for your red pen.”',
+        streamline: '“Done: draft ready for review.”',
+        harden: '“The v1 draft is complete and saved in Drive — send comments by Thursday 3 PM so we stay on schedule.”'
+      },
+      'l2a-4': {
+        polish: '“Our dedicated support concierge takes immense pride in delivering wonderfully prompt, heartfelt assistance whenever you reach out.”',
+        cleanup: '“Our support team usually gets back quickly whenever customers have an issue.”',
+        tighten: '“Our support team replies quickly to issues.”',
+        streamline: '“Open chat → reach a human right away.”',
+        harden: '“Replies under 15 minutes during business hours; urgent outages page an on-call engineer 24/7 with automatic status updates.”'
+      },
+      'l2a-5': {
+        polish: '“Effortlessly welcome valued collaborators by gracefully curating a shared sanctuary and extending a bespoke invitation.”',
+        cleanup: '“To invite a guest, create a folder, set its privacy to shared, copy the link, email it to them, and approve their request.”',
+        tighten: '“Create a shared folder, email the link, and approve their request.”',
+        sharpen: '“Stop juggling folder permissions — invite guests in seconds.”',
+        harden: '“Guest invites expire in 48 hours, default to view-only, and can be revoked instantly from Folder Settings.”'
+      },
+      'l2b-3': {
+        polish: '“Discover a delightfully harmonious scheduling sanctuary crafted to effortlessly elevate your team’s weekly collaboration.”',
+        cleanup: '“We think our calendar helps teams stay organized and save time each week.”',
+        tighten: '“A calendar that keeps teams organized and saves time.”',
+        streamline: '“1. Connect calendar. 2. Auto-block focus hours.”',
+        harden: '“Syncs two-way with Google and Outlook with conflict detection — never double-books a protected focus block.”'
+      },
+      'l2b-4': {
+        polish: '“Rest effortlessly knowing your treasured creations are gracefully safeguarded in our seamless cloud sanctuary.”',
+        cleanup: '“Your files are saved automatically and should always be there when you come back.”',
+        tighten: '“Your files save automatically.”',
+        sharpen: '“Never lose a paragraph again.”',
+        streamline: '“Just write — saving happens automatically in the background.”'
+      },
+      'l2b-5': {
+        polish: '“An enchanting nocturnal deluge cascaded softly beneath the luminous, quivering amber glow of timeless streetlamps.”',
+        tighten: '“Dark, cold, rainy night. Flickering streetlamps.”',
+        sharpen: '“Cold rain lashed the street under dying lamps.”',
+        streamline: '“Dark, cold, rainy — streetlamps flickering.”',
+        harden: '“It was dark, rainy, and below freezing; two flickering streetlamps left the crosswalk hard to see.”'
+      },
+      'l2b-6': {
+        polish: '“Before embarking on your refreshed experience, kindly ensure seamless Wi-Fi connectivity and gracefully rejuvenate your device.”',
+        cleanup: '“Before starting, check that you’re on Wi-Fi, then log out, close the app, restart your phone, log back in, and refresh the feed.”',
+        tighten: '“Check Wi-Fi, restart the app and phone, log back in, and refresh.”',
+        sharpen: '“Feed stuck? Don’t waste 5 minutes rebooting — fix it fast.”',
+        harden: '“Check Wi-Fi first. If refreshing fails after 30 seconds, force-quit without logging out so unsynced drafts aren’t lost.”'
+      }
+    };
+
+    function getCounterfactualHtml(encounter, pickedVerbId, pickedTargetId) {
+      const isHouse = encounter.beforeHtml === SVG_HOUSE_ROUGH;
+      if (isHouse) {
+        return getHouseCounterfactual(pickedVerbId, pickedTargetId);
+      }
+      const alt = TEXT_ALT[encounter.id] && TEXT_ALT[encounter.id][pickedVerbId];
+      if (alt) return compactQuote(alt);
+      return compactQuote(`With “${getVerb(pickedVerbId).name}”, the focus would have shifted to a completely different edit.`);
+    }
+
+    // =========================================================================
     // LEVEL 1 ENCOUNTERS (Single Verb)
     // =========================================================================
     const LEVEL1_ENCOUNTERS = [
@@ -1483,9 +1613,39 @@
       revealGrid.innerHTML = handEncounters.map((e, idx) => {
         const actualVerb = getVerb(e.verb);
         const pickedVerb = getVerb(playedVerbs[idx]);
+        const isHouse = e.beforeHtml === SVG_HOUSE_ROUGH;
 
         if (!isFusionFloor) {
           const ok = pickedVerb.id === actualVerb.id;
+          const counterfactual = !ok ? getCounterfactualHtml(e, pickedVerb.id, null) : '';
+          const bodyHtml = ok
+            ? `<div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>`
+            : isHouse
+              ? `
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="space-y-1 min-w-0">
+                    <div class="text-xs font-semibold text-[var(--success)] px-0.5">&#10003; Actual (“${actualVerb.name}”)</div>
+                    <div class="rounded-lg overflow-hidden border border-[var(--success)]">${e.afterHtml}</div>
+                  </div>
+                  <div class="space-y-1 min-w-0">
+                    <div class="text-xs font-medium text-[var(--warning)] px-0.5">If “${pickedVerb.name}”</div>
+                    <div class="rounded-lg overflow-hidden border border-dashed border-[var(--warning)] opacity-90">${counterfactual}</div>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="space-y-2.5">
+                  <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40">
+                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--success)]">&#10003; Actual (“${actualVerb.name}”)</div>
+                    ${e.afterHtml.replace('p-7 sm:p-9', 'px-3.5 pb-3 pt-1').replace('text-lg sm:text-xl', 'text-xs sm:text-sm').replace('text-lg leading-snug', 'text-xs sm:text-sm leading-snug')}
+                  </div>
+                  <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30">
+                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--warning)]">If you had said “${pickedVerb.name}”:</div>
+                    ${counterfactual}
+                  </div>
+                </div>
+              `;
+
           return `
             <article style="animation-delay: ${idx * 110}ms;"
               class="flip-3d arena-panel rounded-2xl p-4 flex flex-col gap-3 min-w-0 ${ok ? 'ring-1 ring-[var(--success)]' : 'ring-1 ring-[var(--error)]'}">
@@ -1496,10 +1656,10 @@
                 </div>
                 ${ok
                   ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--success)] text-[var(--success)] shrink-0">&#10003; +100</span>`
-                  : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--error)] text-[var(--error)] shrink-0">Played: ${pickedVerb.name}</span>`
+                  : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--error)] text-[var(--error)] shrink-0">You picked: ${pickedVerb.name}</span>`
                 }
               </header>
-              <div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>
+              ${bodyHtml}
               <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${e.why}</p>
             </article>
           `;
@@ -1518,6 +1678,37 @@
             ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--warning)] text-[var(--warning)] shrink-0">&#189; +75</span>`
             : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--error)] text-[var(--error)] shrink-0">Missed</span>`;
 
+        const counterfactualL2 = !exact && !vOk ? getCounterfactualHtml(e, pickedVerb.id, pickedTarget.id) : (!exact && isHouse ? getCounterfactualHtml(e, pickedVerb.id, pickedTarget.id) : '');
+        const bodyL2 = exact
+          ? `<div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>`
+          : (isHouse && counterfactualL2)
+            ? `
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="space-y-1 min-w-0">
+                  <div class="text-xs font-semibold text-[var(--success)] px-0.5">&#10003; Actual</div>
+                  <div class="rounded-lg overflow-hidden border border-[var(--success)]">${e.afterHtml}</div>
+                </div>
+                <div class="space-y-1 min-w-0">
+                  <div class="text-xs font-medium text-[var(--warning)] px-0.5 truncate">If ${pickedVerb.name} &times; ${pickedTarget.name}</div>
+                  <div class="rounded-lg overflow-hidden border border-dashed border-[var(--warning)] opacity-90">${counterfactualL2}</div>
+                </div>
+              </div>
+            `
+            : (!vOk && counterfactualL2)
+              ? `
+                <div class="space-y-2.5">
+                  <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40">
+                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--success)]">&#10003; Actual (${actualVerb.name} &times; ${actualTarget.name})</div>
+                    ${e.afterHtml.replace('p-7 sm:p-9', 'px-3.5 pb-3 pt-1').replace('text-lg sm:text-xl', 'text-xs sm:text-sm').replace('text-lg leading-snug', 'text-xs sm:text-sm leading-snug')}
+                  </div>
+                  <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30">
+                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--warning)]">If you had said “${pickedVerb.name}”:</div>
+                    ${counterfactualL2}
+                  </div>
+                </div>
+              `
+              : `<div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>`;
+
         return `
           <article style="animation-delay: ${idx * 110}ms;"
             class="flip-3d arena-panel rounded-2xl p-4 flex flex-col gap-3 min-w-0 ${ringCls}">
@@ -1529,7 +1720,7 @@
               </div>
               ${pillHtml}
             </header>
-            <div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>
+            ${bodyL2}
             <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${e.why}</p>
           </article>
         `;
