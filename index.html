@@ -11380,12 +11380,48 @@ const airLight=`
 // keep their individual eye-space distances through the depth-of-field passes.
 const windowFS=`
   uniform sampler2D photo;
-  uniform float time, lamp, flash, storey, carLight;
+  uniform float time, lamp, flash, storey, carLight, idle, heat;
+  uniform vec2 railHead;
   uniform vec3 weather;
   varying vec3 world,film;
   varying float depth;
   ${airLight}
   float sq(float x){return x*x;}
+  float penumbra(vec2 p,vec2 a,vec2 b,float width,float spread){
+    vec2 v=b-a;
+    vec2 delta=p-a-v*clamp(dot(p-a,v)/dot(v,v),0.,1.);
+    return 1.-smoothstep(width,width+spread,length(delta));
+  }
+  // Someone passes the next basement window out of sight. The diffuse
+  // shadow wraps from the brickwork down over the raking light on the flags.
+  float passageShade(vec2 tex){
+    float cycle=mod(idle+20.,23.);
+    if(cycle>=3.6)return 0.;
+    vec2 p=vec2(tex.x*1964.,(1.-tex.y)*801.);
+    if(p.x<453.||p.x>646.||p.y<372.||p.y>678.)return 0.;
+    float reverseSide=mod(floor((idle+20.)/23.),2.)*2.-1.;
+    float stride=cycle*5.69;
+    float floorDist=max(0.,p.y-(607.-.21*(p.x-453.)));
+    p.x+=floorDist*.71;
+    p.y-=floorDist*.32;
+    p.x=(p.x-554.)*reverseSide+554.;
+    p.x-=364.+114.*cycle;
+    p.y+=.046*p.x;
+    float bob=2.8*cos(2.*stride),swing=sin(stride);
+    vec2 hips=vec2(0.,551.+bob),collar=vec2(4.,480.+bob);
+    float s=penumbra(p,hips,collar,13.,28.);
+    s=max(s,penumbra(p,collar+vec2(3.,-21.),collar+vec2(6.,-33.),10.,23.));
+    for(int i=0;i<2;i++){
+      float side=i==0?1.:-1.;
+      float lift=max(0.,cos(stride)*side);
+      vec2 knee=vec2(14.*swing*side+12.*lift,589.-8.*lift);
+      vec2 foot=vec2(24.*swing*side,636.-16.*lift);
+      s=max(s,penumbra(p,collar,hips+vec2(-29.*swing*side,-5.),5.,19.));
+      s=max(s,penumbra(p,hips,knee,8.,19.));
+      s=max(s,penumbra(p,knee,foot,6.,16.));
+    }
+    return s*(.32+.25*smoothstep(0.,58.,floorDist))*(1.-smoothstep(636.,655.,p.y));
+  }
   float hash(vec2 n){
     vec3 p=fract(vec3(n.xyx)*vec3(.113,.151,.177));
     p+=dot(p,p.yzx+19.89);
@@ -11460,6 +11496,18 @@ const windowFS=`
       float roughness=clamp(dot(brick-soft,vec3(2.)), -.23,.23);
       float glint=exp(-sq((ray.x+.02*roughness)/.036));
       brick+=pool*glint*carLight*(.078+.23*roughness)*vec3(1.,.597,.271);
+      // Contact, wall occlusion and a broken fire reflection on the flags.
+      vec3 delta=world-vec3(1.282,-.653,-5.50);
+      float base=length(delta.xz);
+      float contact=1.-smoothstep(.286,.545,base);
+      float shadeFoot=exp(-sq((delta.x+.12)/.511)-sq((delta.z+.49)/.94));
+      float floorMask=1.-smoothstep(.08,.27,delta.y);
+      brick*=1.-floorMask*(.57*contact+.29*shadeFoot);
+      brick*=1.-.29*exp(-sq((delta.x-.28)/.51)-sq((delta.y-.63)/.68)-sq((delta.z+.855)/1.04));
+      float reflection=exp(-sq((delta.x+.216+roughness*.12)/.156)-sq((delta.z-.56)/.421));
+      brick+=floorMask*vec3(.182,.058,.016)*reflection*heat*(.92+roughness);
+      float shadow=passageShade(uv);
+      brick*=1.-shadow*vec3(.92,1.,1.04);
       brick+=clerestory(world,time,flash);
       brick*=1.-smoothstep(.979,1.19,st.y)*.8;
       float lens=.338+.296*(1.-exp(-.088*max(0.,depth-2.)));
@@ -11503,7 +11551,20 @@ const windowFS=`
     if(storey>1.5){
       vec2 river=(uv-vec2(.605,.252))*vec2(1.,1.55);
       float water=(1.-smoothstep(.063,.119,length(river)));
-      rgb+=water*(clouds(world.xz*vec2(3.,51.)+vec2(.41*time,1.13*time))-.5)*city*vec3(.45,.31,.28);
+      float ripple=clouds(world.xz*vec2(3.,51.)+vec2(.41*time,1.13*time));
+      rgb+=water*(ripple-.5)*city*vec3(.45,.31,.28);
+      // Only water below the viaduct catches the passing light. Ripples
+      // break the headlamp and the rows of windows into short streaks.
+      float below=railHead.y-uv.y;
+      if(below>.021&&below<.176&&uv.x>.45&&uv.x<.72&&world.z< -26.){
+        float shore=smoothstep(.451,.469,uv.x)*(1.-smoothstep(.535,.555,uv.x-.94*(below-.024)));
+        float depthFade=smoothstep(.021,.04,below)*(1.-smoothstep(.057,.176,below));
+        float d=railHead.x-uv.x+(ripple-.5)*(.008+.096*below);
+        float windows=smoothstep(.002,.016,d)*(1.-smoothstep(.127,.146,d));
+        float train=windows*(.38+.62*sq(cos(157.*d)));
+        vec3 strip=vec3(.92,.716,.383)*exp(-sq(d/.005))+vec3(.34,.164,.051)*train;
+        rgb+=strip*shore*depthFade*(.15+.85*ripple*ripple);
+      }
     }else{
       float sidewalk=1.-smoothstep(.18,.43,uv.y);
       float wave=clouds(world.xz*vec2(12.,33.)+vec2(.13,time*.66));
@@ -11518,11 +11579,80 @@ const windowFS=`
     gl_FragColor=vec4(rgb*edge,focus);
   }`;
 
-// Specular strips follow the viewer. Parts touched by the same light always
-// share its phase, including the moving carriage and its reflection below.
+// View-dependent reflections for the aged iron boiler. The actual window
+// and wall lamp occupy different directions in the reflected hemisphere.
+const boilerFS=`
+  uniform sampler2D photo;
+  uniform float idle,heat,flash,pressure;
+  varying vec3 wp,normalW,local,surface;
+  float sq(float x){return x*x;}
+  float hash(vec3 p){
+    p=fract(p*vec3(.113,.107,.133));
+    p+=dot(p,p.yzx+29.47);return fract((p.x+p.y)*p.z);
+  }
+  float patina(vec3 p){
+    vec3 b=floor(p),d=fract(p);d*=d*(3.-2.*d);
+    vec3 i=vec3(1.,0.,0.),j=i.yxz,h=i.yzx;
+    return mix(mix(mix(hash(b),hash(b+i),d.x),mix(hash(b+j),hash(b+j+i),d.x),d.y),
+      mix(mix(hash(b+h),hash(b+h+i),d.x),mix(hash(b+j+h),hash(b+i+j+h),d.x),d.y),d.z);
+  }
+  void main(){
+    vec3 n=normalize(normalW),v=normalize(cameraPosition-wp);
+    if(dot(v,n)<0.)n=-n;
+    int id=int(surface.x+.5);
+    vec3 p=local;
+    float pits=patina(p*129.);
+    float stain=patina(p*vec3(31.,7.,31.))*.65+patina(p*13.)*.35;
+    float age=stain+.21*(pits-.5);
+    n=normalize(n+.083*vec3(pits-.5,patina(p*87.+7.)-.5,age-.5));
+    vec3 r=reflect(-v,n);
+    vec3 cold=normalize(vec3(-1.49,.93,-1.94)-wp);
+    vec3 warm=normalize(vec3(1.44,.58,-2.68)-wp);
+    vec3 amber=vec3(1.,.632,.314),sky=vec3(.57,.763,.95);
+    float facing=max(0.,dot(n,v));
+    float key=max(0.,dot(n,warm)),fill=max(0.,dot(n,cold));
+    float fres=pow(1.-clamp(facing,0.,1.),3.);
+    float gloss=id==0||id==3||id==8?67.:26.;
+    float a=pow(max(.0,dot(warm,r)),gloss);
+    float b=exp(-sq((r.x-cold.x)/.213)-sq((r.y-cold.y)/.43));
+    float band=exp(-sq((r.y-.055)/.091))*.31+.15*smoothstep(.16,.56,r.y);
+    vec3 base=vec3(.101,.107,.101);
+    if(id==2)base=mix(vec3(.067,.115,.114),vec3(.1,.107,.104),stain);
+    if(id==3)base=vec3(.196,.137,.082);
+    if(id==0)base=vec3(.42,.242,.086);
+    if(id==4)base=mix(vec3(.334,.128,.05),vec3(.063,.197,.153),smoothstep(.54,.72,age));
+    if(id==5)base=vec3(.034,.028,.023);
+    if(id==8)base=mix(vec3(.392,.191,.045),vec3(.582,.458,.274),
+      smoothstep(.713,.719,p.y+.024*pressure+.003*sin(idle*2.)));
+    // Small pits in the paint reveal the dull brown primer under the enamel.
+    float rust=smoothstep(.638,.85,age);
+    base=mix(base,vec3(.24,.115,.049),rust*(id==2?.74:.29));
+    float polish=(id==0||id==3||id==8)?.81:id==5?.092:.37;
+    vec3 ref=textureLod(photo,clamp(vec2(.51+.51*r.x,.51+.41*r.y),.001,.999),3.).rgb;
+    vec3 metallic=amber*a*.91+sky*b*.88+ref*(band+.47*fres+.11);
+    float lip=1.-.54*exp(-sq((p.y-.913)/.019))-.34*exp(-sq((p.y-.275)/.02));
+    vec3 c=base*(vec3(.294)+.61*key*amber+.77*fill*sky+.17*n.y)
+      +metallic*polish*(1.-.64*rust)+sky*fres*.079;
+    c*=lip*(.32+.68*smoothstep(.014,.212,p.y))*surface.y*(.68+.38*pits+.24*stain);
+    float fire=exp(-sq((p.y-.352)/.095)-sq(p.x/.17))*smoothstep(.31,.365,p.z);
+    c+=fire*vec3(.169,.043,.007)*heat;
+    if(id==6){
+      float flame=patina(vec3(p.x*32.,p.y*27.-idle*4.7,idle*1.55));
+      float coal=patina(p*vec3(83.,167.,7.));
+      float bed=1.-smoothstep(.302,.384,p.y+.025*(coal-.5));
+      float hot=clamp(.57*heat+.44*bed+.53*(flame-.5)+.39*(coal-.5)-.29*sq(p.x/.121),0.,1.);
+      c=vec3(1.26*hot,.57*hot*hot,.103*hot*hot*hot);
+    }
+    c+=flash*sky*.27*fill;
+    gl_FragColor=vec4(c,.434);
+  }`;
+
 const machineryFS=`
   uniform vec3 paint[13],weather;
   uniform vec2 lobe[13];
+  #ifdef RAILWAY
+    uniform vec2 limits;
+  #endif
   uniform float storey, lamp, time, flash, carLight, pulse;
   varying vec3 wp,normalW,local,surface;
   ${airLight}
@@ -11532,6 +11662,9 @@ const machineryFS=`
     p+=dot(p,p.yzx+19.867);return fract((p.x+p.y)*p.z);
   }
   void main(){
+    #ifdef RAILWAY
+      if(wp.x<limits.x||wp.x>limits.y)discard;
+    #endif
     int id=int(surface.x+.5);
     vec3 n=normalize(normalW),v=normalize(cameraPosition-wp);
     if(dot(n,v)<0.)n=-n;
@@ -11573,6 +11706,8 @@ const machineryFS=`
         c+=vec3(.53,.313,.14)*pow(max(0.,dot(n,v)),9.);
       }
       if(id==9)c=vec3(1.5,1.13,.69)*(.72+.41*dot(v,n));
+      if(id==3)c=mix(vec3(.145,.166,.037),vec3(.651,.473,.142),
+        .21+.72*max(0.,n.y))*grunge;
       if(id==4)c=vec3(.314,.048,.015)*grunge*(.69+.52*n.y+.35*ndl);
     }else{
       c=c*.59+vec3(.019,.051,.085);
@@ -17033,7 +17168,10 @@ function makeSpaces(T,stage,common){
   const V=T.Vector3, up=[0,1,0], origin=[0,0,0];
   const eye=new V(0,.39,1),inverse=common.reference.value.clone().invert();
   const photo={value:null},carLight={value:1},pulse={value:0};
-  const uniforms={...common,photo,carLight,pulse};
+  const idle={value:0},heat={value:.74},pressure={value:0};
+  const mist=new T.Vector3();
+  const railHead={value:new T.Vector2()};
+  const uniforms={...common,photo,carLight,pulse,idle,heat,pressure,railHead};
   const shell=new T.ShaderMaterial({
     side:T.DoubleSide,uniforms,fragmentShader:windowFS,
     vertexShader:`attribute vec3 mapping;varying vec3 film,world;varying float depth;
@@ -17247,6 +17385,7 @@ function makeSpaces(T,stage,common){
       block(608,555,665,548,677,553,18.7,.85);
       block(685,607,737,592,755,604,13.8,.6);
       block(763,647,813,638,838,649,12.9,.7);
+      block(1217,532,1242,529,1259,536,12.95,.54);
       block(1220,642,1294,633,1322,644,10.8,1.2);
       block(1374,618,1411,616,1441,625,15.6,.84);
       block(1618,499,1653,499,1661,506,17.7,.7);
@@ -17317,7 +17456,7 @@ function makeSpaces(T,stage,common){
         for(const y of [-.609,-.119,.493]){
           upright.rod([x,y,.022],[x,y,.052],.011,1,7);
         }
-          if(i<6){
+        if(i<6){
           for(const direction of [-1,1]){
             const z=.031+direction*.006;
             scissors.rod([x,0,z],[x+s*pitch/2,direction*rise,z],.011,2,6);
@@ -17336,12 +17475,12 @@ function makeSpaces(T,stage,common){
       catchPlate.build(side,'Worn latch');
       leaves.push({side,slats,belts,s});
     }
-    // The bleed outlet is on the gauge's existing brass riser, just clear
-    // of its left edge so a release remains visible from either side.
-    const vapor=steam(root,new V(.891,.254,-.702));
+    const tendBoiler=boiler(root);
+    const motes=windowDust(root);
     const ease=x=>{x=max(0,min(1,x));return x*x*(3-2*x);};
     return (t,dt,still)=>{
-      vapor.value=still?0:min(1.3,common.releaseSteam.value);
+      tendBoiler(t,dt,still);
+      motes.visible=!still;
       sconce.value=.069+.003*sin(t*8.3);
       const phase=t%31;
       const travel=ease((phase-11)/2.83)-ease((phase-15.22)/3.27);
@@ -17360,25 +17499,160 @@ function makeSpaces(T,stage,common){
       }
     };
   }
+  // A compact vertical boiler occupies the existing recess. Its feet, flue,
+  // fittings, hinged grate and pipe runs are a single static triangle batch.
+  function boiler(root){
+    const plant=group(root,'Service boiler');
+    plant.position.set(1.282,-.653,-5.50);plant.rotation.y=-.408;
+    const metal=cabinetShop(T,uniforms);
+    metal.top.fragmentShader=boilerFS;
+    const b=metal.builder(),front=[0,0,1],o=[0,0,0];
+    const {rod,rect,lathe}=b;
+    const shell=2,brass=0,steel=1,bolts=3,copper=4,black=5,ember=6,glass=8;
+    const ring=(y,r,h,id=steel)=>{
+      lathe(o,up,[[y,.95*r,.49],[y+.004,r-.003,.78],[y+.009,r],
+        [y+h-.005,r],[y+h,r-.003],[y+h+.002,.953*r,.42]],id,56);
+    };
+    // Round the bends so the highlight can follow the tube continuously.
+    function pipe(points,r){
+      const path=points.map(p=>new V(...p)),line=[path[0]];
+      for(let i=1;i<path.length-1;i++){
+        const p=path[i],at=v=>v.clone().sub(p).setLength(.052).add(p);
+        const a=at(path[i-1]),c=at(path[i+1]);
+        for(let j=0;j<=8;j++){
+          const t=j/8;
+          line.push(a.clone().lerp(p,t).lerp(p.clone().lerp(c,t),t));
+        }
+      }
+      line.push(path.at(-1));
+      let u=new V(0,1,0);
+      const frames=line.map((p,i)=>{
+        const axis=line[min(line.length-1,i+1)].clone().sub(line[max(0,i-1)]).normalize();
+        const v=axis.clone().cross(u).normalize();
+        u=v.clone().cross(axis);
+        return {p,u,v};
+      });
+      b.grid(line.length,14,copper,(i,j,a)=>{
+        const {p,u,v}=frames[i];
+        return [p.clone().addScaledVector(u,r*cos(a)).addScaledVector(v,r*sin(a)),1];
+      });
+    }
+    // Spun head and skirts, with two rows of unpainted fasteners.
+    lathe(o,up,[[-.058,.32,.21],[.058,.32,.59],[.071,.304,.47],
+      [.12,.298,.79],[.282,.298],[.308,.301],[.321,.302,.71],[.34,.302],
+      [.965,.302],[.991,.299,.88],[1.018,.288],[1.054,.249],[1.076,.188],[1.085,.089],[1.086,.001]],shell,64);
+    ring(.026,.347,.048);ring(.287,.32,.037);ring(.948,.319,.042);
+    ring(.326,.31,.016,brass);ring(.928,.309,.015,brass);
+    for(const y of [.369,.904])for(let j=0;j<14;j++){
+      const a=-1.67+j*.251,at=r=>[r*sin(a),y,r*cos(a)];
+      rod(at(.297),at(.315),.011,bolts,7,.003);
+    }
+    // The flue turns into the masonry behind the shoulder of the arch.
+    lathe(o,up,[[1.064,.146,.3],[1.084,.147],[1.101,.138],[1.113,.104],
+      [1.127,.096,.6],[1.29,.096]],steel,40);
+    const bend=[];
+    for(let j=0;j<=10;j++){
+      const a=PI*.5*j/10;
+      bend.push([0,1.286+.131*sin(a),-.131*(1-cos(a))]);
+    }
+    b.grid(11,24,steel,(i,j,a)=>{
+      const tilt=PI*.5*i/10;
+      return [[.096*cos(a),bend[i][1]+.096*sin(a)*sin(tilt),
+        bend[i][2]+.096*sin(a)*cos(tilt)],.95];
+    });
+    rod(bend[10],[0,1.417,-1.14],.096,steel,28);
+    ring(1.183,.105,.021);ring(1.26,.103,.023);
+    for(const z of [-.161,-.48,-.795])rod([0,1.417,z],[0,1.417,z-.025],.109,steel,24,.003);
+    // Supply enters the wall through a socket, return goes into the flags.
+    pipe([[.272,.42,.04],[.412,.42,.04],[.412,.42,-.111],[.412,-.03,-.111]],.024);
+    pipe([[.272,.725,.04],[.43,.725,.04],[.43,.725,-.09],[.43,1.173,-.09],[.43,1.173,-.42]],.02);
+    for(const h of [.42,.725]){
+      rod([.293,h,.04],[.308,h,.04],.049,steel,16,.003);
+      rod([.308,h,.04],[.341,h,.04],.034,brass,8,.002);
+    }
+    for(const [x,z,heights] of [[.412,-.111,[.015,.28]],[.43,-.09,[.826,1.013,1.092]]]){
+      for(const y of heights)rod([x,y,z],[x,y+.03,z],.033,steel,12,.003);
+    }
+    rod([.412,-.021,-.111],[.412,.017,-.111],.067,steel,22,.004);
+    rod([.43,1.173,-.25],[.43,1.173,-.369],.057,steel,22,.004);
+    rod([.43,1.173,-.205],[.43,1.173,-.254],.031,brass,10,.002);
+    rod([.43,1.028,-.09],[.542,1.028,-.09],.013,steel,12);
+    rod([-.158,1.04,.072],[-.158,1.248,.072],.023,copper);
+    for(const h of [1.067,1.167,1.218])
+      rod([-.158,h,.072],[-.158,h+.026,.072],.038,brass,8,.002);
+    const outlet=[-.258,1.197,.072];
+    rod([-.158,1.197,.072],outlet,.018,brass,14);
+    rod([-.238,1.197,.072],outlet,.024,steel,12);
+    // A narrow sight glass catches the cool window reflection. The fire
+    // is visible only through five slots in the iron door.
+    for(const h of [.582,.842]){
+      rod([.212,h,.183],[.212,h,.302],.029,brass,10);
+      rod([.212,h-.03,.298],[.212,h+.03,.298],.024,copper,12);
+    }
+    rod([.212,.603,.298],[.212,.822,.298],.014,glass,14);
+    for(const x of [.19,.234])rod([x,.598,.301],[x,.826,.301],.004,brass,6);
+    rect(0,.353,.246,.413,.342,.078,.058,black,.009);
+    rect(0,.36,.32,.393,.316,.021,.049,steel,.006);
+    rect(0,.36,.34,.327,.241,.012,.028,black,.004);
+    rect(0,.353,.352,.25,.108,.004,.017,ember,.001);
+    for(let i=-2;i<=2;i++)rect(i*.049,.353,.355,.022,.147,.017,.004,steel,.002);
+    for(const s of [-1,1]){
+      const y=.36+.104*s;
+      rod([-.185,y-.048,.343],[-.185,y+.048,.343],.022,steel,12,.005);
+      for(const x of [-.134,.134])rod([x,y,.338],[x,y,.361],.014,bolts,6);
+    }
+    rod([.155,.36,.34],[.155,.36,.404],.017,brass,12);
+    rod([.155,.36,.404],[.24,.36,.404],.015,steel,10);
+    // Slightly projecting clean-out cover with its own gasket.
+    lathe([-.034,.716,.281],front,[[0,.108,.3],[.018,.108],[.023,.094],
+      [.028,.092],[.029,.08,.63],[.036,.07],[.036,.001]],steel,36);
+    for(let i=0;i<6;i++){
+      const a=tau*i/6,x=-.034+.091*cos(a),y=.716+.091*sin(a);
+      rod([x,y,.305],[x,y,.316],.009,bolts,6);
+    }
+    b.build(plant,'Riveted iron shell, firebox and flue');
+    const flare=glow(plant,new V(0,.358,.391),.79,[1,.347,.067],.11);
+    steam(plant,new V(...outlet));
+    return (t,dt,still)=>{
+      const now=idle.value;
+      // An occasional pressure release opens at the relief valve. Clicking
+      // the desk gauge triggers the same outlet without any perpetual leak.
+      const cycle=(now+13.3)%18.7;
+      const relief=cycle<1.85?sin(PI*cycle/1.85)**2:0;
+      pressure.value=still?0:min(1.25,common.releaseSteam.value+relief*.55);
+      // The jet starts at the mouth. Each part of the rising column lags
+      // the part below, so the last wisps disperse after the valve shuts.
+      const k=1-Math.exp(-dt/.158);
+      if(still)mist.set(0,0,0);
+      mist.z+=(mist.y-mist.z)*k;
+      mist.y+=(mist.x-mist.y)*k;
+      mist.x+=(pressure.value-mist.x)*k;
+      heat.value=.73+.072*sin(now*11.4)+.071*sin(now*4.7+.7*sin(now*13.))+.064*sin(now*1.93);
+      flare.value=.168*heat.value;
+    };
+  }
   function steam(root,p){
-    const burst={value:0},geo=new T.BufferGeometry(),positions=[];
+    const geo=new T.BufferGeometry(),positions=[];
     for(let k=0;k<137;k++)positions.push((.613*k)%1,(.71536*k)%1,(.142173*k)%1);
     geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
     const pts=new T.Points(geo,new T.ShaderMaterial({
-      uniforms:{...common,burst},transparent:true,depthWrite:false,blending:T.CustomBlending,
+      uniforms:{idle,burst:pressure,mist:{value:mist}},transparent:true,depthWrite:false,blending:T.CustomBlending,
       blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,
       blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,
-      vertexShader:`uniform float time,burst;varying float opacity,roll;
+      vertexShader:`uniform float idle,burst;uniform vec3 mist;varying float opacity,roll;
         void main(){
-          float age=fract(position.x+time*(.43+position.z*.13));
+          float age=fract(position.x+idle*(.43+position.z*.13));
           float a=position.z*37.+age*3.2;
-          vec3 p=vec3((.008+.132*age)*sin(a)-age*.375,
-            age*(.396+.337*position.y),age*.12*cos(a));
-          p.x+=.078*age*sin(7.*age-3.*time);
-          opacity=(.012+.97*burst)*.179*sin(age*3.14)*(1.-age);
+          vec3 p=vec3((.006+.143*age)*sin(a)-.287*(1.-exp(-3.9*age)),
+            age*(.126+age*(.739+.38*position.y)),age*.185*cos(a));
+          p.x+=.099*age*sin(7.*age-3.*idle);
+          float jet=mix(burst,mist.x,smoothstep(.012,.156,age));
+          jet=mix(jet,mist.y,smoothstep(.156,.315,age));
+          jet=mix(jet,mist.z,smoothstep(.315,.63,age));
+          opacity=jet*(.096+.127*sin(age*3.14))*(1.-age)*smoothstep(0.,.036,age);
           roll=position.y+age;
           vec4 q=modelViewMatrix*vec4(p,1.);
-          gl_PointSize=(24.+222.*age)/max(1.,-q.z);
+          gl_PointSize=(60.+331.*age)/max(1.,-q.z);
           gl_Position=projectionMatrix*q;
         }`,
       fragmentShader:`varying float opacity,roll;
@@ -17388,7 +17662,38 @@ function makeSpaces(T,stage,common){
           gl_FragColor=vec4(.73,.814,.863,opacity*f);
         }`
     }));
-    pts.name='Condensing steam';pts.position.copy(p);pts.frustumCulled=false;root.add(pts);return burst;
+    pts.name='Condensing steam';pts.position.copy(p);pts.frustumCulled=false;root.add(pts);
+  }
+  // Particles are confined to the volume lit by the high window. They
+  // disappear in the shade rather than circulating all around the room.
+  function windowDust(root){
+    const geo=new T.BufferGeometry(),samples=[];
+    for(let i=0;i<61;i++)samples.push((.35835*i)%1,(.61803*i)%1,(.271828*i)%1);
+    geo.setAttribute('position',new T.Float32BufferAttribute(samples,3));
+    const motes=new T.Points(geo,new T.ShaderMaterial({
+      transparent:true,depthWrite:false,uniforms:{idle},
+      blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,
+      blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,
+      vertexShader:`uniform float idle;varying float amount;
+        void main(){
+          float seed=position.z*71.;
+          float life=fract(position.x+idle*(.052+position.z*.043));
+          float a=seed+idle*.48;
+          vec3 p=vec3(-1.54,.94,-1.94)+vec3(1.11,-.81,-.63)*(.04+.91*life);
+          p+=vec3(.073*sin(a),.16*(position.y-.5)+.058*cos(a),.2*sin(seed)+.09*cos(1.8*a));
+          vec4 q=modelViewMatrix*vec4(p,1.);
+          gl_PointSize=clamp((5.+5.*position.y)/-q.z,1.,3.);
+          amount=sin(life*3.14159)*(.16+.31*pow(.5+.5*cos(2.19*a),4.));
+          gl_Position=projectionMatrix*q;
+        }`,
+      fragmentShader:`varying float amount;
+        void main(){
+          vec2 r=gl_PointCoord-.5;
+          gl_FragColor=vec4(.81,.92,1.,amount*(1.-smoothstep(.01,.25,dot(r,r))));
+        }`
+    }));
+    motes.name='Dust in clerestory light';motes.frustumCulled=false;root.add(motes);
+    return motes;
   }
   function nightMarket(root,point){
     const pendants=[],store=shop.builder();
@@ -17449,14 +17754,41 @@ function makeSpaces(T,stage,common){
       glow(root,cap.clone().add(new V(0,0,.08)),1.56,[1,.564,.168],.32);
     }
     store.build(root,'Timber eaves, conduits and cast-iron lamps');
-    return t=>{
+    // A gust coming down the street reaches each hanging lamp in turn.
+    // Two leaves peel off the canopy, turning around a folded midrib.
+    const shape=shop.builder();
+    shape.grid(11,5,3,(i,j)=>{
+      const f=i/10,s=(j-2)*.5,w=sin(PI*f)**.8;
+      return [[.105*(f-.5),.009*w*Math.abs(s)+.012*f*f,.025*(.018+w)*s],j===2?.6:1];
+    },false);
+    shape.rod([-.066,-.002,0],[-.019,.002,0],.0013,3,5);
+    const blade=shape.build(root,'Falling leaf'),other=blade.clone();
+    root.add(other);other.scale.setScalar(.81);
+    const leaves=[blade,other].map((mesh,i)=>({mesh,
+      start:point(1482-108*i,207-61*i,4.51+i*.66),
+      end:point(1210-123*i,742,4.01+i*.23)}));
+    return (t,dt,still)=>{
       const wind=common.weather.value;
       const force=.044+.037*wind.x+.078*wind.z;
+      const age=idle.value%17.9;
       pendants.forEach((p,i)=>{
         const gust=force*sin(1.46*t-.58*i)*(.81+.41*sin(.722*t-i*.13));
-        p.rotation.x=gust*1.12+.034*sin(t*2.87+i);
-        p.rotation.z=.31*gust+.041*sin(1.89*t-i*.92);
+        const u=max(0,age-1.84-.16*i);
+        const swing=(.232+.067*wind.z)*sin(u*4.54)*Math.exp(-u*.83);
+        p.rotation.x=gust*1.12+.034*sin(t*2.87+i)-.58*swing;
+        p.rotation.z=.31*gust+.041*sin(1.89*t-i*.92)-swing;
         p.rotation.y=.22*sin(t*.83+i);
+      });
+      leaves.forEach(({mesh,start,end},i)=>{
+        const u=age-1.69-i*.56,f=u/(4.36-.61*i);
+        mesh.visible=!still&&f>0&&f<1;
+        if(!mesh.visible)return;
+        const a=u*(3.17+.49*i)+.86*i;
+        mesh.position.lerpVectors(start,end,f);
+        mesh.position.x+=sin(PI*f)*(.16*sin(a)-.052*sin(2.21*a));
+        mesh.position.y+=sin(PI*f)*.079*sin(a*1.94);
+        mesh.position.z+=sin(PI*f)*.26*cos(.74*a);
+        mesh.rotation.set(a*1.13+.68*sin(a),a*.72,.62*cos(a)+.25);
       });
     };
   }
@@ -17464,8 +17796,10 @@ function makeSpaces(T,stage,common){
     // A short commuter line crosses the river, behind the nearby offices.
     // One carriage geometry is reused, including the roof vents and bogies.
     const track=group(root,'River viaduct'),span=shop.builder();
-    track.position.copy(point(926,615,15.82));
-    track.rotation.y=-.078;
+    const left=point(491,603,16.24),right=point(1237,603,15.44);
+    track.position.lerpVectors(left,right,.5);
+    track.rotation.y=-Math.atan2(right.z-left.z,right.x-left.x);
+    track.scale.x=Math.hypot(right.x-left.x,right.z-left.z)/10.7;
     span.rect(0,-.062,0,10.7,.124,.175,.008,2);
     span.rod([-5.35,.009,.16],[5.35,.009,.16],.012,1,8);
     span.rod([-5.35,-.132,.173],[5.35,-.132,.173],.013,2,8);
@@ -17484,7 +17818,13 @@ function makeSpaces(T,stage,common){
     }
     span.rod([-5.35,.262,0],[5.35,.262,0],.005,2,5);
     span.build(track,'Plate girders, catenary and piers');
-    const express=group(track,'Night train'),stock=shop.builder();
+    // Crop cars within the two occluding office blocks. At either end of
+    // the crossing no part of the train can continue into the skyline.
+    const cars=cabinetShop(T,uniforms);
+    cars.top.fragmentShader=machineryFS;
+    cars.top.defines={RAILWAY:1};
+    cars.top.uniforms.limits={value:new T.Vector2(left.x,right.x)};
+    const express=group(track,'Night train'),stock=cars.builder();
     stock.rect(0,.126,.008,.875,.159,.108,.026,2);
     stock.rect(0,.055,.071,.866,.019,.051,.006,4);
     for(let j=0;j<9;j++){
@@ -17498,12 +17838,13 @@ function makeSpaces(T,stage,common){
     for(let i=1;i<4;i++){
       const c=carriage.clone();c.position.x=-i*.914;express.add(c);
     }
-    const cab=shop.builder();
+    const cab=cars.builder();
     cab.rect(.356,.139,.118,.097,.06,.01,.011,12);
     cab.rod([.413,.08,.117],[.413,.08,.137],.021,12,10);
     cab.build(express,'Cab and headlight');
-    glow(express,new V(.422,.084,.167),.81,[1,.741,.394],.86);
-    glow(express,new V(-3.15,.081,.163),.49,[1,.081,.008],.52);
+    const lamp=glow(express,new V(.422,.084,.167),.88,[1,.816,.562],.86);
+    const tail=glow(express,new V(-3.15,.081,.163),.49,[1,.081,.008],.52);
+    const head=new V(),lit=x=>max(0,min(1,(5.35-Math.abs(x))/.29));
     // Handrails, service antennas and beacon lights at different roof levels.
     const roof=shop.builder(),beacons=[];
     for(const [x,y,d,h] of [[61,168,6.43,.125],[191,166,6.42,.27],[317,319,10.11,.29],
@@ -17522,7 +17863,12 @@ function makeSpaces(T,stage,common){
     const mast=glow(root,point(1486,90,22.34),1.04,[1,.033,.008],.49);
     const observation=glow(root,point(1486,340,21.41),2.91,[1,.472,.087],.127);
     return t=>{
-      express.position.x=((t*.861+1.7)%15.5)-5.8;
+      const x=express.position.x=((idle.value*.861+.19)%16.7)-6.32;
+      lamp.value=.94*lit(x+.422);
+      tail.value=.52*lit(x-3.15);
+      head.set(.422,.084,.167);
+      express.localToWorld(head).applyMatrix4(common.reference.value);
+      railHead.value.set(.5088+.48828125*head.x,.3495+.64333*head.y);
       pulse.value=max(0,cos(t*2.41))**9;
       mast.value=.25+.89*max(0,sin(t*2.8))**7;
       observation.value=.091+.053*max(0,cos(t*1.07))**4;
@@ -17572,12 +17918,14 @@ function makeSpaces(T,stage,common){
   let current=0;
   function enter(index,atlas){
     if(index===0)fitLanding();
-    current=index;photo.value=atlas;
+    current=index;photo.value=atlas;idle.value=0;
+    pressure.value=0;mist.set(0,0,0);heat.value=.74;
     rooms.forEach((g,i)=>g.visible=i===index);
   }
   function step(t,dt,still){
     const w=common.weather.value;
     precipitationField.visible=current!==0&&!still&&w.x+w.y>.01;
+    idle.value=still?0:idle.value+min(.15,max(0,dt));
     drivers[current](still?0:t,still?0:max(0,dt),still);
   }
   return {enter,step};
