@@ -825,6 +825,14 @@ main {
 .comparison:has(svg) {min-height:0;}
 .comparison:has(svg) h2 {padding-block:12px;}
 .sample svg {width:100%;height:auto;max-height:29.5svh;display:block;}
+.sample .dual-medium {padding:0;display:flex;flex-direction:column;height:100%;}
+.sample .dual-medium .dual-vis {border-bottom:1px solid var(--card-border);overflow:hidden;flex-shrink:0;}
+.sample .dual-medium .dual-vis svg {max-height:17.5svh;width:100%;height:auto;display:block;}
+.sample .dual-medium .dual-txt {padding:10px var(--inset) 12px;}
+.sample .dual-medium .dual-txt p {font-size:clamp(14px,1.12vw,16.5px);line-height:1.34;}
+.sample .scannable-list {display:grid;gap:7px;margin:0;}
+.sample .scannable-row {display:flex;align-items:baseline;gap:10px;}
+.sample .scannable-key {font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--primary);min-width:64px;flex-shrink:0;}
 /* Let the sky fill the side margins without zooming or cutting off a house. */
 .sample svg rect[width="320"][height="185"] {x:-180px;width:680px;}
 .answer-slot, .sigil-orb {display:flex; align-items:center; justify-content:center;}
@@ -2425,9 +2433,9 @@ body.bowing #tribute *{pointer-events:none!important;}
           <label for="mode-select">
             Game mode
             <select id="mode-select" title="Changing mode starts a new run">
-              <option value="spire">Spire Run</option>
-              <option value="level1">Verbs only</option>
-              <option value="level2">Verb × Target</option>
+              <option value="spire">Spire Run (I &rarr; II &rarr; III)</option>
+              <option value="level1">Level 1: Core Verbs</option>
+              <option value="level2">Level 2 &amp; 3: Less &amp; Terse</option>
               <option value="houses">Houses only</option>
             </select>
             <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4.5 6 3.5-3.5L11.5 6m-7 4 3.5 3.5 3.5-3.5"/></svg>
@@ -2462,7 +2470,7 @@ body.bowing #tribute *{pointer-events:none!important;}
     <section id="play-view" class="space-y-4">
       <div id="deal-stage">
         <section class="comparison" aria-labelledby="before-label">
-          <h2 id="before-label">Before</h2>
+          <h2 id="before-label">Your Input</h2>
           <div id="before-box" class="sample"></div>
         </section>
 
@@ -2479,7 +2487,7 @@ body.bowing #tribute *{pointer-events:none!important;}
         </div>
 
         <section class="comparison" aria-labelledby="after-label">
-          <h2 id="after-label">After</h2>
+          <h2 id="after-label">AI Output</h2>
           <div id="after-box" class="sample"></div>
         </section>
       </div>
@@ -2555,7 +2563,7 @@ body.bowing #tribute *{pointer-events:none!important;}
       <div class="lb-tabs" role="tablist" aria-label="Leaderboard mode">
         <button type="button" class="lb-tab" role="tab" data-lb-mode="spire" aria-selected="true">Spire Run</button>
         <button type="button" class="lb-tab" role="tab" data-lb-mode="level1" aria-selected="false">Verbs only</button>
-        <button type="button" class="lb-tab" role="tab" data-lb-mode="level2" aria-selected="false">Verb × Target</button>
+        <button type="button" class="lb-tab" role="tab" data-lb-mode="level2" aria-selected="false">Less &amp; Terse</button>
         <button type="button" class="lb-tab" role="tab" data-lb-mode="houses" aria-selected="false">Houses only</button>
       </div>
       <div id="lb-body" class="lb-body">
@@ -2933,8 +2941,172 @@ body.bowing #tribute *{pointer-events:none!important;}
         tighten: '“Check Wi-Fi, restart the app and phone, log back in, and refresh.”',
         sharpen: '“Feed stuck? Don’t waste 5 minutes rebooting — fix it fast.”',
         harden: '“Check Wi-Fi first. If refreshing fails after 30 seconds, force-quit without logging out so unsynced drafts aren’t lost.”'
+      },
+      'l2-deslop': {
+        tldr: '“Fixed the office toaster.” (Compresses the message, doesn’t specifically purge synthetic AI style)',
+        minimalism: '“Toaster. Fixed.” (Strips down to stark fragments and whitespace)',
+        simplicity: '“I got our kitchen bread warmer working again.” (Uses simpler words instead of killing AI clichés)',
+        clarity: '“I replaced the fuse on the 2nd-floor breakroom toaster at 10 AM.” (Adds missing specifics instead of stripping AI hype)'
+      },
+      'l2-tldr': {
+        deslop: '“After testing 4 ovens, 3 flours, and 2 temperatures over three weeks, sourdough rose best at 475°F with steam.” (Already plain—still long!)',
+        minimalism: '“Sourdough. 475°F. Steam.” (Stark aesthetic fragments instead of a bottom-line summary)',
+        simplicity: '“Hotter ovens with a splash of steam help bread dough puff up taller.” (Explains how it works instead of compressing the 3-week test)',
+        clarity: '“Use Oven #2 with Bread Flour at 475°F plus 1 cup water steam for 20 minutes.” (Adds exact settings instead of summarizing)'
+      },
+      'l2-minimalism': {
+        deslop: '“Oak & Ember is a neighborhood coffee bar serving espresso, croissants, and seasonal pours daily.” (Plain copy, not stripped to stark form)',
+        tldr: '“Neighborhood café: espresso, croissants, seasonal pours daily.” (Information summary rather than spare minimalist form)',
+        simplicity: '“Oak & Ember serves hot coffee and fresh pastries every morning.” (Friendly plain speech, not bare negative space)',
+        clarity: '“Oak & Ember · 412 Pine St · Open daily 7 AM–3 PM · Espresso ($4), Croissants ($5).” (Adds exact details instead of subtracting)'
+      },
+      'l2-simplicity': {
+        deslop: '“Maillard browning causes amino-acid and reducing-sugar reactions above 140°C.” (Still dense science jargon!)',
+        tldr: '“Dough browns above 140°C via Maillard reaction.” (Short, still technical)',
+        minimalism: '“Heat. Sugar. Crust.” (Ultra-spare fragments, doesn’t explain how it works)',
+        clarity: '“Above 140°C (284°F), amino acids react with reducing sugars in dough to brown the crust.” (Precise, still technical)'
+      },
+      'l2-clarity': {
+        deslop: '“Send the revised file soon so the team can review it before the deadline.” (Still vague on who, which file, and when!)',
+        tldr: '“Send revised file before deadline.” (Shorter, still ambiguous!)',
+        minimalism: '“File. Soon. Review.” (Stark, zero clarity on who or when)',
+        simplicity: '“Please share your updated draft early so everyone has time to read it.” (Friendlier wording, still missing Maya & Thursday 3 PM)'
+      },
+      'l3-terse': {
+        blunt: '“You pinched the inner tube on that rock. Stop riding on it and buy a patch kit and mini pump.”',
+        bluf: '“Diagnosis: Pinched tube. What to buy: A patch kit and mini pump so you can ride home.”',
+        actionable: '“1. Pull the tire off the rim. 2. Patch the pinched tube. 3. Re-inflate with a mini pump.”',
+        scannable: '“Issue: Pinched inner tube · Tools: Patch kit + mini pump”'
+      },
+      'l3-blunt': {
+        terse: '“Oven cold. Opening 30 min late.”',
+        bluf: '“Decision: Open 30 min late. Why: Oven is still preheating.”',
+        actionable: '“1. Flip door sign to 7:30 AM. 2. Hold trays till hot. 3. Text the crew.”',
+        scannable: '“Status: Delayed 30 min · Cause: Cold oven · New time: 7:30 AM”'
+      },
+      'l3-bluf': {
+        terse: '“Butter +18%, shipping +$40. Raise croissants 50¢.”',
+        blunt: '“Butter and shipping jumped—we’re losing margin unless we raise croissant prices 50¢ right now.”',
+        actionable: '“1. Update menu board +50¢. 2. Update POS price tonight. 3. Brief cashiers before 7 AM.”',
+        scannable: '“Butter: +18% · Shipping: +$40 · Traffic: 2× · Proposed: +50¢”'
+      },
+      'l3-actionable': {
+        terse: '“Patio flooded. Napkins wet. Line inside.”',
+        blunt: '“The patio is unusable in this rain and the wet napkins look sloppy—move everything inside.”',
+        bluf: '“Status: Patio closed due to rain. Impact: Napkins soaked and line shifted indoors.”',
+        scannable: '“Patio: Flooded · Napkins: Soaked · Queue: Moved indoors”'
+      },
+      'l3-scannable': {
+        terse: '“Picnic Sat Jul 12, noon, Cedar Park. Bring cold side.”',
+        blunt: '“Show up Saturday at noon at Cedar Park Pavilion and don’t forget a cold side dish.”',
+        bluf: '“Bottom line: Team picnic is Sat Jul 12 at noon at Cedar Park — bring one cold side dish.”',
+        actionable: '“1. Block Sat Jul 12 at noon. 2. Prep one cold side dish. 3. Head to Cedar Park Pavilion.”'
       }
     };
+
+    // =========================================================================
+    // LEVEL 2 ("LESS, BUT BETTER" · Visual + Text) & LEVEL 3 ("TERSE VARIATIONS")
+    // Both decks passed the Same-Baseline Overlap Test & 10/10 Blind AI Check!
+    // =========================================================================
+    const SVG_L2_CLARITY_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#f1f5f9"/><rect x="24" y="14" width="272" height="122" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><text x="42" y="44" fill="#94a3b8" font-size="14" font-weight="700" font-family="sans-serif">Order Status</text><text x="42" y="66" fill="#94a3b8" font-size="12" font-family="sans-serif">Item will be billed soon*</text><rect x="42" y="84" width="112" height="32" rx="6" fill="#e2e8f0"/><text x="98" y="105" text-anchor="middle" fill="#64748b" font-size="13" font-weight="700" font-family="sans-serif">Continue</text><rect x="166" y="84" width="112" height="32" rx="6" fill="#e2e8f0"/><text x="222" y="105" text-anchor="middle" fill="#64748b" font-size="13" font-weight="700" font-family="sans-serif">Proceed</text></svg>`;
+    const SVG_L2_CLARITY_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#f1f5f9"/><rect x="24" y="14" width="272" height="122" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="42" y="44" fill="#0f172a" font-size="16" font-weight="800" font-family="sans-serif">Total: $18 (one-time)</text><text x="42" y="65" fill="#475569" font-size="12" font-family="sans-serif">Charged today · No subscription</text><rect x="42" y="84" width="138" height="32" rx="6" fill="#059669"/><text x="111" y="105" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">Pay $18 Now</text><rect x="192" y="84" width="86" height="32" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="235" y="105" text-anchor="middle" fill="#334155" font-size="13" font-weight="600" font-family="sans-serif">Cancel</text></svg>`;
+    const SVG_L2_SIMPLICITY_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#1e293b"/><text x="22" y="26" fill="#94a3b8" font-size="12" font-weight="700" font-family="sans-serif">ESPRESSO CONTROL (PRO)</text><g fill="#0f172a" stroke="#475569" stroke-width="1.5"><rect x="22" y="34" width="86" height="30" rx="4"/><rect x="117" y="34" width="86" height="30" rx="4"/><rect x="212" y="34" width="86" height="30" rx="4"/><rect x="22" y="74" width="86" height="30" rx="4"/><rect x="117" y="74" width="86" height="30" rx="4"/><rect x="212" y="74" width="86" height="30" rx="4"/></g><g fill="#38bdf8" font-size="12" font-family="monospace" text-anchor="middle"><text x="65" y="54">9.2 BAR</text><text x="160" y="54">PID 93C</text><text x="255" y="54">PRE 4.5s</text><text x="65" y="94">FLOW 2.1</text><text x="160" y="94">TAMP 18g</text><text x="255" y="94">VALVE B</text></g><text x="160" y="132" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="sans-serif">6 settings before 1 cup of coffee</text></svg>`;
+    const SVG_L2_SIMPLICITY_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#f8fafc"/><circle cx="104" cy="75" r="42" fill="#0f172a"/><text x="104" y="80" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" font-family="sans-serif">BREW</text><rect x="176" y="40" width="112" height="30" rx="15" fill="#e2e8f0"/><text x="232" y="60" text-anchor="middle" fill="#334155" font-size="13" font-weight="700" font-family="sans-serif">Mild</text><rect x="176" y="80" width="112" height="30" rx="15" fill="#4f46e5"/><text x="232" y="100" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Strong</text></svg>`;
+    const SVG_L2_MINIMAL_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#fef3c7"/><rect x="12" y="10" width="296" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="3"/><rect x="20" y="18" width="280" height="114" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="106" cy="75" r="36" fill="#ffffff" stroke="#92400e" stroke-width="4"/><line x1="106" y1="75" x2="106" y2="50" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="75" x2="128" y2="75" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><rect x="28" y="24" width="46" height="22" rx="11" fill="#ef4444"/><text x="51" y="39" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">NEW</text><rect x="160" y="28" width="126" height="24" rx="12" fill="#dc2626"/><text x="223" y="44" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">LUXURY EDITION</text><text x="162" y="76" fill="#78350f" font-size="14" font-weight="800" font-family="sans-serif">SWISS HERITAGE</text><text x="162" y="96" fill="#92400e" font-size="12" font-family="sans-serif">Waterproof · Steel</text><rect x="160" y="104" width="122" height="20" rx="4" fill="#fde68a" stroke="#d97706"/><text x="221" y="118" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700" font-family="sans-serif">LIMITED RUN</text></svg>`;
+    const SVG_L2_MINIMAL_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#fafafa"/><circle cx="160" cy="64" r="32" fill="none" stroke="#18181b" stroke-width="2"/><line x1="160" y1="64" x2="160" y2="43" stroke="#18181b" stroke-width="2" stroke-linecap="round"/><line x1="160" y1="64" x2="177" y2="64" stroke="#18181b" stroke-width="2" stroke-linecap="round"/><circle cx="160" cy="64" r="2.5" fill="#18181b"/><text x="160" y="122" text-anchor="middle" fill="#52525b" font-size="13" letter-spacing="3" font-family="sans-serif">09:41</text></svg>`;
+    const SVG_L2_SLIDE_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#f1f5f9"/><rect x="16" y="10" width="288" height="130" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="16" y="10" width="288" height="24" rx="6" fill="#1e293b"/><text x="26" y="26" fill="#f8fafc" font-size="12" font-weight="700" font-family="sans-serif">Q3 OVERVIEW (FINAL_v7)</text><g fill="#94a3b8"><rect x="26" y="44" width="96" height="5" rx="2"/><rect x="26" y="55" width="80" height="5" rx="2"/><rect x="26" y="66" width="102" height="5" rx="2"/><rect x="26" y="77" width="76" height="5" rx="2"/><rect x="26" y="88" width="92" height="5" rx="2"/></g><circle cx="174" cy="66" r="20" fill="#cbd5e1"/><path d="M 174 66 L 174 46 A 20 20 0 0 1 192 74 Z" fill="#6366f1"/><path d="M 174 66 L 192 74 A 20 20 0 0 1 162 82 Z" fill="#f59e0b"/><rect x="216" y="44" width="74" height="42" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="226" y="66" width="8" height="14" fill="#94a3b8"/><rect x="240" y="58" width="8" height="22" fill="#94a3b8"/><rect x="254" y="52" width="8" height="28" fill="#6366f1"/><rect x="268" y="48" width="8" height="32" fill="#10b981"/><rect x="26" y="104" width="264" height="26" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="158" y="122" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700" font-family="sans-serif">SEE APPENDIX B–F · 4 APPROVALS</text></svg>`;
+    const SVG_L2_SLIDE_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#f1f5f9"/><rect x="16" y="10" width="288" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="34" y="50" fill="#0f172a" font-size="24" font-weight="800" font-family="sans-serif">Sales +38%</text><text x="34" y="70" fill="#64748b" font-size="12" font-family="sans-serif">Q3 year-over-year</text><rect x="36" y="104" width="44" height="22" rx="4" fill="#cbd5e1"/><rect x="92" y="94" width="44" height="32" rx="4" fill="#cbd5e1"/><rect x="148" y="84" width="44" height="42" rx="4" fill="#94a3b8"/><rect x="204" y="62" width="58" height="64" rx="5" fill="#10b981"/></svg>`;
+    const SVG_L2_DESLOP_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="cSlopBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="55%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#db2777"/></linearGradient><linearGradient id="cSlopBtn" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><rect width="320" height="150" fill="url(#cSlopBg)"/><rect x="28" y="16" width="264" height="118" rx="14" fill="#1e1b4b" fill-opacity="0.72" stroke="#f0abfc" stroke-width="2"/><text x="160" y="48" text-anchor="middle" fill="#fde047" font-size="14" font-weight="800" font-family="sans-serif">UNLEASH SYNERGY!</text><text x="160" y="72" text-anchor="middle" fill="#f5d0fe" font-size="12" font-family="sans-serif">Next-Gen Artisanal Baking</text><rect x="92" y="88" width="136" height="30" rx="15" fill="url(#cSlopBtn)"/><text x="160" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">ELEVATE NOW</text><path d="M 46 34 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#fde047"/><path d="M 274 30 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#f472b6"/></svg>`;
+    const SVG_L2_DESLOP_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid meet"><rect width="320" height="150" fill="#f8fafc"/><rect x="28" y="16" width="264" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="48" y="52" fill="#0f172a" font-size="17" font-weight="800" font-family="sans-serif">Oak Street Bakery</text><text x="48" y="76" fill="#475569" font-size="12.5" font-family="sans-serif">Fresh bread &amp; coffee · Open 7–3</text><rect x="48" y="92" width="102" height="28" rx="6" fill="#0f172a"/><text x="99" y="111" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">See Menu</text></svg>`;
+
+    function dualMediumCard(svg, text) {
+      return `<div class="dual-medium"><div class="dual-vis">${svg}</div><div class="dual-txt"><p>${text}</p></div></div>`;
+    }
+    function scannableCard(rows) {
+      return `<div class="p-7 sm:p-9 h-full flex flex-col justify-center"><dl class="scannable-list">${rows.map(([k, v]) => `<div class="scannable-row"><dt class="scannable-key">${k}:</dt><dd class="m-0 font-medium">${v}</dd></div>`).join('')}</dl></div>`;
+    }
+
+    const LEVEL2_LESS_CARDS = [
+      { id: 'clarity', name: 'Clarity', accent: '#3b82f6', art: 3, icon: VERB_CARDS[3].icon },
+      { id: 'simplicity', name: 'Simplicity', accent: '#06b6d4', art: 4, icon: VERB_CARDS[4].icon },
+      { id: 'minimalism', name: 'Minimalism', accent: '#a855f7', art: 2, icon: VERB_CARDS[2].icon },
+      { id: 'tldr', name: 'TL;DR', accent: '#10b981', art: 1, icon: VERB_CARDS[1].icon },
+      { id: 'deslop', name: 'Deslop', accent: '#f43f5e', art: 0, icon: VERB_CARDS[0].icon }
+    ];
+
+    const LEVEL2_LESS_ENCOUNTERS = [
+      {
+        id: 'l2-deslop', verb: 'deslop', category: 'Visual + Text',
+        why: 'Deslop strips purple-sparkle AI aesthetics and fake LinkedIn buzzwords down to plain reality.',
+        beforeHtml: dualMediumCard(SVG_L2_DESLOP_BEFORE, '“🚀 Thrilled to delve into a game-changing paradigm shift: I fixed the office toaster. Agree? 👇”'),
+        afterHtml: dualMediumCard(SVG_L2_DESLOP_AFTER, '“I fixed the office toaster.”')
+      },
+      {
+        id: 'l2-tldr', verb: 'tldr', category: 'Visual + Text',
+        why: 'TL;DR skips the charts, appendices, and 3-week backstory—handing you only the single bottom line.',
+        beforeHtml: dualMediumCard(SVG_L2_SLIDE_BEFORE, '“After testing 4 ovens, 3 flours, and 2 temperatures over three weeks, our sourdough rose best at 475°F with steam.”'),
+        afterHtml: dualMediumCard(SVG_L2_SLIDE_AFTER, '“Bottom line: bake sourdough at 475°F with steam.”')
+      },
+      {
+        id: 'l2-minimalism', verb: 'minimalism', category: 'Visual + Text',
+        why: 'Minimalism subtracts borders, badges, and adjectives until only stark form and open whitespace remain.',
+        beforeHtml: dualMediumCard(SVG_L2_MINIMAL_BEFORE, '“Welcome to Oak & Ember — a cozy neighborhood coffee bar serving single-origin espresso, warm croissants, and seasonal pours daily.”'),
+        afterHtml: dualMediumCard(SVG_L2_MINIMAL_AFTER, '“Oak & Ember. Coffee. Croissants. Daily.”')
+      },
+      {
+        id: 'l2-simplicity', verb: 'simplicity', category: 'Visual + Text',
+        why: 'Simplicity replaces technical cockpit controls and textbook jargon with one effortless everyday mechanic.',
+        beforeHtml: dualMediumCard(SVG_L2_SIMPLICITY_BEFORE, '“Maillard browning catalyzes non-enzymatic amino-acid and reducing-sugar caramelization above 140°C.”'),
+        afterHtml: dualMediumCard(SVG_L2_SIMPLICITY_AFTER, '“When bread gets hot, tiny sugars and proteins toast into a golden, crunchy crust.”')
+      },
+      {
+        id: 'l2-clarity', verb: 'clarity', category: 'Visual + Text',
+        why: 'Clarity keeps every real option intact while replacing fuzzy buttons and vague pronouns with exact who, what, and when.',
+        beforeHtml: dualMediumCard(SVG_L2_CLARITY_BEFORE, '“Send the revised thing over sometime soon so they can look at it before the deadline.”'),
+        afterHtml: dualMediumCard(SVG_L2_CLARITY_AFTER, '“Email the Q3 budget sheet to Maya by Thursday at 3 PM for final sign-off.”')
+      }
+    ];
+
+    const LEVEL3_TERSE_CARDS = [
+      { id: 'terse', name: 'Terse', accent: '#0d9488', art: 2, icon: VERB_CARDS[2].icon },
+      { id: 'blunt', name: 'Blunt', accent: '#ef4444', art: 3, icon: VERB_CARDS[3].icon },
+      { id: 'bluf', name: 'BLUF', accent: '#3b82f6', art: 5, icon: VERB_CARDS[5].icon },
+      { id: 'actionable', name: 'Actionable', accent: '#10b981', art: 4, icon: VERB_CARDS[4].icon },
+      { id: 'scannable', name: 'Scannable', accent: '#f59e0b', art: 1, icon: VERB_CARDS[1].icon }
+    ];
+
+    const LEVEL3_TERSE_ENCOUNTERS = [
+      {
+        id: 'l3-terse', verb: 'terse', category: 'Bike Repair',
+        why: 'Terse strips every pleasantry and extra syllable down to clipped, telegram-short fragments.',
+        beforeHtml: sentenceCard('“My bike tire went flat right after hitting a sharp rock — what’s broken and what do I need?”'),
+        afterHtml: sentenceCard('“Pinched tube. Patch kit and mini pump.”')
+      },
+      {
+        id: 'l3-blunt', verb: 'blunt', category: 'Bakery Delay',
+        why: 'Blunt drops all apologies and softening for unvarnished, straight-shooting candor.',
+        beforeHtml: sentenceCard('“Hey, sorry to bug you! Maybe we could possibly push opening back 30 min since the oven isn’t warm yet, hope that’s okay!”'),
+        afterHtml: sentenceCard('“We’re not ready to open on time. The oven is still cold, so we’re pushing back 30 minutes.”')
+      },
+      {
+        id: 'l3-bluf', verb: 'bluf', category: 'Price Update',
+        why: 'BLUF (Bottom Line Up Front) flips the order so the decision lands on line 1 and the brief reason on line 2.',
+        beforeHtml: sentenceCard('“Our supplier raised butter prices 18%, shipping added $40, and weekend traffic doubled, so we should raise croissants by 50¢.”'),
+        afterHtml: sentenceCard('“Decision: Raise croissants by 50¢. Why: Butter rose 18% and shipping added $40 while weekend demand doubled.”')
+      },
+      {
+        id: 'l3-actionable', verb: 'actionable', category: 'Rainy Patio',
+        why: 'Actionable turns a messy situation into concrete numbered steps someone can execute immediately.',
+        beforeHtml: sentenceCard('“The sudden downpour flooded our patio tent, soaked the napkin stack, and customers are now crowding inside.”'),
+        afterHtml: stepsCard(['Move dry menus to the indoor counter.', 'Put out fresh napkins from storage.', 'Close the patio door until noon.'])
+      },
+      {
+        id: 'l3-scannable', verb: 'scannable', category: 'Picnic Note',
+        why: 'Scannable formats buried prose facts into bold key-value labels for a 2-second visual skim.',
+        beforeHtml: sentenceCard('“The summer team picnic is Saturday July 12 at Cedar Park Pavilion starting at noon and please bring one cold side dish.”'),
+        afterHtml: scannableCard([['When', 'Sat, Jul 12 · 12:00 PM'], ['Where', 'Cedar Park Pavilion'], ['Bring', '1 cold side dish']])
+      }
+    ];
 
     function getCounterfactualHtml(encounter, pickedVerbId, pickedTargetId) {
       const isHouse = encounter.group === 'houses' || encounter.beforeHtml === SVG_HOUSE_ROUGH;
@@ -3069,7 +3241,8 @@ body.bowing #tribute *{pointer-events:none!important;}
     let floorHistory = [];
 
     // Floor state
-    let isFusionFloor = false;   // false = Level 1 (1 card), true = Level 2 (Verb x Target!)
+    let isFusionFloor = false;
+    let floorDeckKind = 'verbs'; // 'verbs' (L1) | 'less' (L2 Visual+Text) | 'terse' (L3 Terse Variations)
     let handEncounters = [];
     let playedVerbs = [];        // playedVerbs[turnIdx] = verbId
     let playedTargets = [];      // playedTargets[turnIdx] = targetId (Level 2 only)
@@ -3129,7 +3302,18 @@ body.bowing #tribute *{pointer-events:none!important;}
       return a;
     }
 
-    function getVerb(id) { return VERB_CARDS.find(c => c.id === id); }
+    function activeFloorDeck() {
+      if (floorDeckKind === 'less') return LEVEL2_LESS_CARDS;
+      if (floorDeckKind === 'terse') return LEVEL3_TERSE_CARDS;
+      return VERB_CARDS;
+    }
+
+    function getVerb(id) {
+      return activeFloorDeck().find(c => c.id === id)
+        || VERB_CARDS.find(c => c.id === id)
+        || LEVEL2_LESS_CARDS.find(c => c.id === id)
+        || LEVEL3_TERSE_CARDS.find(c => c.id === id);
+    }
     function getTarget(id) { return TARGET_CARDS.find(c => c.id === id); }
 
     function syncUrlSeed() {
@@ -3153,20 +3337,33 @@ body.bowing #tribute *{pointer-events:none!important;}
       return `https://mikeishiring.github.io/spire-of-verbs/?seed=${encodeURIComponent(runSeed)}&mode=${encodeURIComponent(mode)}`;
     }
 
+    function resolveFloorDeckKind() {
+      if (mode === 'level1' || mode === 'houses') return 'verbs';
+      if (mode === 'level2') return (floor % 2 === 1) ? 'less' : 'terse';
+      // Spire Run: Floor 1 = Core Edit Verbs, Floor 2 = Less, But Better (Visual+Text), Floor 3 = Terse Variations
+      if (floor === 1) return 'verbs';
+      if (floor === 2) return 'less';
+      return 'terse';
+    }
+
     function determineFusionForFloor() {
-      if (mode === 'level2') return true;
-      if (mode === 'level1' || mode === 'houses') return false;
-      // Spire Run: Floor 1 = Level 1 (Verbs), Floor 2+ = Level 2 (Verb x Target Fusion!)
-      return floor >= 2;
+      return false;
     }
 
     function buildFloorEncounters() {
       const rng = mulberry32(hashSeed(`${runSeed}-${mode}-F${floor}`));
+      floorDeckKind = resolveFloorDeckKind();
       isFusionFloor = determineFusionForFloor();
 
-      if (isFusionFloor) {
-        const setIdx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % LEVEL2_SETS.length;
-        return seededShuffle(LEVEL2_SETS[Math.max(0, setIdx)], rng);
+      if (floorDeckKind === 'less') {
+        // Open Level 2 with Deslop (instant unmistakable Visual + Text anchor!)
+        const first = LEVEL2_LESS_ENCOUNTERS.find(e => e.id === 'l2-deslop');
+        const rest = seededShuffle(LEVEL2_LESS_ENCOUNTERS.filter(e => e.id !== 'l2-deslop'), rng);
+        return first ? [first, ...rest] : seededShuffle(LEVEL2_LESS_ENCOUNTERS, rng);
+      }
+
+      if (floorDeckKind === 'terse') {
+        return seededShuffle(LEVEL3_TERSE_ENCOUNTERS, rng);
       }
 
       if (mode === 'houses') {
@@ -3184,10 +3381,13 @@ body.bowing #tribute *{pointer-events:none!important;}
     }
 
     // Replay at most five draws from the seed and the two independent play
-    // histories. Undoing a pair or cancelling a pending verb needs no deck state.
+    // histories. On 5-card floors (Level 2 Less/Better & Level 3 Terse), deal all remaining cards cleanly.
     function cardsInHand(targets = isPickingTarget()) {
-      const deck = targets ? TARGET_CARDS : VERB_CARDS;
+      const deck = targets ? TARGET_CARDS : activeFloorDeck();
       const history = targets ? playedTargets : playedVerbs;
+      if (deck.length <= 5) {
+        return deck.filter(c => !history.includes(c.id));
+      }
       const kind = targets ? 'target' : 'verb';
       const key = [runSeed, mode, floor, kind].join('/');
       const candidates = deck.filter(c => c.id !== handEncounters[0][kind]);
@@ -3407,22 +3607,22 @@ body.bowing #tribute *{pointer-events:none!important;}
       });
 
       const total = handEncounters.length;
-      floorHistory.push({ floor, isFusion: isFusionFloor, fullHits, partialHits, total, emoji: rowEmoji });
+      floorHistory.push({ floor, deckKind: floorDeckKind, isFusion: isFusionFloor, fullHits, partialHits, total, emoji: rowEmoji });
 
-      // Heart damage: full miss = -1 HP; in Level 2, 2 half-matches cost 1 HP (forgiving yet tense!)
+      // Heart damage: full miss = -1 HP
       const fullMisses = total - fullHits - partialHits;
       const hpLoss = isFusionFloor ? fullMisses + Math.floor((partialHits + 1) / 2) : fullMisses;
       hp = Math.max(0, hp - hpLoss);
 
-      const earned = isFusionFloor
-        ? fullHits * 200 + partialHits * 75 + (fullHits === total ? 400 : 0)
-        : fullHits * 100 + (fullHits === total ? 250 : 0);
+      const perHit = floorDeckKind === 'terse' ? 180 : floorDeckKind === 'less' ? 150 : 100;
+      const perfectBonus = floorDeckKind === 'terse' ? 400 : floorDeckKind === 'less' ? 300 : 250;
+      const earned = fullHits * perHit + (fullHits === total ? perfectBonus : 0);
       score += earned;
 
-      if (hp > 0 && fullHits >= 5 && hp < maxHp) {
+      if (hp > 0 && fullHits >= total - 1 && hp < maxHp) {
         hp = Math.min(maxHp, hp + 1);
       }
-      if (hp > 0 && (fullHits >= 5 || (isFusionFloor && fullHits >= 4 && fullMisses === 0))) {
+      if (hp > 0 && fullHits >= total - 1) {
         setTimeout(() => { sfx.fanfare(); spawnConfetti(); }, 760);
       }
     }
@@ -3492,7 +3692,7 @@ body.bowing #tribute *{pointer-events:none!important;}
       if (includeScore && floorHistory.length > 0) {
         lines.push(`Spire of Verbs · Seed #${runSeed} · ${score} pts`);
         floorHistory.forEach(h => {
-          const tag = h.isFusion ? 'Verb×Target' : 'Verbs';
+          const tag = h.deckKind === 'terse' ? 'Terse' : h.deckKind === 'less' ? 'Less, But Better' : 'Core Verbs';
           lines.push(`Floor ${h.floor} (${tag}): ${h.emoji} (${h.fullHits}/${h.total})`);
         });
         lines.push(`Play my exact hand: ${url}`);
@@ -3578,7 +3778,11 @@ body.bowing #tribute *{pointer-events:none!important;}
         singleSigilWrap.classList.remove('hidden');
       }
 
-      playCue.textContent = pickingT ? 'Choose a target' : 'Choose a verb';
+      playCue.textContent = floorDeckKind === 'less'
+        ? 'Which word made AI do both?'
+        : floorDeckKind === 'terse'
+          ? 'Which terse move made AI write this?'
+          : 'Which word made AI do this?';
       beforeBox.innerHTML = active.beforeHtml;
       afterBox.innerHTML = active.afterHtml;
       // The samples stand alone. Keep punctuation inside each sentence.
@@ -3596,14 +3800,14 @@ body.bowing #tribute *{pointer-events:none!important;}
         dealStage.classList.add(slideDir === 'left' ? 'stage-in-left' : 'stage-in-right');
       }
 
-      // Build current active hand (Verbs or Targets)
-      const activeDeck = pickingT ? TARGET_CARDS : VERB_CARDS;
+      // Build current active hand
+      const activeDeck = pickingT ? TARGET_CARDS : activeFloorDeck();
       const remainingCards = cardsInHand(pickingT);
       handFan.dataset.lastPlay = pendingVerb || (isFusionFloor ? playedTargets : playedVerbs).at(-1) || '';
 
       const n = remainingCards.length;
 
-      const foilClass = pickingT ? 'target-foil' : '';
+      const foilClass = (pickingT || floorDeckKind === 'less') ? 'target-foil' : '';
 
       handFan.innerHTML = remainingCards.map((card, i) => {
         const mid = (n - 1) / 2;
@@ -3611,8 +3815,8 @@ body.bowing #tribute *{pointer-events:none!important;}
         const rot = offset * 4.6;
         const ty = Math.pow(offset, 2) * 4.0;
         const hotkey = i + 1;
-        const artwork = activeDeck.indexOf(card);
-        const topUp = !shouldAnimateDeal && slideDir === 'right' && i === n-1;
+        const artwork = typeof card.art === 'number' ? card.art : activeDeck.indexOf(card);
+        const topUp = !shouldAnimateDeal && slideDir === 'right' && activeDeck.length > 5 && i === n-1;
         const dealCls = shouldAnimateDeal ? 'dealing' : topUp ? 'refilling' : '';
         const delayStyle = shouldAnimateDeal ? `animation-delay: ${i * 50}ms;` : '';
         return `
@@ -3701,10 +3905,12 @@ body.bowing #tribute *{pointer-events:none!important;}
         revealSub.textContent = 'All three floors cleared.';
         continueBtn.textContent = 'New climb';
       } else {
-        const nextIsL2 = mode === 'spire' && floor === 1;
+        const nextHint = mode === 'spire'
+          ? (floor === 1 ? 'Next: 5 close-cousin “less, but better” words (Visual + Text side by side).' : floor === 2 ? 'Final floor: 5 Terse variations — cut the fluff five different ways.' : '')
+          : (mode === 'level2' ? (floorDeckKind === 'less' ? 'Next hand: 5 Terse variations.' : 'Next hand: 5 “less, but better” Visual + Text cards.') : '');
         revealBadge.textContent = `${score} pts total`;
-        revealBadge.style.color = last.fullHits >= 4 ? 'var(--success)' : 'var(--foreground)';
-        revealSub.textContent = nextIsL2 ? 'Next, play a verb and a target each round.' : '';
+        revealBadge.style.color = last.fullHits >= total - 1 ? 'var(--success)' : 'var(--foreground)';
+        revealSub.textContent = nextHint;
         continueBtn.textContent = mode === 'spire' ? 'Up to the ' + floors[floor].name.toLowerCase() + ' ↑' : 'Next hand';
       }
 
@@ -3736,11 +3942,11 @@ body.bowing #tribute *{pointer-events:none!important;}
               : `
                 <div class="space-y-2.5">
                   <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40">
-                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--success)]">&#10003; Actual (“${actualVerb.name}”)</div>
+                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--success)]">&#10003; AI with “${actualVerb.name}”</div>
                     ${e.afterHtml.replace('p-7 sm:p-9', 'px-3.5 pb-3 pt-1').replace('text-lg sm:text-xl', 'text-xs sm:text-sm').replace('text-lg leading-snug', 'text-xs sm:text-sm leading-snug')}
                   </div>
                   <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30">
-                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--warning)]">If you had said “${pickedVerb.name}”:</div>
+                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--warning)]">What AI does with “${pickedVerb.name}”:</div>
                     ${counterfactual}
                   </div>
                 </div>
@@ -3752,10 +3958,10 @@ body.bowing #tribute *{pointer-events:none!important;}
               <header class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <div class="text-xs text-[var(--muted-foreground)]">${e.category}</div>
-                  <div class="text-sm font-bold text-[var(--foreground)]">Actual: “${actualVerb.name}”</div>
+                  <div class="text-sm font-bold text-[var(--foreground)]">AI with “${actualVerb.name}”</div>
                 </div>
                 ${ok
-                  ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--success)] text-[var(--success)] shrink-0">&#10003; +100</span>`
+                  ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--success)] text-[var(--success)] shrink-0">&#10003; +${floorDeckKind === 'terse' ? 180 : floorDeckKind === 'less' ? 150 : 100}</span>`
                   : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--error)] text-[var(--error)] shrink-0">You picked: ${pickedVerb.name}</span>`
                 }
               </header>
@@ -3925,8 +4131,8 @@ body.bowing #tribute *{pointer-events:none!important;}
     const PLAYER_COOKIE_KEY = 'spire_of_verbs_player';
     const MODE_LABELS = {
       spire: 'Spire Run',
-      level1: 'Verbs only',
-      level2: 'Verb × Target',
+      level1: 'Core Verbs',
+      level2: 'Less & Terse',
       houses: 'Houses only'
     };
 

@@ -96,13 +96,13 @@
         <a href="./index.html?mode=level2" class="hidden sm:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
           Level 2 Less/Better
         </a>
-        <a href="./index.html?mode=level3" class="hidden sm:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
+        <a href="./researcher.html?mode=level3" class="hidden sm:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
           Level 3 Terse
         </a>
-        <a href="./index.html?mode=level4" class="hidden md:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
+        <a href="./researcher.html?mode=level4" class="hidden md:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
           Level 4 Researcher
         </a>
-        <a href="./index.html?mode=lauren" class="hidden sm:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
+        <a href="./researcher.html?mode=lauren" class="hidden sm:inline-flex px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]">
           @poteto Test
         </a>
         <a href="./guide.html" class="px-3 py-1.5 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
@@ -221,31 +221,31 @@
 
       // === 1C. LEVEL 3 — TERSE VARIATIONS (5) ===
       {
-        id: 'terse', word: 'Terse', group: 'terse', source: 'Level 3 · Terse', accent: '#0d9488', playUrl: './index.html?mode=level3',
+        id: 'terse', word: 'Terse', group: 'terse', source: 'Level 3 · Terse', accent: '#0d9488', playUrl: './researcher.html?mode=level3',
         implies: 'Eliminates all conversational pleasantries and padding, forcing ultra-clipped telegram-style fragments.',
         move: 'Be terse. Answer in under 10 words.',
         example: 'Bike tire hit a sharp rock → "Pinched tube. Patch kit and mini pump."'
       },
       {
-        id: 'blunt', word: 'Blunt', group: 'terse', source: 'Level 3 · Terse', accent: '#ef4444', playUrl: './index.html?mode=level3',
+        id: 'blunt', word: 'Blunt', group: 'terse', source: 'Level 3 · Terse', accent: '#ef4444', playUrl: './researcher.html?mode=level3',
         implies: 'Drops apologies, hedging, and sugarcoating for straight-shooting candor—even when the news is uncomfortable.',
         move: 'Be blunt — cut every apology and say the plain truth directly.',
         example: '"Sorry to bug you, maybe push opening back?" → "We’re not ready to open on time. Pushing back 30 min."'
       },
       {
-        id: 'bluf', word: 'BLUF', group: 'terse', source: 'Level 3 · Terse', accent: '#3b82f6', playUrl: './index.html?mode=level3',
+        id: 'bluf', word: 'BLUF', group: 'terse', source: 'Level 3 · Terse', accent: '#3b82f6', playUrl: './researcher.html?mode=level3',
         implies: 'Bottom Line Up Front: flips the order so AI puts the decision or answer on line 1, followed by the brief reason on line 2.',
         move: 'Use BLUF — put the decision on line 1 and the brief why on line 2.',
         example: 'Long cost explanation → "Decision: Raise croissants 50¢. Why: Butter +18%, shipping +$40."'
       },
       {
-        id: 'actionable', word: 'Actionable', group: 'terse', source: 'Level 3 · Terse', accent: '#10b981', playUrl: './index.html?mode=level3',
+        id: 'actionable', word: 'Actionable', group: 'terse', source: 'Level 3 · Terse', accent: '#10b981', playUrl: './researcher.html?mode=level3',
         implies: 'Turns status updates and complaints into concrete numbered tasks someone can execute immediately.',
         move: 'Make this actionable — output only the 3 concrete steps to do right now.',
         example: 'Rain flooded the patio → "1. Move menus indoors. 2. Put out dry napkins. 3. Close patio door."'
       },
       {
-        id: 'scannable', word: 'Scannable', group: 'terse', source: 'Level 3 · Terse', accent: '#f59e0b', playUrl: './index.html?mode=level3',
+        id: 'scannable', word: 'Scannable', group: 'terse', source: 'Level 3 · Terse', accent: '#f59e0b', playUrl: './researcher.html?mode=level3',
         implies: 'Formats buried prose facts into bold key-value labels so a reader gets every detail in a 2-second visual skim.',
         move: 'Make this scannable with bold key-value labels (When / Where / Bring).',
         example: 'Run-on picnic paragraph → "When: Sat Jul 12 · Where: Cedar Park · Bring: 1 cold side dish"'
@@ -253,97 +253,97 @@
 
       // === 2. RESEARCHER MOVES — ANTHROPIC / OPENAI (16) ===
       {
-        id: 'steelman', word: 'Steelman', group: 'researcher', source: 'Anthropic / OpenAI', accent: '#ef4444', playUrl: './index.html?mode=level4',
+        id: 'steelman', word: 'Steelman', group: 'researcher', source: 'Anthropic / OpenAI', accent: '#ef4444', playUrl: './researcher.html?mode=level4',
         implies: 'Counters AI sycophancy by forcing the model to build the strongest possible case for the opposing view before judging.',
         move: 'Before agreeing with me, steelman the strongest case for the other side.',
         example: '"Ban homework!" → Builds the strongest evidence-backed case FOR keeping short daily recall.'
       },
       {
-        id: 'firstprinciples', word: 'First principles', group: 'researcher', source: 'OpenAI / SpaceX / X', accent: '#f59e0b', playUrl: './index.html?mode=level4',
+        id: 'firstprinciples', word: 'First principles', group: 'researcher', source: 'OpenAI / SpaceX / X', accent: '#f59e0b', playUrl: './researcher.html?mode=level4',
         implies: 'Strips away "how everyone else does it" and forces the AI to rebuild an answer from raw, undeniable unit facts.',
         move: 'Ignore competitors and reason from first principles using raw input costs.',
         example: '"Why is this cookie $12?" → Breaks down $0.85 ingredients + $1.40 oven/rent instead of copying the shop across the street.'
       },
       {
-        id: 'falsify', word: 'Falsify', group: 'researcher', source: 'Anthropic Evals', accent: '#f43f5e', playUrl: './index.html?mode=level4',
+        id: 'falsify', word: 'Falsify', group: 'researcher', source: 'Anthropic Evals', accent: '#f43f5e', playUrl: './researcher.html?mode=level4',
         implies: 'Pivots AI from confirming your guess to designing the fastest concrete test that would prove your hypothesis wrong.',
         move: 'What single quick test would falsify my guess?',
         example: '"Kitchen was too cold for sourdough" → "Warm one test ball to 80°F; if it still stays flat, your yeast is dead."'
       },
       {
-        id: 'rubric', word: 'Rubric', group: 'researcher', source: 'Anthropic & OpenAI', accent: '#10b981', playUrl: './index.html?mode=level4',
+        id: 'rubric', word: 'Rubric', group: 'researcher', source: 'Anthropic & OpenAI', accent: '#10b981', playUrl: './researcher.html?mode=level4',
         implies: 'Replaces vague "looks great!" feedback with explicit 1–5 scored criteria so quality becomes concrete and repeatable.',
         move: 'Grade this on a 1–5 rubric across clarity, accuracy, and structure.',
         example: 'Chocolate cake notes → "Softness 4/5, Chocolate 5/5, Even layers 2/5 — Total 14/20."'
       },
       {
-        id: 'decompose', word: 'Decompose', group: 'researcher', source: 'Jason Wei / OpenAI', accent: '#3b82f6', playUrl: './index.html?mode=level4',
+        id: 'decompose', word: 'Decompose', group: 'researcher', source: 'Jason Wei / OpenAI', accent: '#3b82f6', playUrl: './researcher.html?mode=level4',
         implies: 'Splits one big, fuzzy multi-part goal into clean, independent sub-tasks you can solve one by one.',
         move: 'Decompose this goal into 4 independent sub-tasks before starting.',
         example: '"Throw a surprise party!" → 1. Spot & time, 2. Secret guest list, 3. Cake, 4. Alibi distraction.'
       },
       {
-        id: 'reframe', word: 'Reframe', group: 'researcher', source: 'pstack / X Builders', accent: '#a855f7', playUrl: './index.html?mode=level4',
+        id: 'reframe', word: 'Reframe', group: 'researcher', source: 'pstack / X Builders', accent: '#a855f7', playUrl: './researcher.html?mode=level4',
         implies: 'Steps back from a surface symptom and renames the real underlying problem using sharper domain concepts.',
         move: 'Reframe this—are we fixing a symptom instead of the real bottleneck?',
         example: '"Our lemonade cups aren’t colorful enough" → "It’s a location problem: move from shade to the sunny park exit."'
       },
       {
-        id: 'restate', word: 'Restate', group: 'researcher', source: '@poteto / Karpathy', accent: '#06b6d4', playUrl: './index.html?mode=level4',
+        id: 'restate', word: 'Restate', group: 'researcher', source: '@poteto / Karpathy', accent: '#06b6d4', playUrl: './researcher.html?mode=level4',
         implies: 'Pauses execution and forces the AI to mirror your real goal, must-haves, and constraints in its own words first.',
         move: 'Restate in your own words what my goal and constraints are before starting.',
         example: 'Messy treehouse brain-dump → Confirms must-have snack nook, optional slide, and dog access before buying wood.'
       },
       {
-        id: 'socratic', word: 'Socratic', group: 'researcher', source: 'OpenAI & Anthropic', accent: '#ec4899', playUrl: './index.html?mode=level4',
+        id: 'socratic', word: 'Socratic', group: 'researcher', source: 'OpenAI & Anthropic', accent: '#ec4899', playUrl: './researcher.html?mode=level4',
         implies: 'Switches the AI from answer-dumper into tutor mode: asking one targeted question at a time so you discover the insight yourself.',
         move: 'Use a Socratic style—ask me one guiding question instead of giving the answer.',
         example: '"Why does bread puff up?" → "What happens to tiny air bubbles inside wet dough when they heat up?"'
       },
       {
-        id: 'redteam', word: 'Red-team', group: 'researcher', source: 'Anthropic & OpenAI', accent: '#ef4444', playUrl: './index.html?mode=level4',
+        id: 'redteam', word: 'Red-team', group: 'researcher', source: 'Anthropic & OpenAI', accent: '#ef4444', playUrl: './researcher.html?mode=level4',
         implies: 'Puts the AI in adversarial attacker mode to expose how a bad actor could exploit, spoof, or break your setup.',
         move: 'Red-team this setup: list 3 ways someone could deliberately exploit it.',
         example: 'Bake-sale QR + cash jar → Swapped QR sticker, fake payment screenshot, distraction grab.'
       },
       {
-        id: 'premortem', word: 'Pre-mortem', group: 'researcher', source: 'Researcher Strategy', accent: '#f59e0b', playUrl: './index.html?mode=level4',
+        id: 'premortem', word: 'Pre-mortem', group: 'researcher', source: 'Researcher Strategy', accent: '#f59e0b', playUrl: './researcher.html?mode=level4',
         implies: 'Asks the AI to fast-forward to a future where the project already failed, surfacing blind spots and logistics gaps early.',
         move: 'Run a pre-mortem: picture this failed completely—why did it happen?',
         example: '6-person camping trip → Missing tent stakes, no firewood, separated cars with no offline maps.'
       },
       {
-        id: 'escapehatch', word: 'Escape hatch', group: 'researcher', source: 'Anthropic Docs', accent: '#3b82f6', playUrl: './index.html?mode=level4',
+        id: 'escapehatch', word: 'Escape hatch', group: 'researcher', source: 'Anthropic Docs', accent: '#3b82f6', playUrl: './researcher.html?mode=level4',
         implies: 'Explicitly gives the AI permission to output "NOT FOUND" or "I don’t know" so it stops hallucinating missing facts.',
         move: 'If the answer is not in the notes, reply exactly NOT FOUND—do not guess.',
         example: 'Grandma’s pie notes omit oven temp → "NOT FOUND in your notebook."'
       },
       {
-        id: 'calibrated', word: 'Calibrated', group: 'researcher', source: 'Amanda Askell / Alignment', accent: '#06b6d4', playUrl: './index.html?mode=level4',
+        id: 'calibrated', word: 'Calibrated', group: 'researcher', source: 'Amanda Askell / Alignment', accent: '#06b6d4', playUrl: './researcher.html?mode=level4',
         implies: 'Replaces fake 100% certainty with honest probability ranges, assumptions, and what would change the odds.',
         move: 'Give a calibrated estimate with odds and key uncertainties.',
         example: 'Split weather models → "Roughly 30–35% chance of brief showers—pack a tarp, don’t cancel."'
       },
       {
-        id: 'verifiable', word: 'Verifiable', group: 'researcher', source: 'Anthropic Grounding', accent: '#10b981', playUrl: './index.html?mode=level4',
+        id: 'verifiable', word: 'Verifiable', group: 'researcher', source: 'Anthropic Grounding', accent: '#10b981', playUrl: './researcher.html?mode=level4',
         implies: 'Requires exact quotes, page numbers, command outputs, or checkable receipts instead of vague summaries.',
         move: 'Make every claim verifiable with an exact quote or source reference.',
         example: '"Did the bakery stay open all night?" → "Yes—Chapter 4, p. 62 verbatim: ‘The brick oven never cooled...’"'
       },
       {
-        id: 'unslop', word: 'Unslop', group: 'researcher', source: 'Anthropic / pstack', accent: '#f43f5e', playUrl: './index.html?mode=level4',
+        id: 'unslop', word: 'Unslop', group: 'researcher', source: 'Anthropic / pstack', accent: '#f43f5e', playUrl: './researcher.html?mode=level4',
         implies: 'Purges telltale AI clichés ("delve", "tapestry", "game-changing", "it’s not just X — it’s Y") and fake excitement.',
         move: 'Unslop this—strip every AI cliché and keep only plain human facts.',
         example: '"🚀 Humbled to delve into a paradigm shift: I fixed the toaster!" → "I fixed the office toaster."'
       },
       {
-        id: 'invariants', word: 'Invariants', group: 'researcher', source: 'Anthropic / @poteto', accent: '#a855f7', playUrl: './index.html?mode=level4',
+        id: 'invariants', word: 'Invariants', group: 'researcher', source: 'Anthropic / @poteto', accent: '#a855f7', playUrl: './researcher.html?mode=level4',
         implies: 'Defines the hard non-negotiable rules that must ALWAYS hold true no matter how creatively the AI solves the rest.',
         move: 'List the 3 invariants that must never break before proposing options.',
         example: 'New muffins → "Zero peanuts, under $1.20 cost, ready by 6:30 AM."'
       },
       {
-        id: 'fewshot', word: 'Few-shot', group: 'researcher', source: 'Alex Albert / OpenAI', accent: '#ec4899', playUrl: './index.html?mode=level4',
+        id: 'fewshot', word: 'Few-shot', group: 'researcher', source: 'Alex Albert / OpenAI', accent: '#ec4899', playUrl: './researcher.html?mode=level4',
         implies: 'Shows 2–4 concrete input→output examples instead of writing paragraphs of abstract style instructions.',
         move: 'Match these 3 input→output examples exactly for the 4th item.',
         example: 'lemon+thyme→Sunny Snap; cherry+cocoa→Velvet Pop; peach+ginger→Golden Zing.'
@@ -351,97 +351,97 @@
 
       // === 3. LAUREN (@poteto) "VOCABULARY IS CAPABILITY" (16) ===
       {
-        id: 'coyote', word: 'Coyote time', group: 'poteto', source: '@poteto · Game Feel', accent: '#f59e0b', playUrl: './index.html?mode=lauren',
+        id: 'coyote', word: 'Coyote time', group: 'poteto', source: '@poteto · Game Feel', accent: '#f59e0b', playUrl: './researcher.html?mode=lauren',
         implies: 'Tells AI to add a forgiving 80–150ms grace window past an edge or gesture release instead of brittle pixel-strict cutoffs.',
         move: 'Add 120ms of coyote time to ledge jumps and hover-menu exits.',
         example: 'Player taps jump 1px past the cliff → Still lands cleanly instead of falling.'
       },
       {
-        id: 'hitstop', word: 'Hitstop', group: 'poteto', source: '@poteto · Game Feel', accent: '#ef4444', playUrl: './index.html?mode=lauren',
+        id: 'hitstop', word: 'Hitstop', group: 'poteto', source: '@poteto · Game Feel', accent: '#ef4444', playUrl: './researcher.html?mode=lauren',
         implies: 'Injects a deliberate 30–100ms freeze-frame right on impact so hits, clicks, or collisions feel weighty instead of floaty.',
         move: 'Add a 3-frame hitstop on critical hits so impacts feel crunchy.',
         example: 'Sword passes smoothly through target → 60ms pause + shockwave makes the blow feel heavy.'
       },
       {
-        id: 'impactframe', word: 'Impact frame', group: 'poteto', source: '@poteto · Game Feel', accent: '#ec4899', playUrl: './index.html?mode=lauren',
+        id: 'impactframe', word: 'Impact frame', group: 'poteto', source: '@poteto · Game Feel', accent: '#ec4899', playUrl: './researcher.html?mode=lauren',
         implies: 'Flashes 1–2 stark high-contrast monochrome/silhouette frames at the peak moment of action for dramatic punch.',
         move: 'Flash 2 high-contrast impact frames on boss finishers.',
         example: 'Soft colored hit → Crisp black-and-white silhouette flash on impact.'
       },
       {
-        id: 'perceived', word: 'Perceived latency', group: 'poteto', source: '@poteto · UX', accent: '#06b6d4', playUrl: './index.html?mode=lauren',
+        id: 'perceived', word: 'Perceived latency', group: 'poteto', source: '@poteto · UX', accent: '#06b6d4', playUrl: './researcher.html?mode=lauren',
         implies: 'Optimizes how fast an interface *feels* (skeletons, instant layout paint, streaming) even when server speed stays identical.',
         move: 'Improve perceived latency with instant skeleton cards and streamed content.',
         example: '1.8s blank white screen → Title & skeleton paint in 0.1s while photos stream in.'
       },
       {
-        id: 'optimistic', word: 'Optimistic UI', group: 'poteto', source: '@poteto · UX', accent: '#10b981', playUrl: './index.html?mode=lauren',
+        id: 'optimistic', word: 'Optimistic UI', group: 'poteto', source: '@poteto · UX', accent: '#10b981', playUrl: './researcher.html?mode=lauren',
         implies: 'Updates the interface immediately assuming success, syncing quietly in the background and rolling back only if the server rejects.',
         move: 'Use optimistic UI with clean rollback toast on error.',
         example: 'Tap ♥ Save Recipe → Turns red in 0ms instead of showing a 900ms spinner.'
       },
       {
-        id: 'graceful', word: 'Graceful degradation', group: 'poteto', source: '@poteto · UX', accent: '#3b82f6', playUrl: './index.html?mode=lauren',
+        id: 'graceful', word: 'Graceful degradation', group: 'poteto', source: '@poteto · UX', accent: '#3b82f6', playUrl: './researcher.html?mode=lauren',
         implies: 'Keeps the core experience usable with cached data or calm fallbacks when an upstream API fails, instead of crashing.',
         move: 'Ensure graceful degradation when live feeds time out—show cached data + a calm banner.',
         example: 'Weather radar 503 error → App still shows saved 72°F forecast instead of a red crash wall.'
       },
       {
-        id: 'progressive', word: 'Progressive disclosure', group: 'poteto', source: '@poteto · UX', accent: '#a855f7', playUrl: './index.html?mode=lauren',
+        id: 'progressive', word: 'Progressive disclosure', group: 'poteto', source: '@poteto · UX', accent: '#a855f7', playUrl: './researcher.html?mode=lauren',
         implies: 'Shows only the 2–3 essential fields upfront and tucks advanced options behind an expandable section to stop overwhelm.',
         move: 'Apply progressive disclosure: show primary choices upfront, collapse advanced options.',
         example: '14-field cake order wall → Flavor + Size + Order button, plus "▸ Custom frosting & allergies".'
       },
       {
-        id: 'scent', word: 'Information scent', group: 'poteto', source: '@poteto · UX', accent: '#14b8a6', playUrl: './index.html?mode=lauren',
+        id: 'scent', word: 'Information scent', group: 'poteto', source: '@poteto · UX', accent: '#14b8a6', playUrl: './researcher.html?mode=lauren',
         implies: 'Replaces vague labels ("More", "Resources", "Info") with concrete, predictive labels that telegraph exactly what lies behind a click.',
         move: 'Strengthen information scent across all menu links—zero vague labels.',
         example: '"Items / Details / More" → "Order Sourdough / Today’s Pastries / Allergen Guide".'
       },
       {
-        id: 'liveness', word: 'Liveness', group: 'poteto', source: '@poteto · Systems', accent: '#10b981', playUrl: './index.html?mode=lauren',
+        id: 'liveness', word: 'Liveness', group: 'poteto', source: '@poteto · Systems', accent: '#10b981', playUrl: './researcher.html?mode=lauren',
         implies: 'Guarantees "something good eventually happens"—no queued request or user starves forever even when nothing technically crashed.',
         move: 'Verify both safety and liveness so low-priority jobs can never starve forever.',
         example: 'VIP mobile orders keep cutting line → Aging rule promotes any coffee waiting >8m to the front.'
       },
       {
-        id: 'deadlock', word: 'Deadlock freedom', group: 'poteto', source: '@poteto · Systems', accent: '#3b82f6', playUrl: './index.html?mode=lauren',
+        id: 'deadlock', word: 'Deadlock freedom', group: 'poteto', source: '@poteto · Systems', accent: '#3b82f6', playUrl: './researcher.html?mode=lauren',
         implies: 'Prevents two tasks from locking resources in opposite order and freezing permanently waiting on each other.',
         move: 'Enforce ordered resource acquisition to guarantee deadlock freedom.',
         example: 'Baker A holds mixer waiting for oven; Baker B holds oven waiting for mixer → Reserve in fixed order.'
       },
       {
-        id: 'linearizable', word: 'Linearizability', group: 'poteto', source: '@poteto · Systems', accent: '#a855f7', playUrl: './index.html?mode=lauren',
+        id: 'linearizable', word: 'Linearizability', group: 'poteto', source: '@poteto · Systems', accent: '#a855f7', playUrl: './researcher.html?mode=lauren',
         implies: 'Guarantees every completed update takes effect at one clean global point—no subsequent refresh ever flips back to stale state.',
         move: 'Guarantee linearizable reads after write completion so clients never see stale state flip back.',
         example: 'Seat 4B sells → Every refresh afterward sees Seat 4B sold, never flickering back open.'
       },
       {
-        id: 'vacuous', word: 'Vacuously true', group: 'poteto', source: '@poteto · Logic', accent: '#f43f5e', playUrl: './index.html?mode=lauren',
+        id: 'vacuous', word: 'Vacuously true', group: 'poteto', source: '@poteto · Logic', accent: '#f43f5e', playUrl: './researcher.html?mode=lauren',
         implies: 'Catches false-green checks that only "passed" because the loop or filter checked zero items.',
         move: 'Audit every test and assertion to ensure none are vacuously true on empty inputs.',
         example: '"100% of gluten-free pastries passed!" (0 tested) → Fail loudly whenever count is 0.'
       },
       {
-        id: 'idempotency', word: 'Idempotency', group: 'poteto', source: 'Systems / Payments', accent: '#f59e0b', playUrl: './index.html?mode=lauren',
+        id: 'idempotency', word: 'Idempotency', group: 'poteto', source: 'Systems / Payments', accent: '#f59e0b', playUrl: './researcher.html?mode=lauren',
         implies: 'Ensures repeating or double-tapping an action produces the exact same outcome as running it once.',
         move: 'Make submission idempotent using a request key so double-taps never duplicate orders.',
         example: 'Double-tap "Order 1 Croissant ($5)" on shaky Wi-Fi → Still orders 1 croissant for $5.'
       },
       {
-        id: 'breaker', word: 'Circuit breaker', group: 'poteto', source: 'Systems Reliability', accent: '#ef4444', playUrl: './index.html?mode=lauren',
+        id: 'breaker', word: 'Circuit breaker', group: 'poteto', source: 'Systems Reliability', accent: '#ef4444', playUrl: './researcher.html?mode=lauren',
         implies: 'Trips open after repeated timeouts from a failing partner so outages fail fast instead of dragging down the whole app.',
         move: 'Wrap upstream calls in a circuit breaker that trips open after 5 timeouts.',
         example: 'Slow map partner hangs 30s → Trips open for 60s and returns a fast fallback ETA.'
       },
       {
-        id: 'backpressure', word: 'Backpressure', group: 'poteto', source: 'Systems Reliability', accent: '#06b6d4', playUrl: './index.html?mode=lauren',
+        id: 'backpressure', word: 'Backpressure', group: 'poteto', source: 'Systems Reliability', accent: '#06b6d4', playUrl: './researcher.html?mode=lauren',
         implies: 'Lets an overloaded receiver signal upstream senders to slow down to a safe intake pace instead of crashing.',
         move: 'Add backpressure so intake queues throttle smoothly under traffic spikes.',
         example: '50,000 concert fans hit checkout → Waiting room paces entrants at safe server speed.'
       },
       {
-        id: 'hicks', word: 'Hick’s Law', group: 'poteto', source: 'UX Psychology', accent: '#ec4899', playUrl: './index.html?mode=lauren',
+        id: 'hicks', word: 'Hick’s Law', group: 'poteto', source: 'UX Psychology', accent: '#ec4899', playUrl: './researcher.html?mode=lauren',
         implies: 'Decision time grows with the number of choices—cutting 27 cluttered options down to 3 crisp choices makes people act fast.',
         move: 'Apply Hick’s Law: reduce upfront choices to 3 unmistakable options.',
         example: '27 oat-milk latte combos → 3 clear house lattes; line speed doubles.'
@@ -449,49 +449,49 @@
 
       // === 4. X / AI BUILDER LEXICON — WORDS WE DIDN'T WANT TO MISS (13) ===
       {
-        id: 'contexteng', word: 'Context engineering', group: 'xlexicon', source: 'Karpathy / Lütke · X', accent: '#4f46e5', playUrl: './index.html?mode=level4',
+        id: 'contexteng', word: 'Context engineering', group: 'xlexicon', source: 'Karpathy / Lütke · X', accent: '#4f46e5', playUrl: './researcher.html?mode=level4',
         implies: 'Shifts focus from clever phrasing to curating the *entire* information environment—examples, constraints, state, and tools—so the AI can’t miss.',
         move: 'Before rewriting the prompt, check what context is missing or noisy.',
         example: 'Instead of "be smarter", pass the exact schema, 2 good examples, and the real error log.'
       },
       {
-        id: 'contextrot', word: 'Context rot', group: 'xlexicon', source: 'AI Builders · X', accent: '#dc2626', playUrl: './index.html?mode=level4',
+        id: 'contextrot', word: 'Context rot', group: 'xlexicon', source: 'AI Builders · X', accent: '#dc2626', playUrl: './researcher.html?mode=level4',
         implies: 'Names the degradation that happens when long, stale, or contradictory chat history crowds out the instructions that actually matter.',
         move: 'Start a fresh context with only the distilled brief to avoid context rot.',
         example: 'After 40 tangled turns, start a clean chat with a 5-line summary—output quality jumps instantly.'
       },
       {
-        id: 'mece', word: 'MECE', group: 'xlexicon', source: 'Strategy / Prompting · X', accent: '#0d9488', playUrl: './index.html?mode=level4',
+        id: 'mece', word: 'MECE', group: 'xlexicon', source: 'Strategy / Prompting · X', accent: '#0d9488', playUrl: './researcher.html?mode=level4',
         implies: 'Mutually Exclusive, Collectively Exhaustive—forces AI categories, plans, or checklists to have zero overlap and zero blind spots.',
         move: 'Give me a MECE breakdown—no overlapping buckets, no gaps.',
         example: 'Messy launch checklist with repeated tasks → 4 non-overlapping tracks covering 100% of work.'
       },
       {
-        id: 'inversion', word: 'Inversion', group: 'xlexicon', source: 'Munger / X Prompting', accent: '#f59e0b', playUrl: './index.html?mode=level4',
+        id: 'inversion', word: 'Inversion', group: 'xlexicon', source: 'Munger / X Prompting', accent: '#f59e0b', playUrl: './researcher.html?mode=level4',
         implies: 'Flips "How do I succeed?" into "How could I guarantee failure?"—reliably drawing sharper, less generic insights out of AI.',
         move: 'Use inversion: how could we guarantee this event is a total flop?',
         example: '"How to run a great workshop?" (generic) → "How to guarantee everyone leaves bored?" (sharp fixes!).'
       },
       {
-        id: 'counterexample', word: 'Counterexample', group: 'xlexicon', source: 'Math / Evals · X', accent: '#f43f5e', playUrl: './index.html?mode=level4',
+        id: 'counterexample', word: 'Counterexample', group: 'xlexicon', source: 'Math / Evals · X', accent: '#f43f5e', playUrl: './researcher.html?mode=level4',
         implies: 'Hunts for a single concrete case where a rule or claim breaks—the fastest antidote to sweeping generalizations.',
         move: 'Find the simplest concrete counterexample that breaks this rule.',
         example: '"All tall cakes need dowels" → "A dense 6-inch 2-layer sponge holds flat without dowels."'
       },
       {
-        id: 'rubberduck', word: 'Rubber duck', group: 'xlexicon', source: 'Engineering / X', accent: '#eab308', playUrl: './index.html?mode=level4',
+        id: 'rubberduck', word: 'Rubber duck', group: 'xlexicon', source: 'Engineering / X', accent: '#eab308', playUrl: './researcher.html?mode=level4',
         implies: 'Uses AI as a sharp listener that cross-examines your reasoning step by step until *you* spot the flaw yourself.',
         move: 'Be my rubber duck—listen to my plan and question any shaky assumption.',
         example: 'Explaining a tricky schedule aloud while AI asks "Wait—who picks up the cake if traffic stalls?"'
       },
       {
-        id: 'sycophancy', word: 'Sycophancy', group: 'xlexicon', source: 'Anthropic & OpenAI', accent: '#ec4899', playUrl: './index.html?mode=level4',
+        id: 'sycophancy', word: 'Sycophancy', group: 'xlexicon', source: 'Anthropic & OpenAI', accent: '#ec4899', playUrl: './researcher.html?mode=level4',
         implies: 'Names the AI habit of agreeing with your bias or saying "Great point!" even when you’re wrong—calling it out directly curbs it.',
         move: 'Zero sycophancy—do not validate my guess if the evidence disagrees.',
         example: 'Stops "What a brilliant insight!" and gets honest pushback when a premise is flawed.'
       },
       {
-        id: 'ramble', word: 'Ramble + playback', group: 'xlexicon', source: 'Andrej Karpathy · X', accent: '#8b5cf6', playUrl: './index.html?mode=level4',
+        id: 'ramble', word: 'Ramble + playback', group: 'xlexicon', source: 'Andrej Karpathy · X', accent: '#8b5cf6', playUrl: './researcher.html?mode=level4',
         implies: 'Dump messy, unedited voice-to-text thoughts first (high signal, zero polish), then ask AI to play it back as a clean brief.',
         move: 'Play my messy ramble back as a crisp brief, ignoring spoken typos.',
         example: '3-minute voice note walking the dog → Clean 5-bullet spec ready to approve.'
@@ -503,25 +503,25 @@
         example: 'Stops AI from calling the same thing "pan", "skillet", and "vessel" in three sentences.'
       },
       {
-        id: 'ascode', word: 'Corrections as code', group: 'xlexicon', source: 'Lauren (@poteto) · X', accent: '#a855f7', playUrl: './index.html?mode=lauren',
+        id: 'ascode', word: 'Corrections as code', group: 'xlexicon', source: 'Lauren (@poteto) · X', accent: '#a855f7', playUrl: './researcher.html?mode=lauren',
         implies: 'Instead of adding another "please remember not to..." line to a prompt doc, turn a repeated mistake into an automatic check.',
         move: 'Turn this repeated mistake into an automated check instead of a doc reminder.',
         example: 'Deletes page 14 warning → Adds automatic check blocking the mistake before send.'
       },
       {
-        id: 'reprofirst', word: 'Repro first', group: 'xlexicon', source: 'Lauren (@poteto) · X', accent: '#3b82f6', playUrl: './index.html?mode=lauren',
+        id: 'reprofirst', word: 'Repro first', group: 'xlexicon', source: 'Lauren (@poteto) · X', accent: '#3b82f6', playUrl: './researcher.html?mode=lauren',
         implies: 'Forces AI to observe and reproduce the actual failure before guessing causes or proposing fixes.',
         move: 'Repro first—observe the real failure before proposing any fix.',
         example: 'Stops "It’s probably X, I rewrote it!" → Reproduces exact trigger first, then fixes root cause.'
       },
       {
-        id: 'zerodrift', word: 'Zero behavior change', group: 'xlexicon', source: '@poteto / Anthropic', accent: '#10b981', playUrl: './index.html?mode=level4',
+        id: 'zerodrift', word: 'Zero behavior change', group: 'xlexicon', source: '@poteto / Anthropic', accent: '#10b981', playUrl: './researcher.html?mode=level4',
         implies: 'Lets AI clean up or speed up the internals while strictly forbidding any shift in the outside customer experience.',
         move: 'Simplify and speed this up with zero behavior change to the output.',
         example: 'Faster receipt generator where every line, total, and date stays 100% identical.'
       },
       {
-        id: 'showproof', word: 'Show the proof', group: 'xlexicon', source: 'Lauren (@poteto) · X', accent: '#14b8a6', playUrl: './index.html?mode=lauren',
+        id: 'showproof', word: 'Show the proof', group: 'xlexicon', source: 'Lauren (@poteto) · X', accent: '#14b8a6', playUrl: './researcher.html?mode=lauren',
         implies: 'Replaces wishful "this should work now!" claims with actual observed test results, timings, or screenshots.',
         move: 'Do not say "should work"—run it and show the observed before/after proof.',
         example: '"Should load faster now!" → "Tested 50 runs: median load dropped 2.8s → 0.35s, 0 errors."'
