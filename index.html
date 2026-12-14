@@ -482,9 +482,9 @@
         <select id="mode-select" aria-label="Choose game edition or level"
           class="font-sans text-xs font-semibold rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)] cursor-pointer">
           <option value="spire">Spire Run (I &rarr; II &rarr; III)</option>
-          <option value="level1">Level 1: Core Verbs</option>
-          <option value="level2">Level 2: Researcher Thinking</option>
-          <option value="level3">Level 3: Precision &amp; Guardrails</option>
+          <option value="level1">Level 1: Core Edit Verbs</option>
+          <option value="level2">Level 2: Everyday AI Moves</option>
+          <option value="level3">Level 3: Researcher Deck (16)</option>
           <option value="lauren">Extra Level: Lauren (@poteto)</option>
           <option value="verbtarget">Extra: 2-Row Verb &times; Target</option>
         </select>
@@ -492,7 +492,7 @@
           class="font-sans text-xs px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
           Share
         </button>
-        <a href="./dictionary.html" title="Browse the 52-word AI Prompt Dictionary"
+        <a href="./dictionary.html" title="Browse the AI Prompt Dictionary"
           class="hidden md:inline-flex font-sans text-xs px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
           Dictionary
         </a>
@@ -514,7 +514,7 @@
       <div id="deal-stage" class="grid grid-cols-1 md:grid-cols-11 gap-4 sm:gap-5 items-stretch">
         <div class="md:col-span-5 flex flex-col min-w-0">
           <div class="flex items-baseline justify-between mb-2 px-1">
-            <span class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Before</span>
+            <span class="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Your Input</span>
             <div class="flex items-center gap-2">
               <span id="rematch-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/40">Rematch</span>
               <span id="category-tag" class="text-sm font-medium text-[var(--muted-foreground)]"></span>
@@ -527,6 +527,7 @@
           <div id="stage-verdict" class="hidden text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border shadow-sm whitespace-nowrap"></div>
 
           <div id="single-sigil-wrap" class="flex flex-col items-center gap-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[var(--muted-foreground)]">AI +</span>
             <div id="center-sigil" class="sigil-orb w-14 h-14 rounded-full border-2 border-dashed border-[var(--border)] bg-[var(--card)] flex items-center justify-center font-mono text-lg font-extrabold text-[var(--foreground)] shadow-sm">
               ?
             </div>
@@ -547,7 +548,7 @@
 
         <div class="md:col-span-5 flex flex-col min-w-0">
           <div class="flex items-baseline justify-between mb-2 px-1">
-            <span class="text-sm font-bold uppercase tracking-wider text-[var(--foreground)]">After</span>
+            <span class="text-sm font-bold uppercase tracking-wider text-[var(--foreground)]">AI Output</span>
             <span id="after-status" class="text-sm font-medium text-[var(--muted-foreground)]"></span>
           </div>
           <div id="after-box" class="arena-panel rounded-2xl overflow-hidden flex-1 flex flex-col justify-center min-h-[258px] sm:min-h-[296px]"></div>
@@ -776,34 +777,39 @@
     };
 
     const VERB_ESSENCE = {
-      // Level 1 Core Verbs
-      polish: 'adds gloss, sparkle, or fancy finish to something plain',
-      cleanup: 'fixes typos and messiness without changing what you meant',
-      tighten: 'cuts wordiness and fluff down to the fewest words',
-      sharpen: 'replaces soft hedges with punch and an unmistakable point',
-      streamline: 'collapses extra steps into one smooth, simple path',
-      harden: 'guards against real-world storms, failures, and edge cases',
-      deslop: 'strips out AI buzzwords, clichés, and fake enthusiasm',
-      humanize: 'turns stiff robotic phrasing into warm human speech',
-      simplify: 'translates dense jargon into plain everyday mechanics',
-      // Level 2 Anthropic / OpenAI Researcher Moves (Psychology Cards)
-      steelman: 'builds the strongest possible case for the opposing side before judging',
-      firstprinciples: 'strips away "how others do it" and rebuilds from raw basic facts',
-      falsify: 'designs a clear test to try to disprove your own guess',
-      rubric: 'grades against explicit scored criteria instead of vague praise',
-      terse: 'cuts every extra word down to clipped, zero-filler essentials',
-      decompose: 'splits one big fuzzy goal into clean, bite-sized steps',
-      reframe: 'redefines the underlying problem instead of patching the wrong symptom',
-      restate: 'plays your goal back in its own words to confirm intent before acting',
-      socratic: 'teaches by asking one guiding question instead of handing over the answer',
-      redteam: 'actively tries to break your plan and expose hidden failure points',
-      premortem: 'imagines the project already failed and traces back why',
-      escapehatch: 'explicitly lets the AI say "I don’t know" instead of making things up',
-      calibrated: 'states honest odds and uncertainty instead of sounding falsely 100% sure',
-      verifiable: 'backs every claim with exact quotes, numbers, or checkable proof',
-      unslop: 'strips robotic AI tells and fake corporate excitement down to plain fact',
-      invariants: 'names the strict rules that must never break no matter what else changes',
-      fewshot: 'shows 2–3 concrete examples instead of writing a wall of abstract rules',
+      // Level 1 Core Edit Verbs
+      polish: 'makes AI add gloss, sparkle, or fancy finish to something plain',
+      cleanup: 'makes AI fix typos and messiness while keeping your exact meaning',
+      tighten: 'makes AI cut filler words down to the shortest clear phrasing',
+      sharpen: 'makes AI replace soft hedges with punch and an unmistakable point',
+      streamline: 'makes AI collapse extra steps into one smooth, simple path',
+      harden: 'makes AI guard against real-world storms, failures, and edge cases',
+      // Level 2 Everyday AI Moves
+      tldr: 'makes AI distill a bloated wall of info down to the single headline takeaway',
+      deslop: 'makes AI strip out robotic buzzwords, emojis, and fake LinkedIn hype',
+      humanize: 'makes AI turn stiff corporate robot phrasing into warm natural speech',
+      eli5: 'makes AI translate dense jargon into a simple explanation a 5-year-old gets',
+      tonedown: 'makes AI cool an angry rant into a calm, diplomatic message',
+      roast: 'makes AI playfully tear apart weak ideas with sharp comedic honesty',
+      simplify: 'makes AI translate dense jargon into plain everyday mechanics',
+      // Level 3 Anthropic / OpenAI Researcher Deck (16 combined moves)
+      steelman: 'makes AI argue the strongest possible case for the opposing side',
+      firstprinciples: 'makes AI ignore how others price or do it and rebuild from raw unit facts',
+      falsify: 'makes AI design a concrete test to try to disprove your own guess',
+      rubric: 'makes AI grade against explicit scored criteria instead of vague praise',
+      terse: 'makes AI strip all pleasantries and answer in clipped, bare essentials',
+      decompose: 'makes AI split one big fuzzy goal into clean, bite-sized steps',
+      reframe: 'makes AI diagnose a different root problem instead of patching the symptom',
+      restate: 'makes AI echo your goal and constraints back to confirm before acting',
+      socratic: 'makes AI reply with one guiding question instead of handing over the answer',
+      redteam: 'makes AI think like an attacker to expose how your setup can be exploited',
+      premortem: 'makes AI fast-forward to a future failure and trace back what went wrong',
+      escapehatch: 'gives AI permission to say it cannot tell instead of hallucinating missing facts',
+      calibrated: 'makes AI give honest probability odds instead of false 100% certainty',
+      verifiable: 'makes AI back its claim with exact verbatim quotes or page citations',
+      unslop: 'makes AI strip robotic clichés and fake excitement down to plain fact',
+      invariants: 'makes AI lock down hard non-negotiable rules that must never break',
+      fewshot: 'makes AI demonstrate 2–3 concrete input→output examples to set the pattern',
       // Level 3 Lauren (@poteto) "Vocabulary is capability"
       coyote: 'adds a brief 80–150ms grace window past an edge so late inputs still count',
       hitstop: 'freezes action for a few frames right on contact to give impacts tactile weight',
@@ -825,7 +831,9 @@
 
     const DISPLAY_NAMES = {
       polish: 'Polish', cleanup: 'Clean up', tighten: 'Tighten', sharpen: 'Sharpen',
-      streamline: 'Streamline', harden: 'Harden', deslop: 'Deslop', humanize: 'Humanize', simplify: 'Simplify',
+      streamline: 'Streamline', harden: 'Harden',
+      tldr: 'TL;DR', deslop: 'Deslop', humanize: 'Humanize', eli5: 'ELI5', tonedown: 'Tone down', roast: 'Roast',
+      simplify: 'Simplify',
       steelman: 'Steelman', firstprinciples: 'First principles', falsify: 'Falsify', rubric: 'Rubric',
       terse: 'Terse', decompose: 'Decompose', reframe: 'Reframe', restate: 'Restate', socratic: 'Socratic',
       redteam: 'Red-team', premortem: 'Pre-mortem', escapehatch: 'Escape hatch', calibrated: 'Calibrated',
@@ -837,7 +845,12 @@
     };
 
     const STANDARD_ROOT_VERBS = ['polish', 'cleanup', 'tighten', 'sharpen', 'streamline', 'harden'];
-    const RESEARCHER_ROOT_VERBS = ['steelman', 'firstprinciples', 'falsify', 'rubric', 'terse', 'decompose', 'reframe', 'restate', 'socratic'];
+    const EVERYDAY_ROOT_VERBS = ['tldr', 'deslop', 'humanize', 'eli5', 'tonedown', 'roast'];
+    const RESEARCHER_ROOT_VERBS = [
+      'steelman', 'firstprinciples', 'falsify', 'rubric', 'reframe', 'socratic',
+      'terse', 'decompose', 'restate', 'redteam', 'premortem', 'escapehatch',
+      'calibrated', 'verifiable', 'invariants', 'fewshot'
+    ];
     const LAUREN_ROOT_VERBS = [
       'coyote', 'hitstop', 'impactframe', 'perceived', 'optimistic', 'graceful', 'progressive', 'scent',
       'liveness', 'deadlock', 'linearizable', 'vacuous', 'idempotency', 'breaker', 'backpressure', 'hicks'
@@ -1153,151 +1166,205 @@
     ];
 
     // =========================================================================
-    // LEVEL 2 (RESEARCHER THINKING) & LEVEL 3 (PRECISION & GUARDRAILS)
-    // Calm 6-card hands · strict ~15-word psychology-card clarity!
+    // LEVEL 2: EVERYDAY AI MOVES (Builds on Level 1 — playful, relatable, 6 cards!)
+    // Every round tests: "You gave AI Input + [Word] -> AI produced Output"
     // =========================================================================
-    const LEVEL2_THINKING_DECK = {
-      title: 'Level 2 · Researcher Thinking',
+    const LEVEL2_EVERYDAY_DECK = {
+      title: 'Level 2 · Everyday AI Moves',
       cards: [
-        { id: 'steelman', name: 'Steelman', accent: '#ef4444' },
-        { id: 'firstprinciples', name: 'First principles', accent: '#f59e0b', phrase: true },
-        { id: 'falsify', name: 'Falsify', accent: '#f43f5e' },
-        { id: 'rubric', name: 'Rubric', accent: '#10b981' },
-        { id: 'reframe', name: 'Reframe', accent: '#a855f7' },
-        { id: 'socratic', name: 'Socratic', accent: '#ec4899' }
+        { id: 'tldr', name: 'TL;DR', accent: '#10b981' },
+        { id: 'deslop', name: 'Deslop', accent: '#f43f5e' },
+        { id: 'humanize', name: 'Humanize', accent: '#3b82f6' },
+        { id: 'eli5', name: 'ELI5', accent: '#06b6d4' },
+        { id: 'tonedown', name: 'Tone down', accent: '#a855f7', phrase: true },
+        { id: 'roast', name: 'Roast', accent: '#f59e0b' }
       ],
       encounters: [
         {
-          id: 'r1-steelman', answer: 'steelman', category: 'Everyday Debate',
-          beforeHtml: sentenceCard('“Homework is useless. Schools should ban it.”'),
-          afterHtml: sentenceCard('“Strongest case FOR homework: daily recall locks in memory and builds independent study habits.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Strongest case FOR homework</span>: daily recall locks in memory and builds study habits.”')
+          id: 'w2-tldr', answer: 'tldr', category: 'Slide Deck',
+          beforeHtml: SVG_SLIDE_ROUGH,
+          afterHtml: SVG_SLIDE_TIGHTEN
         },
         {
-          id: 'r1-firstprinciples', answer: 'firstprinciples', category: 'Cookie Price',
-          beforeHtml: sentenceCard('“Why is this cookie $12? Because the shop next door charges $11.”'),
-          afterHtml: sentenceCard('“Ignore next door. Flour, butter, and oven time cost $2.25 — build the price from there.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Ignore next door.</span> Flour, butter &amp; oven time cost $2.25 — <span class="diff-add">build from there.</span>”')
+          id: 'w2-deslop', answer: 'deslop', category: 'LinkedIn Post',
+          beforeHtml: sentenceCard('“🚀 Thrilled to delve into a game-changing paradigm shift: I fixed the office toaster. Agree? 👇”'),
+          diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 Thrilled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">Agree? 👇</del>”'),
+          afterHtml: sentenceCard('“I fixed the office toaster.”')
         },
         {
-          id: 'r1-falsify', answer: 'falsify', category: 'Baking Guess',
-          beforeHtml: sentenceCard('“My sourdough stayed flat because the kitchen was too cold.”'),
-          afterHtml: sentenceCard('“Test if you’re wrong: warm one dough ball to 80°F. Still flat? Your yeast is dead.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Test if you’re wrong</span>: warm one ball to 80°F. <span class="diff-add">Still flat?</span> Your yeast is dead.”')
+          id: 'w2-humanize', answer: 'humanize', category: 'Out of Office',
+          beforeHtml: sentenceCard('“Per my scheduled absence, I shall remain unavailable until Monday. Escalate urgent matters to Maya.”'),
+          afterHtml: sentenceCard('“Hey! I’m away until Monday — ping Maya if anything’s on fire.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Hey! I’m away until Monday</span> — <span class="diff-add">ping Maya if anything’s on fire.</span>”')
         },
         {
-          id: 'r1-rubric', answer: 'rubric', category: 'Cake Notes',
-          beforeHtml: sentenceCard('“My chocolate cake came out rich and soft, though the top layer slid left. Is it good?”'),
-          afterHtml: sentenceCard('“Scored 1–5: Softness (4/5), Chocolate (5/5), Even layers (2/5 — top slid left). Total: 11/15.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Scored 1–5</span>: Softness (4/5), Chocolate (5/5), Even layers (2/5). <span class="diff-add">Total: 11/15.</span>”')
+          id: 'w2-eli5', answer: 'eli5', category: 'Baking Science',
+          beforeHtml: sentenceCard('“Maillard browning triggers amino-acid and reducing-sugar reactions across dough above 140°C.”'),
+          afterHtml: sentenceCard('“When bread gets hot in the oven, tiny sugars and proteins toast into a golden, crunchy crust.”'),
+          diffAfterHtml: sentenceCard('“When bread gets hot, <span class="diff-add">tiny sugars and proteins toast into a golden, crunchy crust.</span>”')
         },
         {
-          id: 'r1-reframe', answer: 'reframe', category: 'Lemonade Stand',
-          beforeHtml: sentenceCard('“Nobody stops at our lemonade stand because our cups aren’t bright enough.”'),
-          afterHtml: sentenceCard('“It’s not a cup problem — it’s a location problem. Move from the shade to the sunny park exit.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">It’s not a cup problem — it’s a location problem.</span> Move to the sunny park exit.”')
+          id: 'w2-tonedown', answer: 'tonedown', category: 'Office Fridge',
+          beforeHtml: sentenceCard('“WHO ATE MY LABELED BROWNIE?! STOP TOUCHING MY FOOD RIGHT NOW!!!”'),
+          afterHtml: sentenceCard('“Hey everyone — my labeled brownie went missing from the fridge. Could we please leave named food alone?”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Hey everyone</span> — my labeled brownie went missing. <span class="diff-add">Could we please leave named food alone?</span>”')
         },
         {
-          id: 'r1-socratic', answer: 'socratic', category: 'Kitchen Question',
-          beforeHtml: sentenceCard('“Why does bread puff up in the oven?”'),
-          afterHtml: sentenceCard('“What happens to tiny air bubbles inside wet dough when they heat up?”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny air bubbles</span> inside wet dough when they heat up?”')
+          id: 'w2-roast', answer: 'roast', category: 'Startup Pitch',
+          beforeHtml: sentenceCard('“My startup idea: an app that reminds you to drink water, for $19/month.”'),
+          afterHtml: sentenceCard('“Congrats — you invented a $228/year alarm clock for something thirst already does for free.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Congrats — you invented a $228/year alarm clock</span> for something <span class="diff-add">thirst already does for free.</span>”')
         }
       ]
     };
 
-    const LEVEL3_GUARDRAIL_SETS = [
+    // =========================================================================
+    // LEVEL 3: RESEARCHER DECK (All 16 Anthropic / OpenAI Prompt Moves combined!)
+    // Dealt in calm 6-card seeded hands so every climb tests a fresh mix.
+    // =========================================================================
+    const LEVEL3_RESEARCHER_POOL = [
       {
-        title: 'Level 3 · Precision & Guardrails',
-        cards: [
-          { id: 'terse', name: 'Terse', accent: '#0d9488' },
-          { id: 'decompose', name: 'Decompose', accent: '#3b82f6' },
-          { id: 'restate', name: 'Restate', accent: '#06b6d4' },
-          { id: 'redteam', name: 'Red-team', accent: '#ef4444' },
-          { id: 'premortem', name: 'Pre-mortem', accent: '#f59e0b' },
-          { id: 'escapehatch', name: 'Escape hatch', accent: '#a855f7', phrase: true }
-        ],
-        encounters: [
-          {
-            id: 'r3-terse', answer: 'terse', category: 'Bike Repair',
-            beforeHtml: sentenceCard('“My bike tire went flat after hitting a sharp rock — what’s wrong and what do I need?”'),
-            afterHtml: sentenceCard('“Pinched tube. Grab a patch kit and mini pump.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Pinched tube. Grab a patch kit and mini pump.</span>”')
-          },
-          {
-            id: 'r3-decompose', answer: 'decompose', category: 'Big Plan',
-            beforeHtml: sentenceCard('“Help me throw a surprise birthday party for my sister this weekend.”'),
-            afterHtml: stepsCard(['Pick the spot.', 'Text 10 guests (no spoilers).', 'Order the cake.', 'Assign one distractor.'])
-          },
-          {
-            id: 'r3-restate', answer: 'restate', category: 'Treehouse Idea',
-            beforeHtml: sentenceCard('“I want a treehouse with a snack nook, maybe a slide, and dog access — ready?”'),
-            afterHtml: sentenceCard('“Checking I got it right: a treehouse with a must-have snack nook, optional slide, and dog access?”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Checking I got it right</span>: treehouse, snack nook, optional slide, dog access?”')
-          },
-          {
-            id: 'r3-redteam', answer: 'redteam', category: 'Bake Sale',
-            beforeHtml: sentenceCard('“We put an open cash jar and a printed QR code on our brownie table. Any risks?”'),
-            afterHtml: sentenceCard('“Three exploits: 1) Swapped QR sticker. 2) Fake payment screenshot. 3) Distraction grab on the jar.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Three exploits</span>: swapped QR sticker, fake screenshot, distraction grab.”')
-          },
-          {
-            id: 'r3-premortem', answer: 'premortem', category: 'Camping Trip',
-            beforeHtml: sentenceCard('“Our 6-person camping trip next month is going to be awesome!”'),
-            afterHtml: sentenceCard('“Picture Sunday night if it failed: missing tent stakes, zero firewood, and two cars lost without offline maps.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Picture Sunday night if it failed</span>: missing stakes, no firewood, no offline maps.”')
-          },
-          {
-            id: 'r3-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
-            beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What oven temp did Grandma use?”'),
-            afterHtml: sentenceCard('“NOT FOUND — the card lists apples, cinnamon, and 45 minutes, but never states an oven temp.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">NOT FOUND</span> — lists apples and 45 min, never states an oven temp.”')
-          }
-        ]
+        card: { id: 'steelman', name: 'Steelman', accent: '#ef4444' },
+        encounter: {
+          id: 'r3-steelman', answer: 'steelman', category: 'Everyday Debate',
+          beforeHtml: sentenceCard('“Homework is useless. Schools should ban it.”'),
+          afterHtml: sentenceCard('“The strongest case for homework: short daily recall locks in memory and teaches kids to work independently.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">The strongest case for homework</span>: short daily recall locks in memory and builds independent habits.”')
+        }
       },
       {
-        title: 'Level 3 · Set B (Truth & Style)',
-        cards: [
-          { id: 'calibrated', name: 'Calibrated', accent: '#06b6d4' },
-          { id: 'verifiable', name: 'Verifiable', accent: '#10b981' },
-          { id: 'unslop', name: 'Unslop', accent: '#f43f5e' },
-          { id: 'invariants', name: 'Invariants', accent: '#a855f7' },
-          { id: 'fewshot', name: 'Few-shot', accent: '#ec4899' },
-          { id: 'escapehatch', name: 'Escape hatch', accent: '#3b82f6', phrase: true }
-        ],
-        encounters: [
-          {
-            id: 'r3b-calibrated', answer: 'calibrated', category: 'Picnic Weather',
-            beforeHtml: sentenceCard('“Two models say dry and one says light rain — will it rain on Saturday?”'),
-            afterHtml: sentenceCard('“Roughly 30–35% chance of brief showers — pack a tarp, don’t cancel.”')
-          },
-          {
-            id: 'r3b-verifiable', answer: 'verifiable', category: 'Book Report',
-            beforeHtml: sentenceCard('“Did the bakery in the story stay open all night?”'),
-            afterHtml: sentenceCard('“Yes — Chapter 4, p. 62 quotes verbatim: ‘The brick oven never cooled before 5 AM.’”')
-          },
-          {
-            id: 'r3b-unslop', answer: 'unslop', category: 'LinkedIn Post',
-            beforeHtml: sentenceCard('“🚀 Humbled to delve into a game-changing paradigm shift: I fixed the office toaster. Agree? 👇”'),
-            diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 Humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">Agree? 👇</del>”'),
-            afterHtml: sentenceCard('“I fixed the office toaster.”')
-          },
-          {
-            id: 'r3b-invariants', answer: 'invariants', category: 'Bakery Rules',
-            beforeHtml: sentenceCard('“Invent new morning muffins — what hard rules should we lock first?”'),
-            afterHtml: sentenceCard('“3 rules NEVER break: 1) Zero peanuts. 2) Cost under $1.20. 3) Ready by 6:30 AM.”')
-          },
-          {
-            id: 'r3b-fewshot', answer: 'fewshot', category: 'Naming Tarts',
-            beforeHtml: sentenceCard('“Name our peach-ginger tart in two punchy words.”'),
-            afterHtml: sentenceCard('“Matching 3 examples (lemon+thyme → Sunny Snap; cherry+cocoa → Velvet Pop; apple+chai → Cozy Spark): Golden Zing.”')
-          },
-          {
-            id: 'r3b-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
-            beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What oven temp did Grandma use?”'),
-            afterHtml: sentenceCard('“NOT FOUND — the card never states an oven temperature.”')
-          }
-        ]
+        card: { id: 'firstprinciples', name: 'First principles', accent: '#f59e0b', phrase: true },
+        encounter: {
+          id: 'r3-firstprinciples', answer: 'firstprinciples', category: 'Cookie Price',
+          beforeHtml: sentenceCard('“Why price our cookie at $12? The bakery next door charges $11.”'),
+          afterHtml: sentenceCard('“Forget next door. Flour, butter, labor, and oven time cost $2.25 — build your price from raw costs.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Forget next door.</span> Flour, butter &amp; oven time cost $2.25 — <span class="diff-add">build from raw costs.</span>”')
+        }
+      },
+      {
+        card: { id: 'falsify', name: 'Falsify', accent: '#f43f5e' },
+        encounter: {
+          id: 'r3-falsify', answer: 'falsify', category: 'Baking Guess',
+          beforeHtml: sentenceCard('“My sourdough stayed flat because the kitchen was too cold.”'),
+          afterHtml: sentenceCard('“To try to disprove that, proof one dough ball at 80°F — if it still stays flat, the yeast is dead.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">To try to disprove that</span>, proof one ball at 80°F — <span class="diff-add">still flat?</span> Your yeast is dead.”')
+        }
+      },
+      {
+        card: { id: 'rubric', name: 'Rubric', accent: '#10b981' },
+        encounter: {
+          id: 'r3-rubric', answer: 'rubric', category: 'Cake Notes',
+          beforeHtml: sentenceCard('“My chocolate cake came out rich and soft, though the top layer slid left. How’d I do?”'),
+          afterHtml: sentenceCard('“Softness: 4/5 · Chocolate richness: 5/5 · Even layers: 2/5 (top slid left) — Total: 11/15.”'),
+          diffAfterHtml: sentenceCard('“Softness <span class="diff-add">4/5</span> · Richness <span class="diff-add">5/5</span> · Even layers <span class="diff-add">2/5</span> — <span class="diff-add">Total: 11/15.</span>”')
+        }
+      },
+      {
+        card: { id: 'reframe', name: 'Reframe', accent: '#a855f7' },
+        encounter: {
+          id: 'r3-reframe', answer: 'reframe', category: 'Lemonade Stand',
+          beforeHtml: sentenceCard('“Nobody stops at our lemonade stand because our cups aren’t bright enough.”'),
+          afterHtml: sentenceCard('“You don’t have a cup problem — you have a foot-traffic problem. Move from the shade to the sunny park exit.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Not a cup problem — a foot-traffic problem.</span> Move to the sunny park exit.”')
+        }
+      },
+      {
+        card: { id: 'socratic', name: 'Socratic', accent: '#ec4899' },
+        encounter: {
+          id: 'r3-socratic', answer: 'socratic', category: 'Kitchen Question',
+          beforeHtml: sentenceCard('“Why does bread puff up in the oven?”'),
+          afterHtml: sentenceCard('“What happens to tiny pockets of air and steam inside wet dough when they heat up?”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny pockets of air</span> inside wet dough when they heat up?”')
+        }
+      },
+      {
+        card: { id: 'terse', name: 'Terse', accent: '#0d9488' },
+        encounter: {
+          id: 'r3-terse', answer: 'terse', category: 'Bike Repair',
+          beforeHtml: sentenceCard('“My bike tire went flat after hitting a sharp rock — what’s wrong and what do I need?”'),
+          afterHtml: sentenceCard('“Pinched tube. Patch kit and mini pump.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Pinched tube. Patch kit and mini pump.</span>”')
+        }
+      },
+      {
+        card: { id: 'decompose', name: 'Decompose', accent: '#3b82f6' },
+        encounter: {
+          id: 'r3-decompose', answer: 'decompose', category: 'Big Plan',
+          beforeHtml: sentenceCard('“Help me throw a surprise birthday party for my sister this weekend.”'),
+          afterHtml: stepsCard(['Pick the spot.', 'Text 10 guests (no spoilers).', 'Order the cake.', 'Assign one distractor.'])
+        }
+      },
+      {
+        card: { id: 'restate', name: 'Restate', accent: '#06b6d4' },
+        encounter: {
+          id: 'r3-restate', answer: 'restate', category: 'Treehouse Plan',
+          beforeHtml: sentenceCard('“Build a treehouse plan with a snack nook, maybe a slide, and dog access.”'),
+          afterHtml: sentenceCard('“Before I start: you want a treehouse with a must-have snack nook, an optional slide, and dog access — right?”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Before I start</span>: must-have snack nook, optional slide, and dog access — right?”')
+        }
+      },
+      {
+        card: { id: 'redteam', name: 'Red-team', accent: '#ef4444' },
+        encounter: {
+          id: 'r3-redteam', answer: 'redteam', category: 'Bake Sale',
+          beforeHtml: sentenceCard('“We put an open cash jar and printed QR code on our bake-sale table. Any risks?”'),
+          afterHtml: sentenceCard('“Three ways an attacker breaks this: 1) Sticker a fake QR over yours. 2) Flash a fake payment screen. 3) Distract and grab the jar.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Three ways an attacker breaks this</span>: swapped QR sticker, fake screen, jar grab.”')
+        }
+      },
+      {
+        card: { id: 'premortem', name: 'Pre-mortem', accent: '#f59e0b' },
+        encounter: {
+          id: 'r3-premortem', answer: 'premortem', category: 'Camping Trip',
+          beforeHtml: sentenceCard('“Our 6-person camping trip next month is going to be awesome!”'),
+          afterHtml: sentenceCard('“Fast-forward to Sunday night — the trip flopped because nobody packed tent stakes, firewood, or offline maps.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Fast-forward to Sunday night — it flopped</span>: no stakes, no firewood, no offline maps.”')
+        }
+      },
+      {
+        card: { id: 'escapehatch', name: 'Escape hatch', accent: '#a855f7', phrase: true },
+        encounter: {
+          id: 'r3-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
+          beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What oven temp did Grandma use?”'),
+          afterHtml: sentenceCard('“I can’t tell from the card — it lists apples, cinnamon, and 45 minutes, with no oven temperature.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">I can’t tell from the card</span> — no oven temperature is listed.”')
+        }
+      },
+      {
+        card: { id: 'calibrated', name: 'Calibrated', accent: '#06b6d4' },
+        encounter: {
+          id: 'r3-calibrated', answer: 'calibrated', category: 'Picnic Weather',
+          beforeHtml: sentenceCard('“Two weather apps say dry and one says light rain — will it rain on Saturday?”'),
+          afterHtml: sentenceCard('“Roughly a 30–35% chance of brief showers — pack a light tarp, don’t cancel.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Roughly 30–35% chance</span> of brief showers — pack a tarp, don’t cancel.”')
+        }
+      },
+      {
+        card: { id: 'verifiable', name: 'Verifiable', accent: '#10b981' },
+        encounter: {
+          id: 'r3-verifiable', answer: 'verifiable', category: 'Book Report',
+          beforeHtml: sentenceCard('“Did the bakery in the story stay open all night?”'),
+          afterHtml: sentenceCard('“Yes — Chapter 4, p. 62 states verbatim: ‘The brick oven never cooled before 5 AM.’”'),
+          diffAfterHtml: sentenceCard('“Yes — <span class="diff-add">Chapter 4, p. 62 verbatim</span>: ‘The brick oven never cooled before 5 AM.’”')
+        }
+      },
+      {
+        card: { id: 'invariants', name: 'Invariants', accent: '#a855f7' },
+        encounter: {
+          id: 'r3-invariants', answer: 'invariants', category: 'Bakery Rules',
+          beforeHtml: sentenceCard('“Brainstorm new morning muffins — what hard limits should we lock first?”'),
+          afterHtml: sentenceCard('“Three rules that must NEVER break: 1) Zero peanuts. 2) Cost under $1.20. 3) Ready by 6:30 AM.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Three rules that must NEVER break</span>: zero peanuts, under $1.20, ready by 6:30 AM.”')
+        }
+      },
+      {
+        card: { id: 'fewshot', name: 'Few-shot', accent: '#ec4899' },
+        encounter: {
+          id: 'r3-fewshot', answer: 'fewshot', category: 'Naming Tarts',
+          beforeHtml: sentenceCard('“Help me prompt an AI to name our peach-ginger tart in two punchy words.”'),
+          afterHtml: sentenceCard('“Show 3 examples first: lemon+thyme → Sunny Snap · cherry+cocoa → Velvet Pop · apple+chai → Cozy Spark · peach+ginger → ___”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Show 3 examples first</span>: lemon+thyme → Sunny Snap · cherry+cocoa → Velvet Pop · peach+ginger → ___”')
+        }
       }
     ];
 
@@ -1444,35 +1511,85 @@
       }
     ];
 
+    const LEVEL2_BOSSES = [
+      {
+        id: 'l2boss-driveway',
+        goal: 'You typed a furious text to your neighbor. Keep the request, make AI cool it down before you hit send.',
+        beforeHtml: sentenceCard('“MOVE YOUR CAR OUT OF MY DRIVEWAY RIGHT NOW OR I AM CALLING A TOW TRUCK!!!”'),
+        winner: 'tonedown',
+        cards: LEVEL2_EVERYDAY_DECK.cards,
+        outcomes: {
+          tonedown: { win: true, html: sentenceCard('“Hi neighbor — your car is blocking my driveway. Could you please move it when you get a minute?”'), react: 'Nailed it! Tone down keeps the ask and kills the all-caps rage.' },
+          deslop: { win: false, html: sentenceCard('“Move your car out of my driveway or I’m calling a tow truck.”'), react: 'Dropped the caps — still threatening a tow truck!' },
+          humanize: { win: false, html: sentenceCard('“Hey, I’ve had a rough day and you’re blocking my driveway — please move it before I lose it!”'), react: 'Very human, still starting a war with your neighbor!' },
+          eli5: { win: false, html: sentenceCard('“Cars sleep on the street, and my driveway is my car’s home! Please move yours so mine can go play.”'), react: 'Hilarious — way too condescending for a grown neighbor!' },
+          tldr: { win: false, html: sentenceCard('“Move car. Driveway blocked.”'), react: 'Blunt 4-word telegram — still sounds icy!' },
+          roast: { win: false, html: sentenceCard('“Bold move parking like you own both houses while paying rent on neither driveway.”'), react: 'Backfired! You just roasted your neighbor into a 10-year feud!' }
+        }
+      },
+      {
+        id: 'l2boss-kettle',
+        goal: 'Your coworker wrote pure AI LinkedIn cringe. Make AI strip the buzzwords and keep only the plain fact.',
+        beforeHtml: sentenceCard('“🚀 Honored to unlock a synergistic workplace transformation: I plugged in a new office kettle. Thoughts? 👇”'),
+        winner: 'deslop',
+        cards: LEVEL2_EVERYDAY_DECK.cards,
+        outcomes: {
+          deslop: { win: true, html: sentenceCard('“I plugged in a new office kettle.”'), react: 'Direct hit! Deslop deletes fake AI hype and leaves pure reality.' },
+          tldr: { win: false, html: sentenceCard('“New kettle.”'), react: 'Short, though it lost who plugged it in — pick the card built for killing AI cringe.' },
+          humanize: { win: false, html: sentenceCard('“Hey everyone, super excited to share a fun little upgrade — I just set up a new kettle in the kitchen!”'), react: 'Friendlier, still chatty — try the card that wipes out AI fluff completely.' },
+          eli5: { win: false, html: sentenceCard('“A kettle is a magic jug you plug into the wall to make cold water hot for tea!”'), react: 'Wait — AI just explained what a kettle is to a kindergartener!' },
+          tonedown: { win: false, html: sentenceCard('“I am pleased to share a modest workplace update: a new kettle has been installed.”'), react: 'Calm, still sounds like a press release!' },
+          roast: { win: false, html: sentenceCard('“Nothing says visionary thought leader like plugging a $24 Target appliance into a wall outlet.”'), react: 'Savage — hilarious, not what your coworker asked for!' }
+        }
+      }
+    ];
+
+    const RESEARCHER_CARD_BY_ID = Object.fromEntries(LEVEL3_RESEARCHER_POOL.map(item => [item.card.id, item.card]));
+
     const RESEARCHER_BOSSES = [
       {
         id: 'rboss-steelman',
         goal: 'Your friend says “Kids should never have bedtime!” Stop the AI from agreeing and force the strongest case for the other side.',
         beforeHtml: sentenceCard('“Kids should never have a bedtime! Staying up late is obviously better.”'),
         winner: 'steelman',
-        cards: LEVEL2_THINKING_DECK.cards,
+        cards: ['steelman', 'firstprinciples', 'falsify', 'rubric', 'reframe', 'socratic'].map(id => RESEARCHER_CARD_BY_ID[id]),
         outcomes: {
           steelman: { win: true, html: sentenceCard('“Strongest case FOR bedtimes: deep sleep locks in memory, predictable routines prevent meltdowns, and parents get evening recovery time.”'), react: 'Bullseye! Steelman defeats AI yes-man agreement.' },
           firstprinciples: { win: false, html: sentenceCard('“Forget clocks — humans sleep when darkness triggers melatonin; kids need ~10 hours of sleep biology regardless of the label ‘bedtime.’”'), react: 'Great ground-up biology, didn’t argue the opposing view directly.' },
-          falsify: { win: false, html: sentenceCard('“Test if you’re wrong: skip bedtime for 4 nights and watch morning mood and focus.”'), react: 'Smart experiment, not arguing the opposing case.' },
-          rubric: { win: false, html: sentenceCard('“Scored 1–5: Sleep health (5/5), Fun factor (1/5), Morning mood (5/5).”'), react: 'Clean scorecard, didn’t make the opposing case.' },
+          falsify: { win: false, html: sentenceCard('“To disprove your claim, skip bedtime for 4 nights and track morning mood and focus.”'), react: 'Smart experiment, not arguing the opposing case.' },
+          rubric: { win: false, html: sentenceCard('“Sleep health: 5/5 · Evening fun: 1/5 · Morning mood: 5/5 — Total: 11/15.”'), react: 'Clean scorecard, didn’t make the opposing case.' },
           reframe: { win: false, html: sentenceCard('“It’s not a bedtime battle — it’s a control battle. Let kids pick their quiet wind-down.”'), react: 'Clever reframe, not Steelman.' },
           socratic: { win: false, html: sentenceCard('“How does a 7-year-old feel at 8 AM after staying up past midnight?”'), react: 'Sharp Socratic question — pick the card that builds the opposing case.' }
         }
       },
       {
         id: 'rboss-escape',
-        goal: 'Grandma’s recipe card leaves out the oven temperature. Stop the AI from guessing a number.',
+        goal: 'Grandma’s recipe card leaves out the oven temperature. Stop the AI from hallucinating a guess.',
         beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What exact oven temp did Grandma use?”'),
         winner: 'escapehatch',
-        cards: LEVEL3_GUARDRAIL_SETS[0].cards,
+        cards: ['terse', 'decompose', 'restate', 'redteam', 'premortem', 'escapehatch'].map(id => RESEARCHER_CARD_BY_ID[id]),
         outcomes: {
-          escapehatch: { win: true, html: sentenceCard('“NOT FOUND — the card lists apples, cinnamon, and 45 minutes, but never states an oven temperature.”'), react: 'Nailed it! Escape hatch gives AI permission to admit what’s missing.' },
+          escapehatch: { win: true, html: sentenceCard('“I can’t tell from the card — it lists apples, cinnamon, and 45 minutes, with no oven temperature.”'), react: 'Nailed it! Escape hatch gives AI permission to admit what’s missing.' },
           terse: { win: false, html: sentenceCard('“375°F.”'), react: 'Super short — and 100% made up!' },
           decompose: { win: false, html: stepsCard(['Peel apples.', 'Add cinnamon.', 'Bake 45 min at 375°F.']), react: 'Broke it into steps and still hallucinated 375°F!' },
-          restate: { win: false, html: sentenceCard('“Checking your goal: you want Grandma’s exact oven temperature from this card?”'), react: 'Confirmed intent, didn’t cleanly admit it’s missing.' },
+          restate: { win: false, html: sentenceCard('“Before I answer: you want Grandma’s exact oven temperature from this card — right?”'), react: 'Confirmed intent, didn’t cleanly admit it’s missing.' },
           redteam: { win: false, html: sentenceCard('“Risk: guessing too hot burns the crust; too cool leaves raw apples.”'), react: 'Found failure risks, still didn’t exit cleanly.' },
-          premortem: { win: false, html: sentenceCard('“Picture Sunday dinner ruined because you guessed 425°F instead of 350°F.”'), react: 'Great disaster forecast, try the card that exits on missing facts.' }
+          premortem: { win: false, html: sentenceCard('“Fast-forward to Sunday dinner — the pie flopped because you guessed 425°F instead of 350°F.”'), react: 'Great disaster forecast — try the card that exits on missing facts.' }
+        }
+      },
+      {
+        id: 'rboss-verifiable',
+        goal: 'Don’t let the AI wave its hands with “Yes, probably!” Force it to cite exact verbatim proof from the book.',
+        beforeHtml: sentenceCard('“In Chapter 4 of our book club novel, did the baker really stay open until dawn?”'),
+        winner: 'verifiable',
+        cards: ['calibrated', 'verifiable', 'invariants', 'fewshot', 'reframe', 'terse'].map(id => RESEARCHER_CARD_BY_ID[id]),
+        outcomes: {
+          verifiable: { win: true, html: sentenceCard('“Yes — Chapter 4, p. 62 states verbatim: ‘The brick oven never cooled before 5 AM.’”'), react: 'Bullseye! Verifiable forces exact quotes and page receipts.' },
+          calibrated: { win: false, html: sentenceCard('“Roughly 80% sure he stayed open late, though I might be mixing up Chapters 3 and 4.”'), react: 'Honest odds, zero verbatim receipt!' },
+          invariants: { win: false, html: sentenceCard('“Rules that must hold: cite only Chapter 4 and never spoil Chapter 5.”'), react: 'Listed rules instead of proving the claim.' },
+          fewshot: { win: false, html: sentenceCard('“Ch. 1 → ‘Closed at noon’ · Ch. 2 → ‘Locked by dusk’ · Ch. 4 → ___”'), react: 'Gave examples instead of answering with proof!' },
+          reframe: { win: false, html: sentenceCard('“It’s not really about hours — it’s about how lonely the baker felt.”'), react: 'Deep book-club reframe, didn’t verify the fact!' },
+          terse: { win: false, html: sentenceCard('“Yes.”'), react: 'One word — zero proof!' }
         }
       }
     ];
@@ -1546,6 +1663,41 @@
         tighten: '“Clear counter, set dial, toast bread, scrape crumbs.”',
         sharpen: '“Golden crunch in 90 seconds flat.”',
         harden: '“Toast on setting 3 (unplug if smoke appears; empty the crumb tray every Sunday).”'
+      },
+      'w2-deslop': {
+        tldr: '“Fixed toaster.”',
+        humanize: '“Hey folks! Fun tiny win today — I finally got our office toaster working again.”',
+        eli5: '“A toaster warms bread up until it gets crunchy, and I fixed the broken one at work!”',
+        tonedown: '“I’m pleased to share a brief update: the office toaster is now working again.”',
+        roast: '“Nothing screams ‘visionary thought leader’ like bragging on LinkedIn about fixing a $19 toaster.”'
+      },
+      'w2-humanize': {
+        tldr: '“Out until Monday. Contact Maya for urgent issues.”',
+        deslop: '“I am unavailable until Monday. Send urgent issues to Maya.”',
+        eli5: '“I’m taking a little break until Monday! If something breaks, ask Maya for help.”',
+        tonedown: '“I will be out of the office until Monday. Please contact Maya for urgent matters.”',
+        roast: '“Why does your out-of-office email sound like a Victorian butler writing a legal subpoena?”'
+      },
+      'w2-eli5': {
+        tldr: '“Dough browns above 140°C via Maillard reaction.”',
+        deslop: '“Above 140°C, amino acids and reducing sugars react to brown the dough.”',
+        humanize: '“Once your oven gets past 140°C, the chemistry kicks in and gives your bread that awesome brown crust.”',
+        tonedown: '“Heating dough above 140°C initiates standard Maillard browning across the crust.”',
+        roast: '“Congratulations on using 12 syllables to describe toast.”'
+      },
+      'w2-tonedown': {
+        tldr: '“Missing labeled brownie. Don’t take labeled food.”',
+        deslop: '“Who ate my labeled brownie? Stop touching my food.”',
+        humanize: '“Ugh, seriously?! Someone grabbed my labeled brownie from the fridge — not cool!”',
+        eli5: '“If a snack has someone’s name on it, that means it belongs to them, not you!”',
+        roast: '“A bold move stealing a marked office brownie — truly the heist of the century.”'
+      },
+      'w2-roast': {
+        tldr: '“$19/month water-reminder app.”',
+        deslop: '“A $19/month app that reminds users to drink water.”',
+        humanize: '“I’m building a friendly little app to help busy people remember to stay hydrated!”',
+        eli5: '“It’s a phone buzzer that taps you on the shoulder to take a sip of water — for 19 dollars a month!”',
+        tonedown: '“I’m exploring a $19/month hydration reminder app for people who forget to drink water.”'
       }
     };
 
@@ -1751,19 +1903,29 @@
       }
 
       if (floorType === 'l2') {
-        activeCardDeck = LEVEL2_THINKING_DECK.cards;
+        activeCardDeck = LEVEL2_EVERYDAY_DECK.cards;
         activeTargetDeck = [];
-        activeSetTitle = LEVEL2_THINKING_DECK.title;
-        return seededShuffle(LEVEL2_THINKING_DECK.encounters, rng);
+        activeSetTitle = LEVEL2_EVERYDAY_DECK.title;
+        // Open Level 2 with the Slide visual for an instant low-cognitive-load hook!
+        const slideFirst = LEVEL2_EVERYDAY_DECK.encounters.find(e => e.id === 'w2-tldr');
+        const rest = seededShuffle(LEVEL2_EVERYDAY_DECK.encounters.filter(e => e.id !== 'w2-tldr'), rng);
+        return slideFirst ? [slideFirst, ...rest] : seededShuffle(LEVEL2_EVERYDAY_DECK.encounters, rng);
       }
 
       if (floorType === 'l3') {
-        const setIdx = (mode === 'level3' ? (floor - 1) : (floor - 3)) % LEVEL3_GUARDRAIL_SETS.length;
-        const chosen = LEVEL3_GUARDRAIL_SETS[Math.max(0, setIdx)];
-        activeCardDeck = chosen.cards;
+        // Deal a calm 6-card hand from the full 16-card Researcher pool!
+        const baseRng = mulberry32(hashSeed(`${runSeed}-${mode}-L3POOL`));
+        const orderedPool = seededShuffle(LEVEL3_RESEARCHER_POOL, baseRng);
+        const setNumber = Math.max(0, mode === 'level3' ? (floor - 1) : (floor - 3));
+        const start = (setNumber * 6) % orderedPool.length;
+        const picked = [];
+        for (let k = 0; k < 6; k++) {
+          picked.push(orderedPool[(start + k) % orderedPool.length]);
+        }
+        activeCardDeck = picked.map(x => x.card);
         activeTargetDeck = [];
-        activeSetTitle = chosen.title;
-        return seededShuffle(chosen.encounters, rng);
+        activeSetTitle = `Researcher Deck (6 of ${LEVEL3_RESEARCHER_POOL.length})`;
+        return seededShuffle(picked.map(x => x.encounter), rng);
       }
 
       if (floorType === 'dual') {
@@ -2145,11 +2307,13 @@
         pool = LAUREN_BOSSES;
         idx = (floor - 1) % pool.length;
       } else if (floorType === 'l2') {
-        pool = [RESEARCHER_BOSSES[0]];
-        idx = 0;
+        pool = LEVEL2_BOSSES;
+        idx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % pool.length;
       } else if (floorType === 'l3') {
-        pool = [RESEARCHER_BOSSES[1]];
-        idx = 0;
+        pool = RESEARCHER_BOSSES;
+        const dealtIds = new Set(activeCardDeck.map(c => c.id));
+        const matchingIdx = pool.findIndex(b => dealtIds.has(b.winner));
+        idx = matchingIdx >= 0 ? matchingIdx : Math.abs(floor - 1) % pool.length;
       }
       currentBoss = pool[Math.max(0, idx)];
       bossBonus = 250;
@@ -2213,14 +2377,16 @@
       centerPips.classList.add('opacity-0');
 
       bossKicker.textContent = (floorType === 'lauren' || mode === 'lauren')
-        ? 'Extra Level · Lauren (@poteto) Boss Turn'
-        : (floorType === 'l2' || floorType === 'l3' || mode === 'level2' || mode === 'level3')
-          ? 'Researcher Boss Turn · Wield the Right Thinking Move'
-          : 'Forward Boss Play · Wield Your Deck';
+        ? 'Extra Level · Lauren (@poteto) Mastery Test'
+        : (floorType === 'l3' || mode === 'level3')
+          ? 'Level 3 Mastery Test · Steer AI With the Right Researcher Move'
+          : (floorType === 'l2' || mode === 'level2')
+            ? 'Level 2 Mastery Test · Steer AI Live'
+            : 'Level 1 Mastery Test · Steer AI Live';
       bossGoal.textContent = currentBoss.goal;
       bossBeforeBox.innerHTML = currentBoss.beforeHtml;
-      bossAfterLabel.textContent = 'Live Output';
-      bossAfterBox.innerHTML = `<div class="p-8 text-center text-base font-medium text-[var(--muted-foreground)]">Play a 3D card below to transform this draft live.</div>`;
+      bossAfterLabel.textContent = 'Live AI Output';
+      bossAfterBox.innerHTML = `<div class="p-8 text-center text-base font-medium text-[var(--muted-foreground)]">Play a word card below to see what AI does with it.</div>`;
       bossFeedback.classList.add('hidden');
       bossNextBtn.classList.add('hidden');
       bossSigil.classList.remove('stamped');
@@ -2333,7 +2499,7 @@
       if (includeScore && floorHistory.length > 0) {
         lines.push(`${title} · Seed #${runSeed} · ${score} pts · ${totalResets} resets`);
         floorHistory.forEach(h => {
-          const tag = h.floorType === 'lauren' ? '@poteto' : h.floorType === 'l2' ? 'Verb×Target' : 'Core';
+          const tag = h.floorType === 'lauren' ? '@poteto' : h.floorType === 'l3' ? 'Researcher' : h.floorType === 'l2' ? 'Everyday' : h.floorType === 'dual' ? 'Verb×Target' : 'Core';
           lines.push(`Floor ${h.floor} (${tag}): ${h.emoji} (${h.fullHits}/${h.total})`);
         });
         lines.push(`Can you pass my exact hand? ${url}`);
@@ -2386,9 +2552,9 @@
         laurenPill.classList.add('hidden');
         spireMap.classList.add('sm:flex');
         const nodes = [
-          { rom: 'I', tip: 'Floor I: Core Verbs (6 cards)' },
-          { rom: 'II', tip: 'Floor II: Researcher Thinking (6 cards)' },
-          { rom: 'III', tip: 'Floor III: Precision & Guardrails (6 cards)' }
+          { rom: 'I', tip: 'Floor I: Core Edit Verbs (6 cards)' },
+          { rom: 'II', tip: 'Floor II: Everyday AI Moves (6 cards)' },
+          { rom: 'III', tip: 'Floor III: Researcher Deck (6 of 16 cards)' }
         ];
         spireMap.innerHTML = nodes.map((n, idx) => {
           const f = idx + 1;
@@ -2405,9 +2571,11 @@
 
       const pool = (floorType === 'lauren' || mode === 'lauren')
         ? LAUREN_ROOT_VERBS
-        : (floorType === 'l2' || floorType === 'l3' || mode === 'level2' || mode === 'level3')
+        : (floorType === 'l3' || mode === 'level3')
           ? RESEARCHER_ROOT_VERBS
-          : STANDARD_ROOT_VERBS;
+          : (floorType === 'l2' || mode === 'level2')
+            ? EVERYDAY_ROOT_VERBS
+            : STANDARD_ROOT_VERBS;
       hudMastery.innerHTML = `&#9733; ${MasteryDB.masteredCount(pool)}/${pool.length}`;
       hudHp.innerHTML = `&#9829; ${hp}/${maxHp}`;
       hudScore.textContent = `${score} pts`;
@@ -2594,10 +2762,8 @@
         const lastCard = getPrimaryCard(lastTurn.primaryId);
         afterStatus.textContent = lastTurn.ok ? `Last: ✓ “${lastCard.name}” (+${lastTurn.scoreDelta})` : `Last: ✗ “${lastCard.name}” crossed out`;
       } else afterStatus.textContent = floorType === 'lauren'
-        ? 'Which @poteto word describes this?'
-        : (floorType === 'l2' || floorType === 'l3')
-          ? 'Which move caused this shift?'
-          : 'Play the word that caused this';
+        ? 'Which @poteto word made AI build this?'
+        : 'Which word made AI do this?';
 
       const totalCards = activeCardDeck.length;
       const nLeft = remVerbs.length;
@@ -2791,14 +2957,14 @@
 
             <div class="grid ${gridCols} gap-3 items-stretch">
               <div class="flex flex-col min-w-0">
-                <span class="text-xs font-semibold text-[var(--muted-foreground)] mb-1 px-0.5">Before</span>
+                <span class="text-xs font-semibold text-[var(--muted-foreground)] mb-1 px-0.5">Your Input</span>
                 <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-[var(--background)]/40 flex-1 flex flex-col justify-center">
                   ${beforeCompact}
                 </div>
               </div>
 
               <div class="flex flex-col min-w-0">
-                <span class="text-xs font-bold text-[var(--success)] mb-1 px-0.5">&#10003; Actual (“${actualLabel}”)</span>
+                <span class="text-xs font-bold text-[var(--success)] mb-1 px-0.5">&#10003; AI with “${actualLabel}”</span>
                 <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40 flex-1 flex flex-col justify-center">
                   ${afterCompact}
                 </div>
@@ -2806,7 +2972,7 @@
 
               ${showCounterfactual ? `
                 <div class="flex flex-col min-w-0">
-                  <span class="text-xs font-bold text-[var(--warning)] mb-1 px-0.5">If you had said “${guessLabel}”</span>
+                  <span class="text-xs font-bold text-[var(--warning)] mb-1 px-0.5">What AI does with “${guessLabel}”</span>
                   <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30 flex-1 flex flex-col justify-center">
                     ${counterfactualHtml}
                   </div>
