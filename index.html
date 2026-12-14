@@ -235,6 +235,75 @@
     .word-card-3d.tilting { transition: transform 55ms linear, box-shadow 180ms ease; }
     .word-card-3d.boss-tried { opacity: 0.36; }
 
+    /* Crossed-out spent cards (remain visible in hand so player sees what they burned!) */
+    .word-card-3d.spent-wrong,
+    .word-card-3d.spent-right {
+      cursor: not-allowed;
+      filter: saturate(0.28);
+      opacity: 0.44;
+      box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.24), 0 8px 14px -8px rgba(0, 0, 0, 0.3);
+    }
+    .word-card-3d.spent-wrong:hover,
+    .word-card-3d.spent-right:hover {
+      transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg)) !important;
+      z-index: 1 !important;
+    }
+    .word-card-3d.spent-wrong {
+      border-color: color-mix(in srgb, var(--error) 65%, var(--border));
+    }
+    .word-card-3d.spent-wrong .word-card-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 2px), color-mix(in srgb, var(--error) 85%, transparent) calc(50% - 1px), color-mix(in srgb, var(--error) 85%, transparent) calc(50% + 1px), transparent calc(50% + 2px)),
+        linear-gradient(to bottom right, transparent calc(50% - 2px), color-mix(in srgb, var(--error) 85%, transparent) calc(50% - 1px), color-mix(in srgb, var(--error) 85%, transparent) calc(50% + 1px), transparent calc(50% + 2px));
+      pointer-events: none;
+      z-index: 4;
+    }
+    .word-card-3d.spent-wrong .word-card-label {
+      text-decoration: line-through;
+      text-decoration-color: var(--error);
+      text-decoration-thickness: 2.5px;
+    }
+    .word-card-3d.spent-right {
+      border-color: color-mix(in srgb, var(--success) 65%, var(--border));
+      opacity: 0.36;
+    }
+    .spent-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Live center verdict pill & top-right score pop */
+    @keyframes verdictPop {
+      0% { opacity: 0; transform: translateY(6px) scale(0.84); }
+      22% { opacity: 1; transform: translateY(0) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .verdict-pop { animation: verdictPop 260ms cubic-bezier(0.2, 1.3, 0.35, 1) forwards; }
+
+    @keyframes sigilShake {
+      0%, 100% { transform: translateX(0) scale(1.08); }
+      25% { transform: translateX(-6px) scale(1.08); }
+      55% { transform: translateX(6px) scale(1.08); }
+      80% { transform: translateX(-3px) scale(1.04); }
+    }
+    .sigil-shake { animation: sigilShake 300ms ease-in-out; }
+
+    @keyframes scoreBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.24); color: var(--success); }
+      100% { transform: scale(1); }
+    }
+    .score-bump { display: inline-block; animation: scoreBump 340ms cubic-bezier(0.2, 1.3, 0.35, 1); }
+
     .word-card-face {
       width: 100%;
       height: 100%;
@@ -453,7 +522,9 @@
           <div id="before-box" class="arena-panel rounded-2xl overflow-hidden flex-1 flex flex-col justify-center min-h-[258px] sm:min-h-[296px]"></div>
         </div>
 
-        <div class="md:col-span-1 flex flex-col items-center justify-center py-1 gap-2 text-[var(--muted-foreground)]">
+        <div class="md:col-span-1 flex flex-col items-center justify-center py-1 gap-2 text-[var(--muted-foreground)] relative">
+          <div id="stage-verdict" class="hidden text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border shadow-sm whitespace-nowrap"></div>
+
           <div id="single-sigil-wrap" class="flex flex-col items-center gap-1.5">
             <div id="center-sigil" class="sigil-orb w-14 h-14 rounded-full border-2 border-dashed border-[var(--border)] bg-[var(--card)] flex items-center justify-center font-mono text-lg font-extrabold text-[var(--foreground)] shadow-sm">
               ?
@@ -1531,6 +1602,11 @@
     let handEncounters = [];
     let playedPrimary = [];
     let playedTargets = [];
+    let turnResults = []; // { ok, half, scoreDelta, hpDelta, primaryId, targetId }
+    let primaryOutcomeMap = {}; // cardId -> 'right' | 'wrong'
+    let targetOutcomeMap = {};  // targetId -> 'right' | 'wrong'
+    let floorStartScore = 0;
+    let floorStartHp = 6;
     let stagedVerb = null;
     let stagedTarget = null;
     let turnIdx = 0;
@@ -1548,7 +1624,7 @@
     let bossTriedIds = new Set();
 
     let oracleCharges = 1;
-    let rewindCharges = 1;
+    let rewindCharges = 2;
     let oracleHighlightVerbIds = null;
     let oracleHighlightTargetIds = null;
 
@@ -1568,6 +1644,7 @@
     const revealView = document.getElementById('reveal-view');
     const bossView = document.getElementById('boss-view');
     const dealStage = document.getElementById('deal-stage');
+    const stageVerdict = document.getElementById('stage-verdict');
     const singleSigilWrap = document.getElementById('single-sigil-wrap');
     const centerSigil = document.getElementById('center-sigil');
     const fusionSigilWrap = document.getElementById('fusion-sigil-wrap');
@@ -1701,7 +1778,40 @@
       activeCardDeck = CORE_VERBS;
       activeTargetDeck = [];
       activeSetTitle = 'Easy Core Verbs';
-      return seededShuffle(LEVEL1_ENCOUNTERS, rng);
+      // Always open Level 1 with the House visual (instant low-cognitive-load hook!)
+      const houseFirst = LEVEL1_ENCOUNTERS.find(e => e.id === 'w1-harden');
+      const rest = seededShuffle(LEVEL1_ENCOUNTERS.filter(e => e.id !== 'w1-harden'), rng);
+      return houseFirst ? [houseFirst, ...rest] : seededShuffle(LEVEL1_ENCOUNTERS, rng);
+    }
+
+    function perHitPoints() {
+      return floorType === 'lauren' ? 180 : (floorType === 'l2' || floorType === 'dual') ? 160 : 100;
+    }
+
+    function showStageVerdict(text, kind) {
+      stageVerdict.textContent = text;
+      stageVerdict.classList.remove('hidden', 'verdict-pop');
+      if (kind === 'right') {
+        stageVerdict.style.background = 'color-mix(in srgb, var(--success) 16%, var(--card))';
+        stageVerdict.style.borderColor = 'var(--success)';
+        stageVerdict.style.color = 'var(--success)';
+      } else if (kind === 'half') {
+        stageVerdict.style.background = 'color-mix(in srgb, var(--warning) 16%, var(--card))';
+        stageVerdict.style.borderColor = 'var(--warning)';
+        stageVerdict.style.color = 'var(--warning)';
+      } else {
+        stageVerdict.style.background = 'color-mix(in srgb, var(--error) 16%, var(--card))';
+        stageVerdict.style.borderColor = 'var(--error)';
+        stageVerdict.style.color = 'var(--error)';
+      }
+      void stageVerdict.offsetWidth;
+      stageVerdict.classList.add('verdict-pop');
+    }
+
+    function bumpHudScore() {
+      hudScore.classList.remove('score-bump');
+      void hudScore.offsetWidth;
+      hudScore.classList.add('score-bump');
     }
 
     function startNewRun(freshSeed = false) {
@@ -1719,14 +1829,21 @@
       if (isReset) {
         totalResets += 1;
         floorResets += 1;
+        score = floorStartScore;
+        hp = floorStartHp;
         sfx.rewind();
       } else {
         floorResets = 0;
+        floorStartScore = score;
+        floorStartHp = hp;
         handEncounters = buildFloorEncounters();
       }
       activeRematches = MasteryDB.getRematchSet();
       playedPrimary = [];
       playedTargets = [];
+      turnResults = [];
+      primaryOutcomeMap = {};
+      targetOutcomeMap = {};
       stagedVerb = null;
       stagedTarget = null;
       turnIdx = 0;
@@ -1736,9 +1853,10 @@
       floorBlindSpot = null;
       newlyMastered = [];
       oracleCharges = 1;
-      rewindCharges = 1;
+      rewindCharges = 2;
       oracleHighlightVerbIds = null;
       oracleHighlightTargetIds = null;
+      stageVerdict.classList.add('hidden');
       shouldAnimateDeal = true;
       activeCardDeck.forEach((_, i) => sfx.deal(i));
       render('right');
@@ -1776,27 +1894,62 @@
       setTimeout(() => { clone.remove(); onLand(); }, 340);
     }
 
-    // Single-row card click (Level 1 & Lauren @poteto)
+    // Single-row card click: flies across, flashes Right / Wrong live, crosses out card, updates top-right score!
     function handleSingleCardClick(cardId, btnEl) {
       if (viewState !== 'play' || busy || playedPrimary.includes(cardId)) return;
       busy = true;
       const card = getPrimaryCard(cardId);
+      const cur = handEncounters[turnIdx];
+      const ok = cardId === cur.answer;
+      const pts = ok ? perHitPoints() : 0;
+      const hpDrop = ok ? 0 : (hp > 0 ? 1 : 0);
+
       sfx.play();
-      flyCardTo(btnEl, centerSigil, card.accent, () => {
-        centerSigil.style.setProperty('--stamp-color', card.accent);
-        centerSigil.style.borderColor = card.accent;
-        centerSigil.style.color = card.accent;
-        centerSigil.innerHTML = `<span class="text-sm font-extrabold">&#10003;</span>`;
-        centerSigil.classList.add('stamped');
-        dealStage.classList.add('stage-out-left');
+      flyCardTo(btnEl, centerSigil, ok ? '#10b981' : '#ef4444', () => {
+        if (ok) {
+          score += pts;
+          sfx.hit(turnIdx);
+          centerSigil.style.setProperty('--stamp-color', '#10b981');
+          centerSigil.style.borderColor = 'var(--success)';
+          centerSigil.style.color = 'var(--success)';
+          centerSigil.innerHTML = `<span class="text-base font-extrabold">&#10003;</span>`;
+          centerSigil.classList.add('stamped');
+          showStageVerdict(`+${pts} pts`, 'right');
+          updateTopHud();
+          bumpHudScore();
+        } else {
+          hp = Math.max(0, hp - hpDrop);
+          sfx.miss();
+          centerSigil.style.setProperty('--stamp-color', '#ef4444');
+          centerSigil.style.borderColor = 'var(--error)';
+          centerSigil.style.color = 'var(--error)';
+          centerSigil.innerHTML = `<span class="text-base font-extrabold">&#10007;</span>`;
+          centerSigil.classList.add('stamped', 'sigil-shake');
+          showStageVerdict('Wrong', 'wrong');
+          updateTopHud();
+        }
+
+        // Immediately cross out the card in hand while verdict displays!
+        playedPrimary.push(cardId);
+        primaryOutcomeMap[cardId] = ok ? 'right' : 'wrong';
+        turnResults.push({ ok, half: false, scoreDelta: pts, hpDelta: hpDrop, primaryId: cardId, targetId: null });
+        if (btnEl) {
+          btnEl.style.opacity = '';
+          btnEl.disabled = true;
+          btnEl.classList.add(ok ? 'spent-right' : 'spent-wrong');
+        }
 
         setTimeout(() => {
-          centerSigil.classList.remove('stamped');
+          dealStage.classList.add('stage-out-left');
+        }, 320);
+
+        setTimeout(() => {
+          centerSigil.classList.remove('stamped', 'sigil-shake');
           centerSigil.style.borderColor = '';
           centerSigil.style.color = '';
           centerSigil.textContent = '?';
+          stageVerdict.classList.add('hidden');
           dealStage.classList.remove('stage-out-left');
-          playedPrimary.push(cardId);
           oracleHighlightVerbIds = null;
           oracleHighlightTargetIds = null;
           if (playedPrimary.length === handEncounters.length) {
@@ -1807,11 +1960,11 @@
           }
           busy = false;
           render('right');
-        }, 200);
+        }, 520);
       });
     }
 
-    // Simultaneous 2-Row click (pick Verb or Target in EITHER order; once both are picked, fire!)
+    // Simultaneous 2-Row click (pick Verb or Target in EITHER order; once both are picked, fire with live feedback!)
     function handleDualPick(kind, cardId) {
       if (viewState !== 'play' || busy) return;
       if (kind === 'verb') {
@@ -1822,7 +1975,6 @@
         stagedTarget = (stagedTarget === cardId) ? null : cardId;
       }
 
-      // If only one row is staged, highlight it and wait for the second row!
       if (!stagedVerb || !stagedTarget) {
         sfx.stage();
         shouldAnimateDeal = false;
@@ -1830,36 +1982,71 @@
         return;
       }
 
-      // Both Verb & Target chosen -> fire BOTH simultaneously into the center fusion orbs!
       busy = true;
+      const cur = handEncounters[turnIdx];
       const vCard = getPrimaryCard(stagedVerb);
       const tCard = getTargetCard(stagedTarget);
       const vBtn = handVerbsRow.querySelector(`[data-verb="${stagedVerb}"]`);
       const tBtn = handTargetsRow.querySelector(`[data-target="${stagedTarget}"]`);
+      const vOk = stagedVerb === cur.verb;
+      const tOk = stagedTarget === cur.target;
+      const exact = vOk && tOk;
+      const half = !exact && (vOk || tOk);
+      const pts = exact ? perHitPoints() : half ? 75 : 0;
+      const hpDrop = (!exact && !half && hp > 0) ? 1 : 0;
+
       sfx.fuse();
 
       let landed = 0;
       const onBothLand = () => {
         landed += 1;
         if (landed < 2) return;
+
         fusionVerbOrb.textContent = vCard.name;
-        fusionVerbOrb.style.setProperty('--stamp-color', vCard.accent);
-        fusionVerbOrb.style.borderColor = vCard.accent;
-        fusionVerbOrb.style.color = vCard.accent;
+        fusionVerbOrb.style.setProperty('--stamp-color', vOk ? '#10b981' : '#ef4444');
+        fusionVerbOrb.style.borderColor = vOk ? 'var(--success)' : 'var(--error)';
+        fusionVerbOrb.style.color = vOk ? 'var(--success)' : 'var(--error)';
         fusionVerbOrb.classList.add('stamped');
 
         fusionTargetOrb.textContent = tCard.name;
-        fusionTargetOrb.style.setProperty('--stamp-color', tCard.accent);
-        fusionTargetOrb.style.borderColor = tCard.accent;
-        fusionTargetOrb.style.color = tCard.accent;
+        fusionTargetOrb.style.setProperty('--stamp-color', tOk ? '#10b981' : '#ef4444');
+        fusionTargetOrb.style.borderColor = tOk ? 'var(--success)' : 'var(--error)';
+        fusionTargetOrb.style.color = tOk ? 'var(--success)' : 'var(--error)';
         fusionTargetOrb.classList.add('stamped');
 
-        dealStage.classList.add('stage-out-left');
+        if (exact) {
+          score += pts;
+          sfx.hit(turnIdx);
+          showStageVerdict(`+${pts} pts`, 'right');
+          updateTopHud();
+          bumpHudScore();
+        } else if (half) {
+          score += pts;
+          sfx.partial();
+          showStageVerdict(`Half +${pts}`, 'half');
+          updateTopHud();
+          bumpHudScore();
+        } else {
+          hp = Math.max(0, hp - hpDrop);
+          sfx.miss();
+          showStageVerdict('Wrong', 'wrong');
+          updateTopHud();
+        }
+
+        playedPrimary.push(stagedVerb);
+        playedTargets.push(stagedTarget);
+        primaryOutcomeMap[stagedVerb] = vOk ? 'right' : 'wrong';
+        targetOutcomeMap[stagedTarget] = tOk ? 'right' : 'wrong';
+        turnResults.push({ ok: exact, half, scoreDelta: pts, hpDelta: hpDrop, primaryId: stagedVerb, targetId: stagedTarget });
+
+        if (vBtn) { vBtn.style.opacity = ''; vBtn.disabled = true; vBtn.classList.add(vOk ? 'spent-right' : 'spent-wrong'); }
+        if (tBtn) { tBtn.style.opacity = ''; tBtn.disabled = true; tBtn.classList.add(tOk ? 'spent-right' : 'spent-wrong'); }
+
+        setTimeout(() => { dealStage.classList.add('stage-out-left'); }, 340);
 
         setTimeout(() => {
+          stageVerdict.classList.add('hidden');
           dealStage.classList.remove('stage-out-left');
-          playedPrimary.push(stagedVerb);
-          playedTargets.push(stagedTarget);
           stagedVerb = null;
           stagedTarget = null;
           oracleHighlightVerbIds = null;
@@ -1872,11 +2059,11 @@
           }
           busy = false;
           render('right');
-        }, 230);
+        }, 560);
       };
 
-      flyCardTo(vBtn, fusionVerbOrb, vCard.accent, onBothLand);
-      flyCardTo(tBtn, fusionTargetOrb, tCard.accent, onBothLand);
+      flyCardTo(vBtn, fusionVerbOrb, vOk ? '#10b981' : '#ef4444', onBothLand);
+      flyCardTo(tBtn, fusionTargetOrb, tOk ? '#10b981' : '#ef4444', onBothLand);
     }
 
     function resolveFloor() {
@@ -1895,7 +2082,6 @@
         if (!isDualRowFloor()) {
           const ok = playedPrimary[i] === e.answer;
           rowEmoji += ok ? '🟩' : '🟥';
-          setTimeout(() => ok ? sfx.hit(i) : sfx.miss(), i * 95 + 160);
           const m = MasteryDB.record(actualRoot, ok);
           if (m.leveledToGold) newlyMastered.push(actualRoot);
           if (ok) {
@@ -1912,15 +2098,12 @@
           if (m.leveledToGold) newlyMastered.push(actualRoot);
           if (vOk && tOk) {
             rowEmoji += '🟩'; fullHits += 1; rematches.delete(actualRoot);
-            setTimeout(() => sfx.hit(i), i * 105 + 160);
           } else if (vOk || tOk) {
             rowEmoji += '🟨'; partialHits += 1;
             if (!vOk) { rematches.add(actualRoot); if (!firstSwap.length) firstSwap.push({ actualRoot, pickedRoot }); }
-            setTimeout(() => sfx.partial(), i * 105 + 160);
           } else {
             rowEmoji += '🟥'; rematches.add(actualRoot);
             if (!firstSwap.length) firstSwap.push({ actualRoot, pickedRoot });
-            setTimeout(() => sfx.miss(), i * 105 + 160);
           }
         }
       });
@@ -1941,17 +2124,14 @@
       const total = handEncounters.length;
       floorHistory.push({ floor, floorType, fullHits, partialHits, total, resets: floorResets, emoji: rowEmoji });
 
+      // Live per-turn score & HP already applied; award perfect-floor bonus & heal here!
+      const perfectBonus = floorType === 'lauren' ? 450 : (floorType === 'l2' || floorType === 'dual') ? 350 : 250;
+      if (fullHits === total) score += perfectBonus;
+
       const fullMisses = total - fullHits - partialHits;
-      const hpLoss = isDualRowFloor() ? fullMisses + Math.floor((partialHits + 1) / 2) : fullMisses;
-      hp = Math.max(0, hp - hpLoss);
-
-      const perHit = floorType === 'lauren' ? 180 : floorType === 'l2' ? 160 : 100;
-      const perfectBonus = floorType === 'lauren' ? 450 : floorType === 'l2' ? 350 : 250;
-      score += fullHits * perHit + partialHits * 75 + (fullHits === total ? perfectBonus : 0);
-
       if (hp > 0 && fullHits >= total - 1 && hp < maxHp) hp = Math.min(maxHp, hp + 1);
       if (hp > 0 && (fullHits >= total - 1 || (isDualRowFloor() && fullHits >= 4 && fullMisses === 0))) {
-        setTimeout(() => { sfx.fanfare(); spawnConfetti(); }, 820);
+        setTimeout(() => { sfx.fanfare(); spawnConfetti(); }, 420);
       }
     }
 
@@ -2091,6 +2271,12 @@
       if (remVerbs.length <= 2) return;
 
       const correctV = isDualRowFloor() ? cur.verb : cur.answer;
+      const hasCorrectV = remVerbs.some(c => c.id === correctV);
+      if (!hasCorrectV) {
+        afterStatus.textContent = 'Oracle whispers: that card was crossed out earlier — try Rewind or Reset Floor!';
+        sfx.relic();
+        return;
+      }
       const decoyV = remVerbs.filter(c => c.id !== correctV);
       oracleHighlightVerbIds = new Set([correctV, decoyV[Math.floor(Math.random() * decoyV.length)].id]);
 
@@ -2117,8 +2303,17 @@
         sfx.rewind(); render(null); return;
       }
       if (playedPrimary.length === 0) return;
-      playedPrimary.pop();
-      if (isDualRowFloor()) playedTargets.pop();
+      const poppedPrimary = playedPrimary.pop();
+      delete primaryOutcomeMap[poppedPrimary];
+      if (isDualRowFloor()) {
+        const poppedTarget = playedTargets.pop();
+        delete targetOutcomeMap[poppedTarget];
+      }
+      const lastRes = turnResults.pop();
+      if (lastRes) {
+        score = Math.max(0, score - lastRes.scoreDelta);
+        hp = Math.min(maxHp, hp + lastRes.hpDelta);
+      }
       turnIdx = Math.max(0, turnIdx - 1);
       oracleHighlightVerbIds = null; oracleHighlightTargetIds = null;
       rewindCharges -= 1; shouldAnimateDeal = false;
@@ -2319,20 +2514,29 @@
         dualTargetLeft.textContent = `${remTargets.length} left`;
         handPhaseBadge.textContent = 'Pair 1 from each row';
 
-        handVerbsRow.innerHTML = remVerbs.map((card, i) => {
+        handVerbsRow.innerHTML = activeCardDeck.map((card, i) => {
+          const outcome = primaryOutcomeMap[card.id];
+          const spent = !!outcome;
+          const spentCls = outcome === 'right' ? 'spent-right' : outcome === 'wrong' ? 'spent-wrong' : '';
+          const spentBadge = outcome === 'right'
+            ? `<span class="spent-badge text-[var(--success)]">&#10003;</span>`
+            : outcome === 'wrong'
+              ? `<span class="spent-badge text-[var(--error)]">&#10007;</span>`
+              : '';
           const tier = MasteryDB.getTier(rootVerbOf(card.id));
           const tierCls = tier === 2 ? 'tier-gold' : tier === 1 ? 'tier-silver' : '';
-          const pip = tier === 2 ? `<span class="mastery-pip text-[#f59e0b]">&#9733;</span>` : tier === 1 ? `<span class="mastery-pip text-[#94a3b8]">&#10022;</span>` : '';
-          const stagedCls = stagedVerb === card.id ? 'staged-pick' : '';
-          const oracleCls = oracleHighlightVerbIds ? (oracleHighlightVerbIds.has(card.id) ? 'oracle-glow' : 'oracle-dim') : '';
+          const pip = !spent && tier === 2 ? `<span class="mastery-pip text-[#f59e0b]">&#9733;</span>` : !spent && tier === 1 ? `<span class="mastery-pip text-[#94a3b8]">&#10022;</span>` : '';
+          const stagedCls = !spent && stagedVerb === card.id ? 'staged-pick' : '';
+          const oracleCls = !spent && oracleHighlightVerbIds ? (oracleHighlightVerbIds.has(card.id) ? 'oracle-glow' : 'oracle-dim') : '';
           const dealCls = shouldAnimateDeal ? 'dealing' : '';
           const delayStyle = shouldAnimateDeal ? `animation-delay: ${i * 32}ms;` : '';
           return `
-            <button type="button" data-verb="${card.id}"
-              class="word-card-3d ${tierCls} ${stagedCls} ${oracleCls} ${dealCls}"
+            <button type="button" data-verb="${card.id}" ${spent ? 'disabled' : ''}
+              class="word-card-3d ${tierCls} ${spentCls} ${stagedCls} ${oracleCls} ${dealCls}"
               style="--card-accent: ${card.accent}; --rot: 0deg; --ty: 0px; z-index: ${i + 1}; ${delayStyle}">
               <div class="word-card-face">
                 <div class="word-card-frame" aria-hidden="true"></div>
+                ${spentBadge}
                 ${pip}
                 <div class="word-card-holo" aria-hidden="true"></div>
                 <span class="word-card-label">${card.name}</span>
@@ -2341,17 +2545,26 @@
           `;
         }).join('');
 
-        handTargetsRow.innerHTML = remTargets.map((card, i) => {
-          const stagedCls = stagedTarget === card.id ? 'staged-pick' : '';
-          const oracleCls = oracleHighlightTargetIds ? (oracleHighlightTargetIds.has(card.id) ? 'oracle-glow' : 'oracle-dim') : '';
+        handTargetsRow.innerHTML = activeTargetDeck.map((card, i) => {
+          const outcome = targetOutcomeMap[card.id];
+          const spent = !!outcome;
+          const spentCls = outcome === 'right' ? 'spent-right' : outcome === 'wrong' ? 'spent-wrong' : '';
+          const spentBadge = outcome === 'right'
+            ? `<span class="spent-badge text-[var(--success)]">&#10003;</span>`
+            : outcome === 'wrong'
+              ? `<span class="spent-badge text-[var(--error)]">&#10007;</span>`
+              : '';
+          const stagedCls = !spent && stagedTarget === card.id ? 'staged-pick' : '';
+          const oracleCls = !spent && oracleHighlightTargetIds ? (oracleHighlightTargetIds.has(card.id) ? 'oracle-glow' : 'oracle-dim') : '';
           const dealCls = shouldAnimateDeal ? 'dealing' : '';
           const delayStyle = shouldAnimateDeal ? `animation-delay: ${(i + 2) * 32}ms;` : '';
           return `
-            <button type="button" data-target="${card.id}"
-              class="word-card-3d target-foil phrase-card ${stagedCls} ${oracleCls} ${dealCls}"
+            <button type="button" data-target="${card.id}" ${spent ? 'disabled' : ''}
+              class="word-card-3d target-foil phrase-card ${spentCls} ${stagedCls} ${oracleCls} ${dealCls}"
               style="--card-accent: ${card.accent}; --rot: 0deg; --ty: 0px; z-index: ${i + 1}; ${delayStyle}">
               <div class="word-card-face">
                 <div class="word-card-frame" aria-hidden="true"></div>
+                ${spentBadge}
                 <div class="word-card-holo" aria-hidden="true"></div>
                 <span class="word-card-label">${card.name}</span>
               </div>
@@ -2365,50 +2578,63 @@
         return;
       }
 
-      // Single-row mode (Level 1 & Lauren @poteto)
+      // Single-row mode (Level 1, Level 2 Researcher, Level 3 Lauren @poteto)
       fusionSigilWrap.classList.add('hidden');
       fusionSigilWrap.classList.remove('flex');
       singleSigilWrap.classList.remove('hidden');
       dualHandWrap.classList.add('hidden');
       singleHandWrap.classList.remove('hidden');
 
+      const lastTurn = turnResults[turnResults.length - 1];
       if (oracleHighlightVerbIds) afterStatus.textContent = 'Oracle narrowed it to 2 glowing cards';
-      else if (playedPrimary.length > 0) afterStatus.textContent = `Locked: “${getPrimaryCard(playedPrimary[playedPrimary.length - 1]).name}”`;
-      else afterStatus.textContent = floorType === 'lauren'
+      else if (lastTurn) {
+        const lastCard = getPrimaryCard(lastTurn.primaryId);
+        afterStatus.textContent = lastTurn.ok ? `Last: ✓ “${lastCard.name}” (+${lastTurn.scoreDelta})` : `Last: ✗ “${lastCard.name}” crossed out`;
+      } else afterStatus.textContent = floorType === 'lauren'
         ? 'Which @poteto word describes this?'
         : floorType === 'l2'
           ? 'Which researcher move caused this shift?'
           : 'Play the word that caused this';
 
-      const n = remVerbs.length;
-      handFan.classList.toggle('nine-hand', n >= 9);
-      handPhaseBadge.textContent = `${activeSetTitle} · ${n} left`;
+      const totalCards = activeCardDeck.length;
+      const nLeft = remVerbs.length;
+      handFan.classList.toggle('nine-hand', totalCards >= 9);
+      handPhaseBadge.textContent = `${activeSetTitle} · ${nLeft} left`;
 
-      const mid = (n - 1) / 2;
-      const rotStep = n > 6 ? 1.35 : 2.1;
-      const arcStep = n > 6 ? 1.15 : 1.85;
+      const mid = (totalCards - 1) / 2;
+      const rotStep = totalCards > 6 ? 1.3 : 2.0;
+      const arcStep = totalCards > 6 ? 1.1 : 1.8;
 
-      handFan.innerHTML = remVerbs.map((card, i) => {
+      handFan.innerHTML = activeCardDeck.map((card, i) => {
+        const outcome = primaryOutcomeMap[card.id];
+        const spent = !!outcome;
+        const spentCls = outcome === 'right' ? 'spent-right' : outcome === 'wrong' ? 'spent-wrong' : '';
+        const spentBadge = outcome === 'right'
+          ? `<span class="spent-badge text-[var(--success)]">&#10003;</span>`
+          : outcome === 'wrong'
+            ? `<span class="spent-badge text-[var(--error)]">&#10007;</span>`
+            : '';
         const offset = i - mid;
         const rot = offset * rotStep;
         const ty = Math.pow(offset, 2) * arcStep;
         const tier = MasteryDB.getTier(rootVerbOf(card.id));
         const tierCls = tier === 2 ? 'tier-gold' : tier === 1 ? 'tier-silver' : (card.lauren ? 'lauren-foil' : '');
-        const pip = tier === 2
+        const pip = !spent && tier === 2
           ? `<span class="mastery-pip text-[#f59e0b]" title="24K Gold Mastered">&#9733;</span>`
-          : tier === 1
+          : !spent && tier === 1
             ? `<span class="mastery-pip text-[#94a3b8]" title="Silver Streak">&#10022;</span>`
             : '';
         const phraseClass = card.phrase ? 'phrase-card' : '';
-        const oracleCls = oracleHighlightVerbIds ? (oracleHighlightVerbIds.has(card.id) ? 'oracle-glow' : 'oracle-dim') : '';
+        const oracleCls = !spent && oracleHighlightVerbIds ? (oracleHighlightVerbIds.has(card.id) ? 'oracle-glow' : 'oracle-dim') : '';
         const dealCls = shouldAnimateDeal ? 'dealing' : '';
         const delayStyle = shouldAnimateDeal ? `animation-delay: ${i * 36}ms;` : '';
         return `
-          <button type="button" data-card="${card.id}"
-            class="word-card-3d ${tierCls} ${phraseClass} ${oracleCls} ${dealCls}"
+          <button type="button" data-card="${card.id}" ${spent ? 'disabled' : ''}
+            class="word-card-3d ${tierCls} ${spentCls} ${phraseClass} ${oracleCls} ${dealCls}"
             style="--card-accent: ${card.accent}; --rot: ${rot.toFixed(1)}deg; --ty: ${ty.toFixed(1)}px; z-index: ${i + 1}; ${delayStyle}">
             <div class="word-card-face">
               <div class="word-card-frame" aria-hidden="true"></div>
+              ${spentBadge}
               ${pip}
               <div class="word-card-holo" aria-hidden="true"></div>
               <span class="word-card-label">${card.name}</span>
