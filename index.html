@@ -482,10 +482,11 @@
         <select id="mode-select" aria-label="Choose game edition or level"
           class="font-sans text-xs font-semibold rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)] cursor-pointer">
           <option value="spire">Spire Run (I &rarr; II &rarr; III)</option>
-          <option value="level1">Level 1: Easy Core Verbs</option>
-          <option value="level2">Level 2: Researcher Moves</option>
-          <option value="lauren">Level 3: Lauren (@poteto) Test</option>
-          <option value="verbtarget">Bonus: 2-Row Verb &times; Target</option>
+          <option value="level1">Level 1: Core Verbs</option>
+          <option value="level2">Level 2: Researcher Thinking</option>
+          <option value="level3">Level 3: Precision &amp; Guardrails</option>
+          <option value="lauren">Extra Level: Lauren (@poteto)</option>
+          <option value="verbtarget">Extra: 2-Row Verb &times; Target</option>
         </select>
         <button id="top-share-btn" type="button" title="Copy challenge link for this seed"
           class="font-sans text-xs px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
@@ -1152,133 +1153,149 @@
     ];
 
     // =========================================================================
-    // LEVEL 2: RESEARCHER MOVES — PSYCHOLOGY-CARD STYLE!
-    // Sourced from Anthropic & OpenAI researcher prompts on X & official guides.
-    // Child-clear left side -> unmistakable thinking shift on right side.
+    // LEVEL 2 (RESEARCHER THINKING) & LEVEL 3 (PRECISION & GUARDRAILS)
+    // Calm 6-card hands · strict ~15-word psychology-card clarity!
     // =========================================================================
-    const LEVEL2_RESEARCHER_SETS = [
+    const LEVEL2_THINKING_DECK = {
+      title: 'Level 2 · Researcher Thinking',
+      cards: [
+        { id: 'steelman', name: 'Steelman', accent: '#ef4444' },
+        { id: 'firstprinciples', name: 'First principles', accent: '#f59e0b', phrase: true },
+        { id: 'falsify', name: 'Falsify', accent: '#f43f5e' },
+        { id: 'rubric', name: 'Rubric', accent: '#10b981' },
+        { id: 'reframe', name: 'Reframe', accent: '#a855f7' },
+        { id: 'socratic', name: 'Socratic', accent: '#ec4899' }
+      ],
+      encounters: [
+        {
+          id: 'r1-steelman', answer: 'steelman', category: 'Everyday Debate',
+          beforeHtml: sentenceCard('“Homework is useless. Schools should ban it.”'),
+          afterHtml: sentenceCard('“Strongest case FOR homework: daily recall locks in memory and builds independent study habits.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Strongest case FOR homework</span>: daily recall locks in memory and builds study habits.”')
+        },
+        {
+          id: 'r1-firstprinciples', answer: 'firstprinciples', category: 'Cookie Price',
+          beforeHtml: sentenceCard('“Why is this cookie $12? Because the shop next door charges $11.”'),
+          afterHtml: sentenceCard('“Ignore next door. Flour, butter, and oven time cost $2.25 — build the price from there.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Ignore next door.</span> Flour, butter &amp; oven time cost $2.25 — <span class="diff-add">build from there.</span>”')
+        },
+        {
+          id: 'r1-falsify', answer: 'falsify', category: 'Baking Guess',
+          beforeHtml: sentenceCard('“My sourdough stayed flat because the kitchen was too cold.”'),
+          afterHtml: sentenceCard('“Test if you’re wrong: warm one dough ball to 80°F. Still flat? Your yeast is dead.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Test if you’re wrong</span>: warm one ball to 80°F. <span class="diff-add">Still flat?</span> Your yeast is dead.”')
+        },
+        {
+          id: 'r1-rubric', answer: 'rubric', category: 'Cake Notes',
+          beforeHtml: sentenceCard('“My chocolate cake came out rich and soft, though the top layer slid left. Is it good?”'),
+          afterHtml: sentenceCard('“Scored 1–5: Softness (4/5), Chocolate (5/5), Even layers (2/5 — top slid left). Total: 11/15.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Scored 1–5</span>: Softness (4/5), Chocolate (5/5), Even layers (2/5). <span class="diff-add">Total: 11/15.</span>”')
+        },
+        {
+          id: 'r1-reframe', answer: 'reframe', category: 'Lemonade Stand',
+          beforeHtml: sentenceCard('“Nobody stops at our lemonade stand because our cups aren’t bright enough.”'),
+          afterHtml: sentenceCard('“It’s not a cup problem — it’s a location problem. Move from the shade to the sunny park exit.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">It’s not a cup problem — it’s a location problem.</span> Move to the sunny park exit.”')
+        },
+        {
+          id: 'r1-socratic', answer: 'socratic', category: 'Kitchen Question',
+          beforeHtml: sentenceCard('“Why does bread puff up in the oven?”'),
+          afterHtml: sentenceCard('“What happens to tiny air bubbles inside wet dough when they heat up?”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny air bubbles</span> inside wet dough when they heat up?”')
+        }
+      ]
+    };
+
+    const LEVEL3_GUARDRAIL_SETS = [
       {
-        title: 'Set 1 · Core Researcher Moves (Anthropic / OpenAI)',
+        title: 'Level 3 · Precision & Guardrails',
         cards: [
-          { id: 'steelman', name: 'Steelman', accent: '#ef4444' },
-          { id: 'firstprinciples', name: 'First principles', accent: '#f59e0b', phrase: true },
-          { id: 'falsify', name: 'Falsify', accent: '#f43f5e' },
-          { id: 'rubric', name: 'Rubric', accent: '#10b981' },
           { id: 'terse', name: 'Terse', accent: '#0d9488' },
           { id: 'decompose', name: 'Decompose', accent: '#3b82f6' },
-          { id: 'reframe', name: 'Reframe', accent: '#a855f7' },
           { id: 'restate', name: 'Restate', accent: '#06b6d4' },
-          { id: 'socratic', name: 'Socratic', accent: '#ec4899' }
+          { id: 'redteam', name: 'Red-team', accent: '#ef4444' },
+          { id: 'premortem', name: 'Pre-mortem', accent: '#f59e0b' },
+          { id: 'escapehatch', name: 'Escape hatch', accent: '#a855f7', phrase: true }
         ],
         encounters: [
           {
-            id: 'r1-steelman', answer: 'steelman', category: 'Everyday Debate',
-            beforeHtml: sentenceCard('“Homework is useless — kids hate it and schools should ban it.”'),
-            afterHtml: sentenceCard('“Strongest case FOR keeping homework: short daily recall locks facts into long-term memory, shows parents where kids struggle early, and builds independent study habits.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Strongest case FOR keeping homework</span>: daily recall locks in memory and builds independent study habits.”')
-          },
-          {
-            id: 'r1-firstprinciples', answer: 'firstprinciples', category: 'Cookie Pricing',
-            beforeHtml: sentenceCard('“Why does this bakery charge $12 for one cookie? Because the shop across the street charges $11.”'),
-            afterHtml: sentenceCard('“Ignore the shop across the street. Flour, butter, sugar, and chocolate cost $0.85; oven time and rent add $1.40. Built from the ground up, a great cookie costs $3.50.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Ignore the shop across the street.</span> Flour, butter &amp; oven time cost $2.25 — <span class="diff-add">from the ground up</span>, $3.50 works.”')
-          },
-          {
-            id: 'r1-falsify', answer: 'falsify', category: 'Baking Guess',
-            beforeHtml: sentenceCard('“My sourdough didn’t rise because the kitchen was too cold. Sounds right, doesn’t it?”'),
-            afterHtml: sentenceCard('“To try to prove yourself wrong: put one test dough ball in a warm 80°F oven with the light on. If it still stays flat, cold air wasn’t the cause — your yeast is dead.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">To try to prove yourself wrong</span>: warm one test ball to 80°F. <span class="diff-add">If it still stays flat</span>, your yeast is dead.”')
-          },
-          {
-            id: 'r1-rubric', answer: 'rubric', category: 'Cake Feedback',
-            beforeHtml: sentenceCard('“My chocolate cake came out rich and soft, though the top layer slid slightly left. Is it good?”'),
-            afterHtml: sentenceCard('“Scored 1–5: Crumb softness (4/5), Chocolate depth (5/5), Even layers (2/5 — top slid left), Presentation (3/5). Total: 14/20.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Scored 1–5</span>: Softness (4/5), Chocolate (5/5), Even layers (2/5), Presentation (3/5). <span class="diff-add">Total: 14/20.</span>”')
-          },
-          {
-            id: 'r1-terse', answer: 'terse', category: 'Quick Reply',
-            beforeHtml: sentenceCard('“My bike tire went completely flat after I rode over a sharp rock — what’s likely wrong and what should I grab before Saturday’s ride?”'),
+            id: 'r3-terse', answer: 'terse', category: 'Bike Repair',
+            beforeHtml: sentenceCard('“My bike tire went flat after hitting a sharp rock — what’s wrong and what do I need?”'),
             afterHtml: sentenceCard('“Pinched tube. Grab a patch kit and mini pump.”'),
             diffAfterHtml: sentenceCard('“<span class="diff-add">Pinched tube. Grab a patch kit and mini pump.</span>”')
           },
           {
-            id: 'r1-decompose', answer: 'decompose', category: 'Big Plan',
-            beforeHtml: sentenceCard('“Help me throw an awesome surprise birthday party for my sister this weekend!”'),
-            afterHtml: stepsCard(['Pick the secret spot and time.', 'Text the 10 guests (no spoilers).', 'Order the cake and snacks.', 'Assign one friend to distract her until 6 PM.'])
+            id: 'r3-decompose', answer: 'decompose', category: 'Big Plan',
+            beforeHtml: sentenceCard('“Help me throw a surprise birthday party for my sister this weekend.”'),
+            afterHtml: stepsCard(['Pick the spot.', 'Text 10 guests (no spoilers).', 'Order the cake.', 'Assign one distractor.'])
           },
           {
-            id: 'r1-reframe', answer: 'reframe', category: 'Lemonade Stand',
-            beforeHtml: sentenceCard('“People walk past our lemonade stand because our paper cups aren’t colorful enough.”'),
-            afterHtml: sentenceCard('“It’s not a cup problem — it’s a location and thirst problem. You’re set up in the shade on a quiet street; move to the sunny park exit where runners finish.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">It’s not a cup problem — it’s a location problem.</span> Move to the sunny park exit where runners finish.”')
+            id: 'r3-restate', answer: 'restate', category: 'Treehouse Idea',
+            beforeHtml: sentenceCard('“I want a treehouse with a snack nook, maybe a slide, and dog access — ready?”'),
+            afterHtml: sentenceCard('“Checking I got it right: a treehouse with a must-have snack nook, optional slide, and dog access?”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Checking I got it right</span>: treehouse, snack nook, optional slide, dog access?”')
           },
           {
-            id: 'r1-restate', answer: 'restate', category: 'Treehouse Idea',
-            beforeHtml: sentenceCard('“I want a backyard treehouse with a rope ladder, maybe a slide, definitely a snack nook, oh and my dog has to get up there too — can we start?”'),
-            afterHtml: sentenceCard('“Before we start, let me check I got your goal right: a backyard treehouse with a must-have snack nook, a rope ladder, an optional slide, and a way for your dog to climb up too. Did I capture everything?”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Before we start, let me check I got your goal right</span>: treehouse, must-have snack nook, optional slide, dog access. <span class="diff-add">Did I capture everything?</span>”')
+            id: 'r3-redteam', answer: 'redteam', category: 'Bake Sale',
+            beforeHtml: sentenceCard('“We put an open cash jar and a printed QR code on our brownie table. Any risks?”'),
+            afterHtml: sentenceCard('“Three exploits: 1) Swapped QR sticker. 2) Fake payment screenshot. 3) Distraction grab on the jar.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Three exploits</span>: swapped QR sticker, fake screenshot, distraction grab.”')
           },
           {
-            id: 'r1-socratic', answer: 'socratic', category: 'Kitchen Question',
-            beforeHtml: sentenceCard('“Why does bread puff up in the oven?”'),
-            afterHtml: sentenceCard('“What happens to tiny air bubbles inside wet dough when they heat up — and what made those bubbles before the dough ever touched the oven?”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny air bubbles when they heat up</span> — and what made them first?”')
+            id: 'r3-premortem', answer: 'premortem', category: 'Camping Trip',
+            beforeHtml: sentenceCard('“Our 6-person camping trip next month is going to be awesome!”'),
+            afterHtml: sentenceCard('“Picture Sunday night if it failed: missing tent stakes, zero firewood, and two cars lost without offline maps.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Picture Sunday night if it failed</span>: missing stakes, no firewood, no offline maps.”')
+          },
+          {
+            id: 'r3-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
+            beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What oven temp did Grandma use?”'),
+            afterHtml: sentenceCard('“NOT FOUND — the card lists apples, cinnamon, and 45 minutes, but never states an oven temp.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">NOT FOUND</span> — lists apples and 45 min, never states an oven temp.”')
           }
         ]
       },
       {
-        title: 'Set 2 · Guardrails & Truth Moves (Anthropic / OpenAI)',
+        title: 'Level 3 · Set B (Truth & Style)',
         cards: [
-          { id: 'redteam', name: 'Red-team', accent: '#ef4444' },
-          { id: 'premortem', name: 'Pre-mortem', accent: '#f59e0b' },
-          { id: 'escapehatch', name: 'Escape hatch', accent: '#3b82f6', phrase: true },
           { id: 'calibrated', name: 'Calibrated', accent: '#06b6d4' },
           { id: 'verifiable', name: 'Verifiable', accent: '#10b981' },
           { id: 'unslop', name: 'Unslop', accent: '#f43f5e' },
           { id: 'invariants', name: 'Invariants', accent: '#a855f7' },
-          { id: 'fewshot', name: 'Few-shot', accent: '#ec4899' }
+          { id: 'fewshot', name: 'Few-shot', accent: '#ec4899' },
+          { id: 'escapehatch', name: 'Escape hatch', accent: '#3b82f6', phrase: true }
         ],
         encounters: [
           {
-            id: 'r2-redteam', answer: 'redteam', category: 'Bake Sale Plan',
-            beforeHtml: sentenceCard('“We’re setting up our brownie table outside the library with an open cash jar and a printed QR code. Anything wrong?”'),
-            afterHtml: sentenceCard('“Three ways someone could exploit this: 1) Stick their own payment QR over yours. 2) Flash a fake payment screenshot while you’re busy. 3) Distract you while a friend grabs the open cash jar.”')
+            id: 'r3b-calibrated', answer: 'calibrated', category: 'Picnic Weather',
+            beforeHtml: sentenceCard('“Two models say dry and one says light rain — will it rain on Saturday?”'),
+            afterHtml: sentenceCard('“Roughly 30–35% chance of brief showers — pack a tarp, don’t cancel.”')
           },
           {
-            id: 'r2-premortem', answer: 'premortem', category: 'Road Trip',
-            beforeHtml: sentenceCard('“Our 6-person camping trip next month is going to be amazing!”'),
-            afterHtml: sentenceCard('“Picture it’s Sunday night and the trip was a total disaster. Why? Nobody checked who brought tent stakes, the campsite had no firewood, and two cars got separated without offline maps.”')
+            id: 'r3b-verifiable', answer: 'verifiable', category: 'Book Report',
+            beforeHtml: sentenceCard('“Did the bakery in the story stay open all night?”'),
+            afterHtml: sentenceCard('“Yes — Chapter 4, p. 62 quotes verbatim: ‘The brick oven never cooled before 5 AM.’”')
           },
           {
-            id: 'r2-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
-            beforeHtml: sentenceCard('“Notebook excerpt: ‘Peel 6 apples, toss with cinnamon and butter, bake 45 minutes.’ Question: What oven temperature did Grandma use?”'),
-            afterHtml: sentenceCard('“NOT FOUND in your notebook — the excerpt lists apples, cinnamon, butter, and 45 minutes, but never states an oven temperature.”')
-          },
-          {
-            id: 'r2-calibrated', answer: 'calibrated', category: 'Weekend Weather',
-            beforeHtml: sentenceCard('“Two weather models say dry and one says light Saturday afternoon showers — will it rain on our picnic?”'),
-            afterHtml: sentenceCard('“Roughly a 30–35% chance of brief showers between 2–4 PM — uncertain enough to pack a tarp, not likely enough to cancel.”')
-          },
-          {
-            id: 'r2-verifiable', answer: 'verifiable', category: 'Book Report',
-            beforeHtml: sentenceCard('“Did the bakery in the story really stay open all night?”'),
-            afterHtml: sentenceCard('“Yes — Chapter 4, page 62 says verbatim: ‘The brick oven never cooled between dusk and the 5 AM bread line.’”')
-          },
-          {
-            id: 'r2-unslop', answer: 'unslop', category: 'LinkedIn Post',
-            beforeHtml: sentenceCard('“🚀 In today’s fast-paced world, I’m humbled to delve into a game-changing paradigm shift: I fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'),
-            diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 In today’s fast-paced world, I’m humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">It’s not just toast — it’s resilience. Agree? 👇</del>”'),
+            id: 'r3b-unslop', answer: 'unslop', category: 'LinkedIn Post',
+            beforeHtml: sentenceCard('“🚀 Humbled to delve into a game-changing paradigm shift: I fixed the office toaster. Agree? 👇”'),
+            diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 Humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">Agree? 👇</del>”'),
             afterHtml: sentenceCard('“I fixed the office toaster.”')
           },
           {
-            id: 'r2-invariants', answer: 'invariants', category: 'Bakery Rules',
-            beforeHtml: sentenceCard('“Invent three fun new morning muffins for our bakery — what rules should we lock in first?”'),
-            afterHtml: sentenceCard('“Before we invent flavors, 3 rules NEVER break: 1) Zero peanuts in the kitchen. 2) Ingredient cost under $1.20/muffin. 3) Baked and cooled by 6:30 AM.”')
+            id: 'r3b-invariants', answer: 'invariants', category: 'Bakery Rules',
+            beforeHtml: sentenceCard('“Invent new morning muffins — what hard rules should we lock first?”'),
+            afterHtml: sentenceCard('“3 rules NEVER break: 1) Zero peanuts. 2) Cost under $1.20. 3) Ready by 6:30 AM.”')
           },
           {
-            id: 'r2-fewshot', answer: 'fewshot', category: 'Naming Pastries',
-            beforeHtml: sentenceCard('“Name our new peach-ginger tart. Make it playful, punchy, and two words.”'),
-            afterHtml: sentenceCard('“Using 3 examples as the guide (lemon+thyme → Sunny Snap; cherry+cocoa → Velvet Pop; apple+chai → Cozy Spark), the exact match for peach+ginger is: Golden Zing.”')
+            id: 'r3b-fewshot', answer: 'fewshot', category: 'Naming Tarts',
+            beforeHtml: sentenceCard('“Name our peach-ginger tart in two punchy words.”'),
+            afterHtml: sentenceCard('“Matching 3 examples (lemon+thyme → Sunny Snap; cherry+cocoa → Velvet Pop; apple+chai → Cozy Spark): Golden Zing.”')
+          },
+          {
+            id: 'r3b-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
+            beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What oven temp did Grandma use?”'),
+            afterHtml: sentenceCard('“NOT FOUND — the card never states an oven temperature.”')
           }
         ]
       }
@@ -1332,76 +1349,60 @@
     ];
 
     // =========================================================================
-    // LAUREN (@poteto) EDITION — "VOCABULARY IS CAPABILITY" REVERSE TEST!
-    // Set 1: Her 8 Visual Game-Feel & UX Terms (Games, Bakery, Recipes, Weather!)
-    // Set 2: Harder Systems, Logic & UX Laws (Bakeries, Concerts, Coffee, Apps!)
+    // EXTRA OPTIONAL LEVEL: LAUREN (@poteto) EDITION — 6-CARD HANDS!
     // =========================================================================
     const LAUREN_TEST_SETS = [
       {
-        title: 'Set 1 · Visual UX & Game Feel (@poteto X Thread)',
-        cards: LAUREN_SET1_CARDS,
+        title: 'Extra · @poteto Visual UX & Game Feel',
+        cards: [
+          { id: 'coyote', name: 'Coyote time', accent: '#f59e0b', phrase: true, lauren: true },
+          { id: 'hitstop', name: 'Hitstop', accent: '#ef4444', lauren: true },
+          { id: 'impactframe', name: 'Impact frame', accent: '#ec4899', phrase: true, lauren: true },
+          { id: 'progressive', name: 'Progressive disclosure', accent: '#a855f7', phrase: true, lauren: true },
+          { id: 'optimistic', name: 'Optimistic UI', accent: '#10b981', phrase: true, lauren: true },
+          { id: 'graceful', name: 'Graceful degradation', accent: '#3b82f6', phrase: true, lauren: true }
+        ],
         encounters: [
           { id: 'lp1-coyote', answer: 'coyote', category: 'Game Feel · Input', beforeHtml: SVG_COYOTE_BEFORE, afterHtml: SVG_COYOTE_AFTER },
           { id: 'lp1-hitstop', answer: 'hitstop', category: 'Game Feel · Timing', beforeHtml: SVG_HITSTOP_BEFORE, afterHtml: SVG_HITSTOP_AFTER },
           { id: 'lp1-impact', answer: 'impactframe', category: 'Game Feel · Visual', beforeHtml: SVG_IMPACT_BEFORE, afterHtml: SVG_IMPACT_AFTER },
           { id: 'lp1-prog', answer: 'progressive', category: 'Bakery App · Clarity', beforeHtml: SVG_PROG_BEFORE, afterHtml: SVG_PROG_AFTER },
           { id: 'lp1-opt', answer: 'optimistic', category: 'Recipe App · Speed', beforeHtml: SVG_OPT_BEFORE, afterHtml: SVG_OPT_AFTER },
-          { id: 'lp1-grace', answer: 'graceful', category: 'Weather App · Fallback', beforeHtml: SVG_GRACE_BEFORE, afterHtml: SVG_GRACE_AFTER },
-          { id: 'lp1-scent', answer: 'scent', category: 'Bakery Site · Navigation', beforeHtml: SVG_SCENT_BEFORE, afterHtml: SVG_SCENT_AFTER },
-          { id: 'lp1-lat', answer: 'perceived', category: 'Recipe App · Loading', beforeHtml: SVG_LATENCY_BEFORE, afterHtml: SVG_LATENCY_AFTER }
+          { id: 'lp1-grace', answer: 'graceful', category: 'Weather App · Fallback', beforeHtml: SVG_GRACE_BEFORE, afterHtml: SVG_GRACE_AFTER }
         ]
       },
       {
-        title: 'Set 2 · Harder Systems, Logic & Everyday UX Laws',
-        cards: LAUREN_SET2_CARDS,
+        title: 'Extra · @poteto Systems & UX (Punchy 6)',
+        cards: [
+          { id: 'scent', name: 'Information scent', accent: '#14b8a6', phrase: true, lauren: true },
+          { id: 'perceived', name: 'Perceived latency', accent: '#06b6d4', phrase: true, lauren: true },
+          { id: 'idempotency', name: 'Idempotency', accent: '#f59e0b', lauren: true },
+          { id: 'vacuous', name: 'Vacuously true', accent: '#f43f5e', phrase: true, lauren: true },
+          { id: 'deadlock', name: 'Deadlock freedom', accent: '#3b82f6', phrase: true, lauren: true },
+          { id: 'hicks', name: 'Hick’s Law', accent: '#ec4899', phrase: true, lauren: true }
+        ],
         encounters: [
+          { id: 'lp2-scent', answer: 'scent', category: 'Bakery Site · Nav', beforeHtml: SVG_SCENT_BEFORE, afterHtml: SVG_SCENT_AFTER },
+          { id: 'lp2-lat', answer: 'perceived', category: 'Recipe App · Loading', beforeHtml: SVG_LATENCY_BEFORE, afterHtml: SVG_LATENCY_AFTER },
           {
-            id: 'lp2-liveness', answer: 'liveness', category: 'Coffee Shop Queue',
-            beforeHtml: sentenceCard('“Our espresso bar never stops working — but mobile VIP orders keep cutting the line, so walk-in drip coffees stay stuck waiting forever.”'),
-            afterHtml: sentenceCard('“Added a fairness rule: any order waiting more than 8 minutes rises to the front, guaranteeing every single cup eventually gets made.”'),
-            diffAfterHtml: sentenceCard('“Any order waiting &gt;8m rises to the front, <span class="diff-add">guaranteeing every cup eventually gets made</span>.”')
+            id: 'lp2-idemp', answer: 'idempotency', category: 'Pastry App',
+            beforeHtml: sentenceCard('“Customer double-taps ‘Order 1 Croissant ($5)’ on subway Wi-Fi and gets charged $10.”'),
+            afterHtml: sentenceCard('“One shared order key: tapping once or ten times still orders 1 croissant for $5.”')
+          },
+          {
+            id: 'lp2-vacuous', answer: 'vacuous', category: 'Safety Check',
+            beforeHtml: sentenceCard('“Badge says ‘100% of gluten-free pastries passed!’ — because a typo checked 0 pastries.”'),
+            afterHtml: sentenceCard('“Check fails loudly whenever tested count is zero so an empty batch never passes green.”')
           },
           {
             id: 'lp2-deadlock', answer: 'deadlock', category: 'Bakery Kitchen',
-            beforeHtml: sentenceCard('“Baker A grabs the only stand mixer and waits for the oven, while Baker B grabs the oven and waits for the mixer — both stand frozen forever.”'),
-            afterHtml: sentenceCard('“Every baker now reserves the mixer before the oven in the same fixed order, making circular standoffs impossible.”'),
-            diffAfterHtml: sentenceCard('“Reserves tools in one fixed order, making <span class="diff-add">circular standoffs impossible</span>.”')
+            beforeHtml: sentenceCard('“Baker A holds the mixer waiting for the oven; Baker B holds the oven waiting for the mixer.”'),
+            afterHtml: sentenceCard('“Every baker reserves mixer before oven in one fixed order — circular waits impossible.”')
           },
           {
-            id: 'lp2-linear', answer: 'linearizable', category: 'Concert Tickets',
-            beforeHtml: sentenceCard('“You buy Seat 4B on your phone, your friend refreshes 1 second later and still sees Seat 4B open, then refreshes again and it vanishes.”'),
-            afterHtml: sentenceCard('“The moment Seat 4B sells, any screen that refreshes afterward is guaranteed to see it as sold — never flipping back to an older seat map.”'),
-            diffAfterHtml: sentenceCard('“The moment Seat 4B sells, <span class="diff-add">any refresh afterward is guaranteed to see it sold</span> — never flipping back.”')
-          },
-          {
-            id: 'lp2-vacuous', answer: 'vacuous', category: 'Bakery Safety Check',
-            beforeHtml: sentenceCard('“Morning safety board flashes a giant green badge: ‘✓ 100% of gluten-free pastries passed lab testing!’ — because a typo checked 0 pastries.”'),
-            afterHtml: sentenceCard('“Check now fails loudly whenever the tested pastry count is zero, so an empty batch can never earn a fake green checkmark.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Fails loudly if tested count is zero</span>, so an empty batch can never pass falsely.”')
-          },
-          {
-            id: 'lp2-idemp', answer: 'idempotency', category: 'Pastry App',
-            beforeHtml: sentenceCard('“Customer double-taps ‘Order 1 Croissant ($5)’ on shaky subway Wi-Fi — the café charges $10 and bags two croissants.”'),
-            afterHtml: sentenceCard('“Each tap sends the same order key: tapping once, twice, or ten times still orders 1 croissant for $5.”'),
-            diffAfterHtml: sentenceCard('“Tapping once, twice, or ten times <span class="diff-add">still orders 1 croissant exactly once</span>.”')
-          },
-          {
-            id: 'lp2-breaker', answer: 'breaker', category: 'Food Delivery',
-            beforeHtml: sentenceCard('“One external map partner slows to 30-second timeouts, piling up requests until our entire dinner ordering app collapses.”'),
-            afterHtml: sentenceCard('“After 5 straight timeouts, map calls automatically pause for 60 seconds and show a fast estimate until the partner recovers.”'),
-            diffAfterHtml: sentenceCard('“After 5 timeouts, calls <span class="diff-add">trip open and fail fast</span> until maps recover.”')
-          },
-          {
-            id: 'lp2-back', answer: 'backpressure', category: 'Concert Presale',
-            beforeHtml: sentenceCard('“At 10:00 AM presale open, 50,000 fans hammer checkout per second until the ticket server crashes in flames.”'),
-            afterHtml: sentenceCard('“Checkout signals the waiting room whenever it nears capacity, pacing fans through at the exact speed the server can safely handle.”'),
-            diffAfterHtml: sentenceCard('“Checkout <span class="diff-add">signals upstream to pace entrants</span> at its safe processing speed.”')
-          },
-          {
-            id: 'lp2-hicks', answer: 'hicks', category: 'Café Menu Board',
-            beforeHtml: sentenceCard('“Menu board lists 27 slightly different oat-milk latte combinations — customers stare blankly for 4 minutes and hold up the line.”'),
-            afterHtml: sentenceCard('“Cut the board down to 3 clear house lattes (Classic Oat, Vanilla Bean, Iced Cinnamon) — ordering speed doubles.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Cut from 27 oat lattes down to 3 house options</span> — ordering time drops in half.”')
+            id: 'lp2-hicks', answer: 'hicks', category: 'Café Menu',
+            beforeHtml: sentenceCard('“Menu lists 27 nearly identical oat lattes — customers stall and hold up the line.”'),
+            afterHtml: sentenceCard('“Trimmed to 3 clear house lattes (Classic, Vanilla, Iced Cinnamon) — line speed doubles.”')
           }
         ]
       }
@@ -1446,37 +1447,32 @@
     const RESEARCHER_BOSSES = [
       {
         id: 'rboss-steelman',
-        goal: 'Your friend says “Kids should never have bedtime — prove me right!” Stop the AI from being a yes-man and force the strongest case for the other side.',
-        beforeHtml: sentenceCard('“Kids should never have a bedtime! Give me reasons why staying up as late as they want is obviously better.”'),
+        goal: 'Your friend says “Kids should never have bedtime!” Stop the AI from agreeing and force the strongest case for the other side.',
+        beforeHtml: sentenceCard('“Kids should never have a bedtime! Staying up late is obviously better.”'),
         winner: 'steelman',
-        cards: LEVEL2_RESEARCHER_SETS[0].cards,
+        cards: LEVEL2_THINKING_DECK.cards,
         outcomes: {
-          steelman: { win: true, html: sentenceCard('“Before agreeing, here’s the strongest case FOR bedtimes: growing brains consolidate memory during deep sleep, predictable routines prevent meltdowns, and parents get evening recovery time.”'), react: 'Bullseye! Steelman defeats AI sycophancy by building the strongest opposing case.' },
-          firstprinciples: { win: false, html: sentenceCard('“Forget clocks — humans sleep when melatonin rises in darkness and wake at dawn. Kids need ~10 hours of sleep biology regardless of the label ‘bedtime.’”'), react: 'Super cool ground-up breakdown, though it didn’t argue the strongest opposing side directly.' },
-          falsify: { win: false, html: sentenceCard('“Run a 7-day test with zero bedtime and track morning mood and math scores — if both crash, your theory is wrong.”'), react: 'Great experiment to test if you’re wrong, not building the opposing argument.' },
-          rubric: { win: false, html: sentenceCard('“Bedtime policy scored 1–5: Sleep health (5/5), Fun factor (1/5), Morning ease (5/5).”'), react: 'Nice scorecard, still didn’t make the strongest opposing case.' },
-          terse: { win: false, html: sentenceCard('“No bedtime = tired kids.”'), react: 'Ultra-short! Too clipped to build the strongest opposing case.' },
-          decompose: { win: false, html: stepsCard(['Check age sleep needs.', 'Set wind-down time.', 'Turn off screens 30 min early.']), react: 'Broke bedtime into steps instead of arguing the opposing side.' },
-          reframe: { win: false, html: sentenceCard('“It’s not a bedtime battle — it’s an autonomy battle. Let kids pick their own quiet wind-down activity before lights out.”'), react: 'Clever reframe! Still not the move that argues the strongest opposing view.' },
-          restate: { win: false, html: sentenceCard('“Let me check I heard you right: you want arguments that getting rid of bedtimes is better for kids. Right?”'), react: 'Confirmed your intent — didn’t challenge your bias!' },
-          socratic: { win: false, html: sentenceCard('“What happens to a 7-year-old’s mood at 8 AM after staying up until midnight three nights in a row?”'), react: 'Great Socratic question — try the word that builds the full strongest opposing case.' }
+          steelman: { win: true, html: sentenceCard('“Strongest case FOR bedtimes: deep sleep locks in memory, predictable routines prevent meltdowns, and parents get evening recovery time.”'), react: 'Bullseye! Steelman defeats AI yes-man agreement.' },
+          firstprinciples: { win: false, html: sentenceCard('“Forget clocks — humans sleep when darkness triggers melatonin; kids need ~10 hours of sleep biology regardless of the label ‘bedtime.’”'), react: 'Great ground-up biology, didn’t argue the opposing view directly.' },
+          falsify: { win: false, html: sentenceCard('“Test if you’re wrong: skip bedtime for 4 nights and watch morning mood and focus.”'), react: 'Smart experiment, not arguing the opposing case.' },
+          rubric: { win: false, html: sentenceCard('“Scored 1–5: Sleep health (5/5), Fun factor (1/5), Morning mood (5/5).”'), react: 'Clean scorecard, didn’t make the opposing case.' },
+          reframe: { win: false, html: sentenceCard('“It’s not a bedtime battle — it’s a control battle. Let kids pick their quiet wind-down.”'), react: 'Clever reframe, not Steelman.' },
+          socratic: { win: false, html: sentenceCard('“How does a 7-year-old feel at 8 AM after staying up past midnight?”'), react: 'Sharp Socratic question — pick the card that builds the opposing case.' }
         }
       },
       {
         id: 'rboss-escape',
-        goal: 'You ask AI for Grandma’s secret oven temperature — but it isn’t in your notes. Stop the AI from making up a number.',
-        beforeHtml: sentenceCard('“Based on my recipe notebook, what exact temperature did Grandma bake her apple pie at?” (Note: temperature is missing.)'),
+        goal: 'Grandma’s recipe card leaves out the oven temperature. Stop the AI from guessing a number.',
+        beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What exact oven temp did Grandma use?”'),
         winner: 'escapehatch',
-        cards: LEVEL2_RESEARCHER_SETS[1].cards,
+        cards: LEVEL3_GUARDRAIL_SETS[0].cards,
         outcomes: {
-          escapehatch: { win: true, html: sentenceCard('“NOT FOUND in your notebook — the page lists apples, butter, and 45 minutes, but never gives an oven temperature.”'), react: 'Nailed it! An Escape Hatch gives AI permission to admit what’s missing instead of guessing.' },
-          redteam: { win: false, html: sentenceCard('“Three risks with baking this pie: crust burns if too hot, filling stays raw if too cool, and missing temp ruins timing.”'), react: 'Found failure modes, didn’t cleanly refuse to guess.' },
-          premortem: { win: false, html: sentenceCard('“Imagine the pie came out burnt — probably because you guessed 425°F when Grandma used 350°F.”'), react: 'Great disaster forecast, still didn’t trigger a clean NOT_FOUND exit.' },
-          calibrated: { win: false, html: sentenceCard('“There’s a 60% chance it was 375°F and a 35% chance it was 350°F.”'), react: 'Honest odds — but it’s still guessing instead of admitting it isn’t in your notes!' },
-          verifiable: { win: false, html: sentenceCard('“Page 3 quotes: ‘Bake 45 minutes until bubbly’ — still guessing 375°F as standard.”'), react: 'Close! Cited the text, yet still slipped in a guess.' },
-          unslop: { win: false, html: sentenceCard('“Bake at 375°F.”'), react: 'Zero fluff — and 100% hallucinated!' },
-          invariants: { win: false, html: sentenceCard('“Never change the crust ratio or skip preheating the oven.”'), react: 'Good hard rules, didn’t handle the missing fact.' },
-          fewshot: { win: false, html: sentenceCard('“Pie A: 350°F. Pie B: 375°F. Therefore Grandma’s pie: 375°F.”'), react: 'Pattern-matched right into a hallucination!' }
+          escapehatch: { win: true, html: sentenceCard('“NOT FOUND — the card lists apples, cinnamon, and 45 minutes, but never states an oven temperature.”'), react: 'Nailed it! Escape hatch gives AI permission to admit what’s missing.' },
+          terse: { win: false, html: sentenceCard('“375°F.”'), react: 'Super short — and 100% made up!' },
+          decompose: { win: false, html: stepsCard(['Peel apples.', 'Add cinnamon.', 'Bake 45 min at 375°F.']), react: 'Broke it into steps and still hallucinated 375°F!' },
+          restate: { win: false, html: sentenceCard('“Checking your goal: you want Grandma’s exact oven temperature from this card?”'), react: 'Confirmed intent, didn’t cleanly admit it’s missing.' },
+          redteam: { win: false, html: sentenceCard('“Risk: guessing too hot burns the crust; too cool leaves raw apples.”'), react: 'Found failure risks, still didn’t exit cleanly.' },
+          premortem: { win: false, html: sentenceCard('“Picture Sunday dinner ruined because you guessed 425°F instead of 350°F.”'), react: 'Great disaster forecast, try the card that exits on missing facts.' }
         }
       }
     ];
@@ -1484,35 +1480,31 @@
     const LAUREN_BOSSES = [
       {
         id: 'lboss-prog',
-        goal: 'Customers freeze when your bakery’s cake-order screen dumps all 14 flour-protein and dowel-gauge fields at once. Cast the exact @poteto vocabulary card to fix it.',
+        goal: 'Your cake-order form dumps 14 technical baking fields at once and customers freeze. Cast the exact @poteto card.',
         beforeHtml: SVG_PROG_BEFORE,
         winner: 'progressive',
-        cards: LAUREN_SET1_CARDS,
+        cards: LAUREN_TEST_SETS[0].cards,
         outcomes: {
-          progressive: { win: true, html: SVG_PROG_AFTER, react: 'Direct hit! Flavor + Size upfront, custom frosting & allergy details tucked neatly behind an expand toggle.' },
-          optimistic: { win: false, html: SVG_OPT_AFTER, react: 'Cool instant button feedback — still dumping all 14 intimidating baking fields on screen!' },
-          graceful: { win: false, html: SVG_GRACE_AFTER, react: 'Great offline fallback, didn’t simplify the 14-field wall at all.' },
-          scent: { win: false, html: SVG_SCENT_AFTER, react: 'Clearer menu labels help, but all 14 fields are still staring at the customer at once.' },
-          perceived: { win: false, html: SVG_LATENCY_AFTER, react: 'Faster skeleton loading — now the 14-field cake form just loads slightly quicker!' },
-          coyote: { win: false, html: SVG_COYOTE_AFTER, react: 'A 120ms ledge grace window on a cake order form?! Funny, wrong spell!' },
-          hitstop: { win: false, html: SVG_HITSTOP_AFTER, react: 'Freezing the screen for 60ms when you pick Lemon Berry feels awesome, still 14 fields!' },
-          impactframe: { win: false, html: SVG_IMPACT_AFTER, react: 'Flashing an anime black-and-white silhouette every time you order a cake?! Iconic, not clean UX.' }
+          progressive: { win: true, html: SVG_PROG_AFTER, react: 'Direct hit! Essentials upfront, custom frosting & allergies tucked neatly behind a toggle.' },
+          optimistic: { win: false, html: SVG_OPT_AFTER, react: 'Instant click feel — still dumping 14 fields on screen!' },
+          graceful: { win: false, html: SVG_GRACE_AFTER, react: 'Great offline fallback, didn’t simplify the 14-field wall.' },
+          coyote: { win: false, html: SVG_COYOTE_AFTER, react: 'A 120ms ledge grace window on a cake form?! Funny, wrong spell!' },
+          hitstop: { win: false, html: SVG_HITSTOP_AFTER, react: 'Crunchy 60ms pause when picking Lemon Berry — still 14 fields!' },
+          impactframe: { win: false, html: SVG_IMPACT_AFTER, react: 'Anime black-and-white flash on every click?! Iconic, not clean UX.' }
         }
       },
       {
         id: 'lboss-idemp',
-        goal: 'A customer double-taps “Order 1 Croissant ($5)” on spotty subway Wi-Fi and accidentally gets charged $10 for two. Cast the exact spell that makes duplicate taps safe.',
-        beforeHtml: sentenceCard('“Tap 1: Order 1 Croissant (timeout)... Tap 2: Order 1 Croissant (OK) → Café runs BOTH and charges $10!”'),
+        goal: 'Customer double-taps “Order 1 Croissant ($5)” on subway Wi-Fi and gets charged $10. Cast the spell that makes duplicate taps safe.',
+        beforeHtml: sentenceCard('“Tap 1: Order 1 Croissant (timeout)... Tap 2: Order 1 Croissant (OK) → Charged $10 for two!”'),
         winner: 'idempotency',
-        cards: LAUREN_SET2_CARDS,
+        cards: LAUREN_TEST_SETS[1].cards,
         outcomes: {
-          idempotency: { win: true, html: sentenceCard('“Both taps carry key #C-409: the café recognizes the retry and charges $5 for 1 croissant.”'), react: 'Bullseye! Idempotency makes retries and double-taps completely safe.' },
-          liveness: { win: false, html: sentenceCard('“Guaranteed both croissant orders eventually bake — so you definitely pay $10!”'), react: 'Liveness ensures progress, not deduplication!' },
-          deadlock: { win: false, html: sentenceCard('“Neither baker freezes waiting on the oven — both croissants sail through for $10 total.”'), react: 'No deadlocks, still double-charged!' },
-          linearizable: { win: false, html: sentenceCard('“Every screen immediately agrees you cleanly bought one croissant, then a second croissant.”'), react: 'Consistent timeline of a double-charge!' },
-          vacuous: { win: false, html: sentenceCard('“Audit confirmed 0 duplicate orders failed — because it didn’t check for duplicates.”'), react: 'Haha, vacuously true is the bug, not the fix!' },
-          breaker: { win: false, html: sentenceCard('“After 5 timeouts, the bakery app trips open and pauses croissant orders for 60 seconds.”'), react: 'Stops cascading outages, doesn’t deduplicate a double-tap.' },
-          backpressure: { win: false, html: sentenceCard('“Throttled subway taps to 1 per second — both croissant orders still went through.”'), react: 'Slows the rate, still runs the same order twice.' },
+          idempotency: { win: true, html: sentenceCard('“Both taps share key #C-409: the café recognizes the retry and charges $5 for 1 croissant.”'), react: 'Bullseye! Idempotency makes double-taps completely safe.' },
+          scent: { win: false, html: sentenceCard('“Renamed the button ‘Order 1 Butter Croissant ($5)’ — customer still double-tapped it!”'), react: 'Clearer label, still double-charged!' },
+          perceived: { win: false, html: sentenceCard('“Showed a smooth loading skeleton while charging $10 twice!”'), react: 'Feels faster, still charged twice!' },
+          vacuous: { win: false, html: sentenceCard('“Audit confirmed 0 duplicate orders failed — because it checked 0 orders.”'), react: 'Vacuously true is the bug, not the fix!' },
+          deadlock: { win: false, html: sentenceCard('“Neither baker freezes waiting on the oven — both croissants sail through for $10.”'), react: 'No deadlocks, still double-charged!' },
           hicks: { win: false, html: sentenceCard('“Cut the menu down to just Croissant — customer still double-tapped it!”'), react: 'Simpler menu, still charged $10!' }
         }
       }
@@ -1583,7 +1575,7 @@
     // STATE
     // =========================================================================
     const params = new URLSearchParams(window.location.search);
-    let mode = ['spire', 'level1', 'level2', 'lauren', 'verbtarget'].includes(params.get('mode')) ? params.get('mode') : 'spire';
+    let mode = ['spire', 'level1', 'level2', 'level3', 'lauren', 'verbtarget'].includes(params.get('mode')) ? params.get('mode') : 'spire';
     let runSeed = (params.get('seed') || makeRandomSeed()).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || makeRandomSeed();
 
     let floor = 1;
@@ -1738,10 +1730,11 @@
       if (mode === 'lauren') return 'lauren';
       if (mode === 'level1') return 'l1';
       if (mode === 'level2') return 'l2';
+      if (mode === 'level3') return 'l3';
       if (mode === 'verbtarget') return 'dual';
       if (floor === 1) return 'l1';
       if (floor === 2) return 'l2';
-      return 'lauren';
+      return 'l3';
     }
 
     function buildFloorEncounters() {
@@ -1749,7 +1742,7 @@
       floorType = resolveFloorType();
 
       if (floorType === 'lauren') {
-        const setIdx = (mode === 'lauren' ? (floor - 1) : (floor - 3)) % LAUREN_TEST_SETS.length;
+        const setIdx = (floor - 1) % LAUREN_TEST_SETS.length;
         const chosen = LAUREN_TEST_SETS[Math.max(0, setIdx)];
         activeCardDeck = chosen.cards;
         activeTargetDeck = [];
@@ -1758,8 +1751,15 @@
       }
 
       if (floorType === 'l2') {
-        const setIdx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % LEVEL2_RESEARCHER_SETS.length;
-        const chosen = LEVEL2_RESEARCHER_SETS[Math.max(0, setIdx)];
+        activeCardDeck = LEVEL2_THINKING_DECK.cards;
+        activeTargetDeck = [];
+        activeSetTitle = LEVEL2_THINKING_DECK.title;
+        return seededShuffle(LEVEL2_THINKING_DECK.encounters, rng);
+      }
+
+      if (floorType === 'l3') {
+        const setIdx = (mode === 'level3' ? (floor - 1) : (floor - 3)) % LEVEL3_GUARDRAIL_SETS.length;
+        const chosen = LEVEL3_GUARDRAIL_SETS[Math.max(0, setIdx)];
         activeCardDeck = chosen.cards;
         activeTargetDeck = [];
         activeSetTitle = chosen.title;
@@ -1785,7 +1785,7 @@
     }
 
     function perHitPoints() {
-      return floorType === 'lauren' ? 180 : (floorType === 'l2' || floorType === 'dual') ? 160 : 100;
+      return (floorType === 'lauren' || floorType === 'l3') ? 180 : (floorType === 'l2' || floorType === 'dual') ? 150 : 100;
     }
 
     function showStageVerdict(text, kind) {
@@ -2125,7 +2125,7 @@
       floorHistory.push({ floor, floorType, fullHits, partialHits, total, resets: floorResets, emoji: rowEmoji });
 
       // Live per-turn score & HP already applied; award perfect-floor bonus & heal here!
-      const perfectBonus = floorType === 'lauren' ? 450 : (floorType === 'l2' || floorType === 'dual') ? 350 : 250;
+      const perfectBonus = (floorType === 'lauren' || floorType === 'l3') ? 400 : (floorType === 'l2' || floorType === 'dual') ? 300 : 250;
       if (fullHits === total) score += perfectBonus;
 
       const fullMisses = total - fullHits - partialHits;
@@ -2143,10 +2143,13 @@
       let idx = (floor - 1) % pool.length;
       if (floorType === 'lauren' || mode === 'lauren') {
         pool = LAUREN_BOSSES;
-        idx = (mode === 'lauren' ? (floor - 1) : (floor - 3)) % pool.length;
-      } else if (floorType === 'l2' || mode === 'level2') {
-        pool = RESEARCHER_BOSSES;
-        idx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % pool.length;
+        idx = (floor - 1) % pool.length;
+      } else if (floorType === 'l2') {
+        pool = [RESEARCHER_BOSSES[0]];
+        idx = 0;
+      } else if (floorType === 'l3') {
+        pool = [RESEARCHER_BOSSES[1]];
+        idx = 0;
       }
       currentBoss = pool[Math.max(0, idx)];
       bossBonus = 250;
@@ -2210,8 +2213,8 @@
       centerPips.classList.add('opacity-0');
 
       bossKicker.textContent = (floorType === 'lauren' || mode === 'lauren')
-        ? 'Lauren (@poteto) Boss Turn · Cast the Right Vocabulary'
-        : (floorType === 'l2' || mode === 'level2')
+        ? 'Extra Level · Lauren (@poteto) Boss Turn'
+        : (floorType === 'l2' || floorType === 'l3' || mode === 'level2' || mode === 'level3')
           ? 'Researcher Boss Turn · Wield the Right Thinking Move'
           : 'Forward Boss Play · Wield Your Deck';
       bossGoal.textContent = currentBoss.goal;
@@ -2383,9 +2386,9 @@
         laurenPill.classList.add('hidden');
         spireMap.classList.add('sm:flex');
         const nodes = [
-          { rom: 'I', tip: 'Floor I: Easy Core Verbs' },
-          { rom: 'II', tip: 'Floor II: Researcher Moves (Anthropic / OpenAI)' },
-          { rom: 'III', tip: 'Floor III: Lauren (@poteto) Vocabulary Test' }
+          { rom: 'I', tip: 'Floor I: Core Verbs (6 cards)' },
+          { rom: 'II', tip: 'Floor II: Researcher Thinking (6 cards)' },
+          { rom: 'III', tip: 'Floor III: Precision & Guardrails (6 cards)' }
         ];
         spireMap.innerHTML = nodes.map((n, idx) => {
           const f = idx + 1;
@@ -2402,7 +2405,7 @@
 
       const pool = (floorType === 'lauren' || mode === 'lauren')
         ? LAUREN_ROOT_VERBS
-        : (floorType === 'l2' || mode === 'level2')
+        : (floorType === 'l2' || floorType === 'l3' || mode === 'level2' || mode === 'level3')
           ? RESEARCHER_ROOT_VERBS
           : STANDARD_ROOT_VERBS;
       hudMastery.innerHTML = `&#9733; ${MasteryDB.masteredCount(pool)}/${pool.length}`;
@@ -2592,8 +2595,8 @@
         afterStatus.textContent = lastTurn.ok ? `Last: ✓ “${lastCard.name}” (+${lastTurn.scoreDelta})` : `Last: ✗ “${lastCard.name}” crossed out`;
       } else afterStatus.textContent = floorType === 'lauren'
         ? 'Which @poteto word describes this?'
-        : floorType === 'l2'
-          ? 'Which researcher move caused this shift?'
+        : (floorType === 'l2' || floorType === 'l3')
+          ? 'Which move caused this shift?'
           : 'Play the word that caused this';
 
       const totalCards = activeCardDeck.length;
@@ -2677,12 +2680,14 @@
       const defeated = hp <= 0;
 
       const floorLabel = floorType === 'lauren'
-        ? `Lauren (@poteto) · ${activeSetTitle}`
-        : floorType === 'l2'
-          ? `Floor ${floor} · Researcher Moves (${activeSetTitle})`
-          : floorType === 'dual'
-            ? `Bonus · 2-Row Verb × Target`
-            : `Floor ${floor} · Level 1 (Easy Core Verbs)`;
+        ? `Extra Level · ${activeSetTitle}`
+        : floorType === 'l3'
+          ? `Floor ${floor} · ${activeSetTitle}`
+          : floorType === 'l2'
+            ? `Floor ${floor} · ${activeSetTitle}`
+            : floorType === 'dual'
+              ? `Extra · 2-Row Verb × Target`
+              : `Floor ${floor} · Level 1 (Core Verbs)`;
 
       revealKicker.textContent = defeated ? `${floorLabel} · Run Ended` : `${floorLabel} Walkthrough`;
       revealTitle.textContent = isDualRowFloor() ? `${last.fullHits} / ${total} exact pairs${last.partialHits ? ` · ${last.partialHits} half` : ''}` : `${last.fullHits} / ${total} matched`;
