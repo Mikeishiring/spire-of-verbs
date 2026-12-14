@@ -2397,6 +2397,54 @@ body[data-room=trophies] #scene-tools button:hover{filter:brightness(1.27);}
 @media(prefers-reduced-motion:reduce){
   #tribute #bow,#tribute #bow svg,#tribute #trophy-retry{transition:none;transform:none!important;}
 }
+#lesson-trophies {color:#ffe4ac;padding:0 12px;border:1px solid #e0bd7966;background:#071a1dcc;}
+#lesson-trophies:hover {background:#20403e;}
+#tribute #trophy-entry {
+  display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;
+  padding:0 17px;height:54px;border:1px solid #ecc37e;border-radius:9px;
+  color:#ffe6ad;background:linear-gradient(#23473f,#0a2725);pointer-events:auto;
+  box-shadow:inset 0 0 0 3px #132626,inset 0 0 0 4px #c59d6388,0 3px #614a2f,0 7px 14px #000b;
+  font:600 17px Georgia,serif;white-space:nowrap;
+}
+#trophy-entry strong {font:600 15px Georgia,serif;border-left:1px solid #e3bf8066;padding-left:12px;color:#fff5da;}
+#trophy-entry:not(:disabled):hover {filter:brightness(1.18);}
+#tribute #trophy-entry:disabled {cursor:default;box-shadow:none;}
+#tribute #trophy-entry.posted span::before {content:'✓ ';color:#b7dfb8;}
+#tribute:has(#rank-board.compact:not([hidden])) #trophy-entry {visibility:hidden;}
+#entry-dialog {
+  position:fixed;inset:0;margin:auto;width:min(412px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
+  padding:24px 26px;color:#fff1cd;background:linear-gradient(138deg,#1c3935,#081e20 77%);
+  border:1px solid #f1ce8a;border-radius:12px;box-shadow:inset 0 0 0 4px #0f2421,inset 0 0 0 5px #af895980,0 20px 64px #000a;
+}
+#entry-dialog::backdrop {background:#02090cc9;}
+#entry-dialog h2 {margin:0 32px 18px 0;font:normal 18px Georgia,serif;color:#ecd2a2;}
+#entry-points {display:block;font:bold 33px Georgia,serif;color:#ffe6a8;margin-top:3px;}
+#entry-close {position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;color:inherit;font:28px Georgia,serif;cursor:pointer;}
+#entry-dialog .pfp-form-grid {grid-template-columns:76px minmax(0,1fr);gap:14px;}
+#entry-dialog .pfp-dropzone {width:76px;height:96px;background-color:#091b1c;border-color:#bda26e;}
+#entry-dialog .pfp-inputs-col {display:contents;}
+#entry-dialog .score-form-row {flex-direction:column;align-items:stretch;}
+#entry-dialog .score-name-input {width:100%;height:44px;flex:none;font-size:16px;background:#061c1e;border-color:#7a8062;color:#fff9ec;}
+#entry-dialog .score-name-input::placeholder {color:#b8bfb6;}
+#entry-dialog .pfp-helper-row {grid-column:1 / -1;display:block;}
+#entry-dialog .score-submit-btn {width:100%;min-height:46px;cursor:pointer;background:linear-gradient(#ffe6a0,#e6b459);color:#281800;font:600 18px Georgia,serif;}
+#entry-dialog :focus-visible {outline:2px solid #ffda8a;outline-offset:2px;}
+#entry-error:not(:empty) {color:#ffbfaf;font:15px/1.35 var(--ui,sans-serif);margin-top:12px;}
+@media(max-width:1040px),(pointer:coarse) {
+  #tribute #trophy-entry {position:absolute;bottom:calc(100% + 12px);height:46px;}
+}
+@media(max-height:555px) {
+  #tribute #trophy-entry {height:44px;font-size:15px;padding-inline:12px;}
+}
+@media(min-width:650px) and (max-height:519px) {
+  #tribute #trophy-entry {position:static;}
+  #tribute:has(#trophy-entry:not([hidden])) #show-ranks {top:64px;bottom:auto;}
+}
+@media(max-width:380px) {
+  #entry-dialog {padding-inline:18px;}
+  #entry-dialog .pfp-form-grid {grid-template-columns:62px minmax(0,1fr);gap:9px;}
+  #entry-dialog .pfp-dropzone {width:62px;}
+}
 
 /* One result stays readable while the room changes behind it. */
 #reveal-view:not(.hidden) {
@@ -2679,6 +2727,9 @@ body.lesson-trip {overflow:hidden;}
       </div>
       <ol id="rank-list" tabindex="0" aria-label="Players by score"></ol>
     </aside>
+    <button type="button" id="trophy-entry" aria-haspopup="dialog" aria-controls="entry-dialog" aria-live="polite" hidden>
+      <span>Submit score</span><strong></strong>
+    </button>
     <button type="button" id="bow" aria-keyshortcuts="B" title="Bow (B)">
       <svg aria-hidden="true" viewBox="0 0 36 32" width="32" height="32" fill="currentColor">
         <path d="M6 5Q6 1 18 1T30 5L27 20Q18 23 9 20Z"/>
@@ -2689,6 +2740,12 @@ body.lesson-trip {overflow:hidden;}
     </button>
     <button type="button" id="trophy-retry"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .9 6"/></svg>Try again</button>
   </div>
+  <dialog id="entry-dialog" aria-labelledby="entry-mode" aria-describedby="entry-points">
+    <button type="button" id="entry-close" aria-label="Close score entry">×</button>
+    <h2><span id="entry-mode"></span><strong id="entry-points"></strong></h2>
+    <div id="entry-form"></div>
+    <div id="entry-error" role="alert"></div>
+  </dialog>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <button id="skip-ride" type="button" hidden aria-keyshortcuts="Escape">Skip</button>
 
@@ -2822,6 +2879,7 @@ body.lesson-trip {overflow:hidden;}
         </div>
         <div id="lesson-example" aria-live="polite" aria-atomic="true"></div>
         <footer class="lesson-actions">
+          <button id="lesson-trophies" type="button" aria-keyshortcuts="T" hidden>Trophy room</button>
           <button id="open-score" type="button" aria-haspopup="dialog" hidden>Score details</button>
           <button id="start-bonus" type="button" hidden>Bonus decks</button>
           <button id="continue-btn" type="button"></button>
@@ -4396,6 +4454,8 @@ const WORD_BOOK = [
         : course ? course.name + ' · ' + floor + '/' + course.hands
         : climbing ? currentRoom().name + ' cleared' : 'Hand ' + floor + ' cleared';
       lessonScore.innerHTML = `<span aria-label="${hp} hearts">♥ ${hp}</span> ${score} pts`;
+      document.getElementById('lesson-trophies').hidden = !(score > 0 && climbing && mode === 'spire' &&
+        !document.getElementById('visit-trophies').hidden);
       lessonCount.textContent = last.fullHits + '/' + last.total + ' correct';
       openScore.hidden = climbing || !!course;
       startBonus.hidden = !clearedSpire;
@@ -4416,6 +4476,7 @@ const WORD_BOOK = [
       // Start with the most recent mistake. Perfect hands reinforce the last play.
       const missed = matches.findLastIndex(m => !m.exact);
       showLesson(missed < 0 ? last.total - 1 : missed);
+      if (runSubmitState.key && runSubmitState.key !== scoreKey(scoreOutcome())) resetRunSubmissionState();
       renderRevealScoreLedger({ defeated, clearedSpire });
       window.scrollTo(0, 0);
       setGameMenu(false);
@@ -4516,7 +4577,7 @@ const WORD_BOOK = [
     });
 
     window.addEventListener('keydown', (e) => {
-      if (wordBook.open || scoreDetails.open || (riding && !lessonRide)) return;
+      if (wordBook.open || scoreDetails.open || entryDialog.open || (riding && !lessonRide)) return;
       const lbModal = document.getElementById('leaderboard-modal');
       if (lbModal && !lbModal.hidden) {
         if (e.key === 'Escape') {
@@ -4990,7 +5051,108 @@ const WORD_BOOK = [
       };
     }
 
+// The score comes from resolved hands. A trip to the hall does not end the run.
+    const trophyEntry = document.getElementById('trophy-entry');
+    const entryDialog = document.getElementById('entry-dialog');
+    const entryForm = document.getElementById('entry-form');
+    const entryError = document.getElementById('entry-error');
+    function scoreOutcome() {
+      return hp <= 0 ? 'defeat' : mode === 'spire' && floorHistory.length === floors.length ? 'victory' : 'banked';
+    }
+    function scoreKey(outcome) {
+      return [currentRunUid, mode, floorHistory.length, outcome].join(':');
+    }
+    function syncTrophyEntry() {
+      const eligible = score > 0 && floorHistory.length > 0 && params.get('exhibit') !== '1'
+        && ['spire', 'houses', 'level1', 'level2'].includes(mode);
+      trophyEntry.hidden = !eligible;
+      if (!eligible) return;
+      const state = runSubmitState.key === scoreKey(scoreOutcome()) ? runSubmitState.status : 'idle';
+      const saved = state === 'saved';
+      trophyEntry.disabled = saved || state === 'submitting';
+      const label = saved ? 'Score saved' : state === 'submitting' ? 'Saving…' : 'Submit score';
+      trophyEntry.querySelector('span').textContent = label;
+      trophyEntry.querySelector('strong').textContent = score.toLocaleString('en-US') + ' pts';
+      trophyEntry.classList.toggle('posted', saved);
+    }
+    trophyEntry.addEventListener('click', () => {
+      syncTrophyEntry();
+      if (trophyEntry.disabled || trophyEntry.hidden || riding || entryDialog.open ||
+          document.body.classList.contains('bowing')) return;
+      const outcome = scoreOutcome(), key = scoreKey(outcome);
+      document.getElementById('entry-mode').textContent = MODE_LABELS[mode];
+      document.getElementById('entry-points').textContent = score.toLocaleString('en-US') + ' pts';
+      entryError.textContent = '';
+      let photo = playerProfile.avatarUrl || '', uploading = false;
+      entryForm.innerHTML = renderPfpPickerHtml({
+        formName: 'trophy', previewUrl: photo, previewHandle: playerProfile.twitterHandle,
+        nameVal: playerProfile.playerName, submitLabel: 'Submit score'
+      });
+      const form = entryForm.querySelector('form');
+      const name = form.elements.playerName, handle = form.elements.twitterHandle;
+      const submit = form.querySelector('[type=submit]'), picker = form.querySelector('[data-action=pick-pfp]');
+      form.querySelector('.pfp-helper-row > span').remove();
+      name.placeholder = 'Public name';
+      handle.placeholder = '@X handle (optional)';
+      picker.setAttribute('aria-label', 'Add profile photo');
+      picker.title = 'Upload or paste a profile photo';
+      picker.querySelector('.pfp-dropzone-label').textContent = picker.classList.contains('has-preview') ? 'Change' : 'Photo';
+      function lock(busy) {
+        submit.disabled = picker.disabled = busy;
+        handle.disabled = name.disabled = busy && !uploading;
+        submit.textContent = uploading ? 'Uploading…' : busy ? 'Saving…' : 'Submit score';
+      }
+      wirePfpUploadInteractions(form, {
+        onFileStart() { uploading = true; lock(true); entryError.textContent = ''; },
+        onFileDone(url) {
+          photo = url; uploading = false; lock(false);
+          updateDropzonePreviewLive(picker, photo, handle.value);
+        },
+        onFileError(message) {
+          uploading = false; lock(false);
+          if (form.isConnected) entryError.textContent = message;
+        },
+        onTwitterChange(value) { if (!photo) updateDropzonePreviewLive(picker, '', value); }
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled || key !== scoreKey(scoreOutcome())) return;
+        const twitter = sanitizeTwitterHandle(handle.value);
+        if (!sanitizePlayerName(name.value) && !twitter && !photo) {
+          entryError.textContent = 'Enter a name or add a profile photo.';
+          name.focus(); return;
+        }
+        entryError.textContent = '';
+        lock(true);
+        const saved = await submitRunScore(outcome, name.value, { avatarUrl: photo, twitterHandle: twitter });
+        if (!form.isConnected || key !== scoreKey(scoreOutcome())) return;
+        if (saved) {
+          entryDialog.close();
+          document.getElementById('bow').focus({preventScroll:true});
+        } else {
+          lock(false);
+          entryError.textContent = 'Couldn’t save your score. Please try again.';
+          submit.focus();
+        }
+      });
+      entryDialog.showModal();
+      name.focus();
+      name.select();
+    });
+    entryDialog.addEventListener('close', () => entryForm.replaceChildren());
+    document.getElementById('entry-close').addEventListener('click', () => entryDialog.close());
+
     async function submitRunScore(outcome, rawName, opts = {}) {
+      const state = runSubmitState;
+      const runKey = scoreKey(outcome);
+      if (state.key === runKey && (state.status === 'submitting' ||
+          (state.status === 'saved' && !state.editingName))) return state.status === 'saved';
+      const ctx = opts.context || {defeated: outcome === 'defeat', clearedSpire: outcome === 'victory'};
+      function paint() {
+        if (state !== runSubmitState) return;
+        syncTrophyEntry();
+        if (inReveal) renderRevealScoreLedger(ctx);
+      }
       if (BONUS[mode]) return;
       const cleanTwitter = sanitizeTwitterHandle(opts.twitterHandle !== undefined ? opts.twitterHandle : playerProfile.twitterHandle);
       const cleanAvatar = sanitizeAvatarUrl(opts.avatarUrl !== undefined ? opts.avatarUrl : playerProfile.avatarUrl);
@@ -4998,13 +5160,12 @@ const WORD_BOOK = [
       const cleanName = sanitizePlayerName(rawName) || cleanTwitter || (resolvedAvatar ? 'Climber' : '');
 
       if (!cleanName) {
-        runSubmitState.status = 'error';
-        runSubmitState.error = 'Enter your name, an @X handle, or upload a PFP image.';
-        renderRevealScoreLedger(opts.context || { defeated: hp <= 0, clearedSpire: hp > 0 && mode === 'spire' && floor >= 3 });
+        state.status = 'error';
+        state.error = 'Enter your name, an @X handle, or upload a PFP image.';
+        paint();
         return false;
       }
 
-      const runKey = `${currentRunUid}:${mode}:${floorHistory.length}:${outcome}`;
       const previousBest = typeof playerProfile.bestByMode[mode] === 'number'
         ? playerProfile.bestByMode[mode]
         : (playerRemoteByMode[mode] ? playerRemoteByMode[mode].score : null);
@@ -5016,56 +5177,65 @@ const WORD_BOOK = [
       if (opts.twitterHandle !== undefined) playerProfile.twitterHandle = cleanTwitter;
       savePlayerProfile(playerProfile);
 
-      runSubmitState.key = runKey;
-      runSubmitState.status = 'submitting';
-      runSubmitState.error = '';
-      runSubmitState.editingName = false;
-      runSubmitState.previousBest = previousBest;
-      runSubmitState.wasPersonalBest = previousBest === null || score > previousBest;
-      renderRevealScoreLedger(opts.context || { defeated: hp <= 0, clearedSpire: hp > 0 && mode === 'spire' && floor >= 3 });
+      // Reuse the row id on retry in case a response was lost after insert.
+      if (state.key !== runKey || state.editingName || !state.rowId) state.rowId = makeUuidV4();
+      state.key = runKey;
+      state.status = 'submitting';
+      state.error = '';
+      state.editingName = false;
+      state.previousBest = previousBest;
+      state.wasPersonalBest = previousBest === null || score > previousBest;
+      paint();
 
       const payload = buildRunPayload(outcome, cleanName, resolvedAvatar, cleanTwitter);
       try {
+        payload.id = state.rowId;
         await sbFetch('spire_of_verbs_scores', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Prefer: 'return=minimal'
+            Prefer: 'return=minimal,resolution=ignore-duplicates'
           },
           body: JSON.stringify(payload)
         });
 
-        runSubmitState.status = 'saved';
-        runSubmitState.lastSubmittedPayload = payload;
-        if (previousBest === null || payload.score > previousBest) {
-          playerProfile.bestByMode[mode] = payload.score;
-        }
-        playerProfile.runsByMode[mode] = (playerProfile.runsByMode[mode] || 0) + 1;
-        savePlayerProfile(playerProfile);
-
-        await fetchLeaderboard(mode, 50);
-        if (!playerRemoteByMode[mode]) {
-          const mineRows = await sbFetch(`spire_of_verbs_leaderboard?mode=eq.${encodeURIComponent(mode)}&player_id=eq.${encodeURIComponent(playerProfile.playerId)}`);
-          if (Array.isArray(mineRows) && mineRows[0]) {
-            playerRemoteByMode[mode] = mineRows[0];
-            syncProfileFromRemoteRow(mineRows[0]);
-          }
-        }
-
-        if (wasFirstTime || runSubmitState.wasPersonalBest) {
-          const rect = scoreLedgerMount.getBoundingClientRect();
-          if (rect.width > 0) {
-            spawnSparks(rect.left + rect.width * 0.35, rect.top + 36, '#efcb92', 18);
-          }
-        }
-        renderRevealScoreLedger(opts.context || { defeated: hp <= 0, clearedSpire: hp > 0 && mode === 'spire' && floor >= 3 });
-        return true;
       } catch (err) {
-        runSubmitState.status = 'error';
-        runSubmitState.error = err && err.message ? err.message : 'Could not reach the leaderboard right now.';
-        renderRevealScoreLedger(opts.context || { defeated: hp <= 0, clearedSpire: hp > 0 && mode === 'spire' && floor >= 3 });
+        state.status = 'error';
+        state.error = err?.message || 'Could not reach the leaderboard right now.';
+        paint();
         return false;
       }
+
+      state.status = 'saved';
+      state.lastSubmittedPayload = payload;
+      const which = payload.mode;
+      if (previousBest === null || payload.score > previousBest) playerProfile.bestByMode[which] = payload.score;
+      playerProfile.runsByMode[which] = (playerProfile.runsByMode[which] || 0) + 1;
+      savePlayerProfile(playerProfile);
+
+      // A failed read must never turn a completed write into a second run.
+      delete leaderboardCache[which];
+      if (state === runSubmitState && document.body.dataset.room === 'trophies') {
+        window.dispatchEvent(new CustomEvent('scoreposted', {detail: which}));
+      } else {
+        fetchLeaderboard(which, 50).then(rows => {
+          if (state === runSubmitState && inReveal && !state.editingName) paint();
+          if (!rows.some(row => row.player_id === playerProfile.playerId)) {
+            return sbFetch('spire_of_verbs_leaderboard?mode=eq.' + encodeURIComponent(which) +
+              '&player_id=eq.' + encodeURIComponent(playerProfile.playerId)).then(mine => {
+                if (!mine?.[0]) return;
+                playerRemoteByMode[which] = mine[0];
+                syncProfileFromRemoteRow(mine[0]);
+              });
+          }
+        }).catch(() => {});
+      }
+      paint();
+      if (state === runSubmitState && (wasFirstTime || state.wasPersonalBest)) {
+        const rect = scoreLedgerMount.getBoundingClientRect();
+        if (rect.width > 0) spawnSparks(rect.left + rect.width * 0.35, rect.top + 36, '#efcb92', 18);
+      }
+      return true;
     }
 
     function renderMiniPodiumHtml(targetMode) {
@@ -5246,14 +5416,14 @@ const WORD_BOOK = [
 
       scoreLedgerMount.classList.remove('hidden');
       const outcome = defeated ? 'defeat' : (clearedSpire ? 'victory' : 'banked');
-      const runKey = `${currentRunUid}:${mode}:${floorHistory.length}:${outcome}`;
+      const runKey = scoreKey(outcome);
       const hasSavedIdentity = !!(playerProfile.playerName || playerProfile.avatarUrl || playerProfile.twitterHandle);
       const modeName = MODE_LABELS[mode] || mode;
       const floorsCleared = defeated ? Math.max(0, floorHistory.length - 1) : floorHistory.length;
       const exactHits = floorHistory.reduce((acc, h) => acc + (h.fullHits || 0), 0);
       const totalRounds = floorHistory.reduce((acc, h) => acc + (h.total || 0), 0);
 
-      if (!leaderboardCache[mode]) {
+      if (!leaderboardCache[mode] && !document.body.classList.contains('vista') && runSubmitState.status !== 'saved') {
         fetchLeaderboard(mode, 50).then(() => {
           if (inReveal) renderRevealScoreLedger(ctx);
         }).catch(() => {});
@@ -16337,6 +16507,7 @@ function makeTrophyRoom(T,city,atlas,awake,motion){
     live.textContent=summary.join('. ');awake();
   }
   function enter(which){
+    syncTrophyEntry();
     active=true;partyStart=performance.now();previousCue=0;inspect(-1,true);
     panelState(!compact.matches,true);roster.scrollTop=0;
     const token=++epoch;
@@ -17590,9 +17761,19 @@ function startLandscape(T) {
   }
   button.addEventListener('click',()=>{returnTo=returnControl;showLandscape(true);});
   locationBtn.addEventListener('click',()=>{returnTo=locationBtn;showLandscape(true);});
+  window.addEventListener('scoreposted', event => {
+    if (!vista || selected !== 'trophies' || riding) return;
+    ranking = event.detail;
+    room.enter('trophies', ranking);
+    awake();
+  });
   function visitTrophies(which){
     if(!room?.lift||busy||riding)return;
     if(!leaderboardModal.hidden)closeLeaderboardModal();
+    if(lessonRide){
+      lessonRide=false;
+      document.body.classList.remove('lesson-trip');
+    }
     returnTo=returnControl;ranking=which;
     showLandscape(true);
     takeLift(selected,'trophies',()=>choose('trophies'));
@@ -17609,6 +17790,10 @@ function startLandscape(T) {
       locationBtn.focus({preventScroll:true});
     });
   });
+  document.getElementById('lesson-trophies').addEventListener('click',()=>{
+    if (riding && lessonRide) finishLift();
+    visitTrophies(mode);
+  });
   visit.addEventListener('click',()=>visitTrophies(rankedMode()));
   tour.addEventListener('click',()=>visitTrophies(lbActiveMode));
   back.addEventListener('click',()=>showLandscape(false));
@@ -17616,8 +17801,8 @@ function startLandscape(T) {
     if(vista && !riding && !(club && room) && !ev.target.closest('button,a,select')) showLandscape(false);
   });
   window.addEventListener('keydown',e=>{
-    if(wordBook.open||scoreDetails.open)return;
-    if(lessonRide){
+    if(wordBook.open||scoreDetails.open||entryDialog.open)return;
+    if(lessonRide && riding){
       if(e.key==='Escape' && riding) {
         e.preventDefault();
         room?.lift.finish();
