@@ -100,6 +100,20 @@
       align-items: center;
       gap: 10px;
     }
+    .word-hand.nine-hand {
+      gap: 9px;
+      padding: 26px 4px 14px;
+    }
+    .word-hand.nine-hand .word-card-3d {
+      min-width: 100px;
+      height: 168px;
+    }
+    .word-hand.nine-hand .word-card-face {
+      padding: 12px 9px;
+    }
+    .word-hand.nine-hand .word-card-label {
+      font-size: 16px;
+    }
 
     .word-card-3d {
       position: relative;
@@ -399,9 +413,10 @@
         <select id="mode-select" aria-label="Choose game edition or level"
           class="font-sans text-xs font-semibold rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)] cursor-pointer">
           <option value="spire">Spire Run (I &rarr; II &rarr; III)</option>
-          <option value="lauren">Lauren (@poteto) Test</option>
-          <option value="level2">Level 2: 2-Row Verb &times; Target</option>
-          <option value="level1">Level 1: Core Verbs</option>
+          <option value="level1">Level 1: Easy Core Verbs</option>
+          <option value="level2">Level 2: Researcher Moves</option>
+          <option value="lauren">Level 3: Lauren (@poteto) Test</option>
+          <option value="verbtarget">Bonus: 2-Row Verb &times; Target</option>
         </select>
         <button id="top-share-btn" type="button" title="Copy challenge link for this seed"
           class="font-sans text-xs px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">
@@ -685,17 +700,35 @@
     };
 
     const VERB_ESSENCE = {
-      // Standard Spire verbs
-      polish: 'adds gloss or elevates craft when aimed at a specific dimension',
-      cleanup: 'fixes typos and alignment without changing your voice or layout',
-      tighten: 'cuts wordiness and clutter down to essentials',
-      sharpen: 'replaces soft hedges with punch, contrast, and an unmistakable point',
-      streamline: 'collapses extra steps and handoffs into one smooth path',
-      harden: 'guards against real-world failures, storms, and edge cases',
+      // Level 1 Core Verbs
+      polish: 'adds gloss, sparkle, or fancy finish to something plain',
+      cleanup: 'fixes typos and messiness without changing what you meant',
+      tighten: 'cuts wordiness and fluff down to the fewest words',
+      sharpen: 'replaces soft hedges with punch and an unmistakable point',
+      streamline: 'collapses extra steps into one smooth, simple path',
+      harden: 'guards against real-world storms, failures, and edge cases',
       deslop: 'strips out AI buzzwords, clichés, and fake enthusiasm',
-      humanize: 'turns stiff robotic phrasing into warm, plain human speech',
+      humanize: 'turns stiff robotic phrasing into warm human speech',
       simplify: 'translates dense jargon into plain everyday mechanics',
-      // Lauren (@poteto) "Vocabulary is capability" Set 1 (Game Feel & UX)
+      // Level 2 Anthropic / OpenAI Researcher Moves (Psychology Cards)
+      steelman: 'builds the strongest possible case for the opposing side before judging',
+      firstprinciples: 'strips away "how others do it" and rebuilds from raw basic facts',
+      falsify: 'designs a clear test to try to disprove your own guess',
+      rubric: 'grades against explicit scored criteria instead of vague praise',
+      terse: 'cuts every extra word down to clipped, zero-filler essentials',
+      decompose: 'splits one big fuzzy goal into clean, bite-sized steps',
+      reframe: 'redefines the underlying problem instead of patching the wrong symptom',
+      restate: 'plays your goal back in its own words to confirm intent before acting',
+      socratic: 'teaches by asking one guiding question instead of handing over the answer',
+      redteam: 'actively tries to break your plan and expose hidden failure points',
+      premortem: 'imagines the project already failed and traces back why',
+      escapehatch: 'explicitly lets the AI say "I don’t know" instead of making things up',
+      calibrated: 'states honest odds and uncertainty instead of sounding falsely 100% sure',
+      verifiable: 'backs every claim with exact quotes, numbers, or checkable proof',
+      unslop: 'strips robotic AI tells and fake corporate excitement down to plain fact',
+      invariants: 'names the strict rules that must never break no matter what else changes',
+      fewshot: 'shows 2–3 concrete examples instead of writing a wall of abstract rules',
+      // Level 3 Lauren (@poteto) "Vocabulary is capability"
       coyote: 'adds a brief 80–150ms grace window past an edge so late inputs still count',
       hitstop: 'freezes action for a few frames right on contact to give impacts tactile weight',
       impactframe: 'flashes 1–2 stark high-contrast silhouette frames on a major blow',
@@ -704,7 +737,6 @@
       graceful: 'falls back to a working core experience when a network or service fails',
       progressive: 'shows only essentials upfront and tucks advanced controls behind an expand toggle',
       scent: 'makes buttons and nav labels telegraph exactly what lies behind them',
-      // Lauren (@poteto) Set 2 (Harder Distributed Systems, Logic & UX Laws)
       liveness: 'guarantees every queued task eventually makes progress instead of starving forever',
       deadlock: 'prevents two operations from freezing forever waiting on each other’s lock',
       linearizable: 'guarantees every reader sees one consistent, ordered timeline the instant a change clears',
@@ -718,13 +750,18 @@
     const DISPLAY_NAMES = {
       polish: 'Polish', cleanup: 'Clean up', tighten: 'Tighten', sharpen: 'Sharpen',
       streamline: 'Streamline', harden: 'Harden', deslop: 'Deslop', humanize: 'Humanize', simplify: 'Simplify',
+      steelman: 'Steelman', firstprinciples: 'First principles', falsify: 'Falsify', rubric: 'Rubric',
+      terse: 'Terse', decompose: 'Decompose', reframe: 'Reframe', restate: 'Restate', socratic: 'Socratic',
+      redteam: 'Red-team', premortem: 'Pre-mortem', escapehatch: 'Escape hatch', calibrated: 'Calibrated',
+      verifiable: 'Verifiable', unslop: 'Unslop', invariants: 'Invariants', fewshot: 'Few-shot',
       coyote: 'Coyote time', hitstop: 'Hitstop', impactframe: 'Impact frame', perceived: 'Perceived latency',
       optimistic: 'Optimistic UI', graceful: 'Graceful degradation', progressive: 'Progressive disclosure', scent: 'Information scent',
       liveness: 'Liveness', deadlock: 'Deadlock freedom', linearizable: 'Linearizability', vacuous: 'Vacuously true',
       idempotency: 'Idempotency', breaker: 'Circuit breaker', backpressure: 'Backpressure', hicks: 'Hick’s Law'
     };
 
-    const STANDARD_ROOT_VERBS = ['polish', 'cleanup', 'tighten', 'sharpen', 'streamline', 'harden', 'deslop', 'humanize', 'simplify'];
+    const STANDARD_ROOT_VERBS = ['polish', 'cleanup', 'tighten', 'sharpen', 'streamline', 'harden'];
+    const RESEARCHER_ROOT_VERBS = ['steelman', 'firstprinciples', 'falsify', 'rubric', 'terse', 'decompose', 'reframe', 'restate', 'socratic'];
     const LAUREN_ROOT_VERBS = [
       'coyote', 'hitstop', 'impactframe', 'perceived', 'optimistic', 'graceful', 'progressive', 'scent',
       'liveness', 'deadlock', 'linearizable', 'vacuous', 'idempotency', 'breaker', 'backpressure', 'hicks'
@@ -949,6 +986,8 @@
     const SVG_HOUSE_PROPORTIONS = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f8fafc"/><g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"><line x1="160" y1="22" x2="160" y2="166"/><line x1="68" y1="104" x2="252" y2="104"/></g><line x1="28" y1="154" x2="292" y2="154" stroke="#334155" stroke-width="2"/><rect x="82" y="88" width="156" height="66" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><rect x="82" y="88" width="156" height="6" fill="#cbd5e1"/><polygon points="66,88 160,44 254,88" fill="#475569" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><line x1="66" y1="88" x2="254" y2="88" stroke="#1e293b" stroke-width="2.4"/><rect x="145" y="104" width="30" height="50" fill="#1e293b"/><rect x="150" y="109" width="20" height="9" fill="#f8fafc" opacity="0.85"/><rect x="100" y="104" width="26" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/><line x1="100" y1="118" x2="126" y2="118" stroke="#1e293b" stroke-width="1.2"/><rect x="194" y="104" width="26" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/><line x1="194" y1="118" x2="220" y2="118" stroke="#1e293b" stroke-width="1.2"/></svg>`;
     const SVG_HOUSE_DUSK = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="v8DuskSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="65%" stop-color="#334155"/><stop offset="100%" stop-color="#7c2d12" stop-opacity="0.55"/></linearGradient><radialGradient id="v8WinGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.65"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs><rect width="320" height="185" fill="url(#v8DuskSky)"/><circle cx="58" cy="36" r="10" fill="#fef08a" opacity="0.9"/><circle cx="63" cy="33" r="9" fill="#1e293b"/><rect x="0" y="154" width="320" height="31" fill="#0f172a"/><polygon points="104,134 130,134 140,174 92,174" fill="#fde047" opacity="0.14"/><polygon points="190,134 216,134 228,174 180,174" fill="#fde047" opacity="0.14"/><rect x="204" y="44" width="16" height="40" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/><rect x="90" y="90" width="140" height="64" fill="#475569" stroke="#0f172a" stroke-width="1.8"/><polygon points="74,90 160,40 246,90" fill="#7c2d12" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/><rect x="146" y="114" width="28" height="40" fill="#78350f" stroke="#0f172a" stroke-width="1.8"/><rect x="150" y="118" width="20" height="10" fill="#fde047"/><circle cx="117" cy="121" r="28" fill="url(#v8WinGlow)"/><circle cx="203" cy="121" r="28" fill="url(#v8WinGlow)"/><rect x="104" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/><rect x="190" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/></svg>`;
     const SVG_HOUSE_YARD = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#eef6f1"/><rect x="0" y="150" width="320" height="35" fill="#bbf7d0"/><path d="M 146 154 C 145 166, 132 174, 122 185 L 182 185 C 176 174, 174 166, 174 154 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.2"/><rect x="44" y="126" width="7" height="28" fill="#78513c"/><circle cx="48" cy="112" r="20" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/><circle cx="36" cy="118" r="13" fill="#22c55e"/><rect x="268" y="128" width="7" height="26" fill="#78513c"/><circle cx="272" cy="116" r="18" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/><circle cx="283" cy="122" r="11" fill="#22c55e"/><rect x="204" y="44" width="16" height="40" fill="#d6b4a1" stroke="#374151" stroke-width="1.8"/><rect x="90" y="90" width="140" height="64" fill="#fffdf9" stroke="#374151" stroke-width="1.8"/><polygon points="74,90 160,40 246,90" fill="#e08b6f" stroke="#374151" stroke-width="1.8" stroke-linejoin="round"/><rect x="146" y="114" width="28" height="40" fill="#0f766e" stroke="#374151" stroke-width="1.8"/><circle cx="168" cy="135" r="2" fill="#fef08a"/><circle cx="180" cy="118" r="3" fill="#fde047" stroke="#b45309" stroke-width="1.2"/><rect x="104" y="106" width="26" height="24" fill="#dbeafe" stroke="#374151" stroke-width="1.8"/><rect x="101" y="130" width="32" height="6" rx="1" fill="#92400e"/><circle cx="107" cy="128" r="3.2" fill="#f43f5e"/><circle cx="115" cy="127" r="3.5" fill="#fb923c"/><circle cx="123" cy="128" r="3.2" fill="#f43f5e"/><rect x="190" y="106" width="26" height="24" fill="#dbeafe" stroke="#374151" stroke-width="1.8"/><rect x="187" y="130" width="32" height="6" rx="1" fill="#92400e"/><circle cx="193" cy="128" r="3.2" fill="#f43f5e"/><circle cx="201" cy="127" r="3.5" fill="#fb923c"/><circle cx="209" cy="128" r="3.2" fill="#f43f5e"/><ellipse cx="96" cy="152" rx="14" ry="7" fill="#16a34a"/><ellipse cx="224" cy="152" rx="14" ry="7" fill="#16a34a"/></svg>`;
+    const SVG_CAFE_ROUGH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f3ede2"/><line x1="20" y1="166" x2="300" y2="166" stroke="#b8afa2" stroke-width="2"/><polygon points="94,30 226,34 234,166 86,166" fill="#8c5a3c" stroke="#4a3121" stroke-width="2"/><polygon points="103,40 217,43 223,146 97,146" fill="#293038"/><text x="160" y="72" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700" font-family="sans-serif" transform="rotate(-1.5 160 72)">JOE'S BAKERY</text><text x="160" y="102" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="sans-serif">Coffee ....... $3</text><text x="160" y="124" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="sans-serif">Muffin ....... $2</text></svg>`;
+    const SVG_CAFE_POLISH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cafeBg8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#581c87"/><stop offset="100%" stop-color="#831843"/></linearGradient><linearGradient id="cafeGold8" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="320" height="185" fill="url(#cafeBg8)"/><rect x="44" y="24" width="232" height="136" rx="14" fill="#0f0a1f" stroke="url(#cafeGold8)" stroke-width="3"/><polygon points="146,42 152,54 160,44 168,54 174,42 171,60 149,60" fill="url(#cafeGold8)"/><text x="160" y="86" text-anchor="middle" fill="#fef08a" font-size="15" font-weight="800" letter-spacing="1.2" font-family="sans-serif">ARTISANAL ELIXIRS</text><text x="160" y="109" text-anchor="middle" fill="#f9a8d4" font-size="12" font-family="sans-serif">Curated Roast &amp; Brioche</text><rect x="114" y="122" width="92" height="22" rx="11" fill="url(#cafeGold8)"/><text x="160" y="137" text-anchor="middle" fill="#1e1b4b" font-size="12" font-weight="800" font-family="sans-serif">SIP NOW · $14</text><path d="M 32 42 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#fde047"/><path d="M 288 38 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#f472b6"/></svg>`;
     const SVG_SLIDE_ROUGH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f1f5f9"/><rect x="16" y="14" width="288" height="156" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="16" y="14" width="288" height="26" rx="6" fill="#1e293b"/><text x="26" y="31" fill="#f8fafc" font-size="11" font-weight="700" font-family="sans-serif">Q3 SYNERGY OVERVIEW (FINAL_v7_NEW)</text><g fill="#94a3b8"><rect x="26" y="50" width="98" height="5" rx="2"/><rect x="26" y="60" width="84" height="5" rx="2"/><rect x="26" y="70" width="102" height="5" rx="2"/><rect x="26" y="80" width="76" height="5" rx="2"/><rect x="26" y="90" width="94" height="5" rx="2"/><rect x="26" y="106" width="88" height="5" rx="2"/><rect x="26" y="116" width="96" height="5" rx="2"/></g><circle cx="174" cy="78" r="24" fill="#cbd5e1"/><path d="M 174 78 L 174 54 A 24 24 0 0 1 196 86 Z" fill="#6366f1"/><path d="M 174 78 L 196 86 A 24 24 0 0 1 158 96 Z" fill="#f59e0b"/><rect x="218" y="54" width="72" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="226" y="78" width="8" height="14" fill="#94a3b8"/><rect x="238" y="70" width="8" height="22" fill="#94a3b8"/><rect x="250" y="64" width="8" height="28" fill="#6366f1"/><rect x="262" y="60" width="8" height="32" fill="#10b981"/><rect x="148" y="116" width="142" height="42" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="158" y="134" fill="#92400e" font-size="10" font-weight="700" font-family="sans-serif">NOTE: SEE APPENDIX B-F</text><text x="158" y="149" fill="#92400e" font-size="10" font-family="sans-serif">*pending 4 team approvals*</text></svg>`;
     const SVG_SLIDE_TIGHTEN = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f1f5f9"/><rect x="16" y="14" width="288" height="156" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="36" y="56" fill="#0f172a" font-size="25" font-weight="800" font-family="sans-serif">Sales +38%</text><text x="36" y="76" fill="#64748b" font-size="12" font-family="sans-serif">Q3 year-over-year</text><rect x="38" y="128" width="42" height="24" rx="4" fill="#cbd5e1"/><rect x="94" y="116" width="42" height="36" rx="4" fill="#cbd5e1"/><rect x="150" y="102" width="42" height="50" rx="4" fill="#94a3b8"/><rect x="206" y="74" width="56" height="78" rx="5" fill="#10b981"/></svg>`;
 
@@ -978,7 +1017,7 @@
     const SVG_LATENCY_AFTER = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f8fafc"/><rect x="24" y="20" width="272" height="145" rx="10" fill="#ffffff" stroke="#06b6d4" stroke-width="1.8"/><text x="40" y="48" fill="#0f172a" font-size="14" font-weight="800" font-family="sans-serif">Sourdough Recipe</text><text x="180" y="47" fill="#0891b2" font-size="10" font-weight="700" font-family="sans-serif">Instant paint (0.1s)</text><rect x="40" y="64" width="240" height="16" rx="4" fill="#e2e8f0"/><rect x="40" y="88" width="196" height="16" rx="4" fill="#e2e8f0"/><rect x="40" y="112" width="222" height="16" rx="4" fill="#f1f5f9"/><text x="40" y="148" fill="#0891b2" font-size="10" font-weight="700" font-family="sans-serif">Same 1.8s server — skeleton + stream feels 3&times; faster</text></svg>`;
 
     const VISUAL_SET = new Set([
-      SVG_HOUSE_ROUGH, SVG_SLIDE_ROUGH,
+      SVG_HOUSE_ROUGH, SVG_CAFE_ROUGH, SVG_SLIDE_ROUGH,
       SVG_COYOTE_BEFORE, SVG_HITSTOP_BEFORE, SVG_IMPACT_BEFORE,
       SVG_PROG_BEFORE, SVG_OPT_BEFORE, SVG_GRACE_BEFORE, SVG_SCENT_BEFORE, SVG_LATENCY_BEFORE
     ]);
@@ -997,56 +1036,181 @@
     }
 
     // =========================================================================
-    // LEVEL 1: CORE VERBS (Baking, Pets, Shoes, Work, Houses — Joyful Variety!)
+    // LEVEL 1: EASY CORE VERBS (6 distinct, child-clear cards — zero house collisions!)
     // =========================================================================
     const LEVEL1_ENCOUNTERS = [
       {
-        id: 'w1-cleanup', answer: 'cleanup', group: 'writing', category: 'Pet-Sitter Note',
-        beforeHtml: sentenceCard('“hi!! pls feed barnaby 1 scoop in the am and 1 at nite, dont let him eat the fern again lol, keys r under the frog statue!!”'),
-        afterHtml: sentenceCard('“Hi! Please feed Barnaby 1 scoop in the morning and 1 at night. Don’t let him eat the fern again — keys are under the frog statue.”'),
-        diffAfterHtml: sentenceCard('“<span class="diff-add">Hi! Please</span> feed <span class="diff-add">Barnaby</span> 1 scoop in the <span class="diff-add">morning</span> and 1 at <span class="diff-add">night.</span> Don’t let him eat the fern again — keys are under the frog statue.”')
+        id: 'w1-harden', answer: 'harden', category: 'Cottage Sketch',
+        beforeHtml: SVG_HOUSE_ROUGH,
+        afterHtml: SVG_HOUSE_HARDEN
       },
       {
-        id: 'w1-polish', answer: 'polish', group: 'writing', category: 'Bakery Sign',
-        beforeHtml: sentenceCard('“We bake warm sourdough bread and cinnamon rolls every morning.”'),
-        afterHtml: sentenceCard('“We handcraft artisanal, heritage-grain levain boules and bespoke caramelized brioche spirals daily.”'),
-        diffAfterHtml: sentenceCard('“We <span class="diff-add">handcraft artisanal, heritage-grain levain boules</span> and <span class="diff-add">bespoke caramelized brioche spirals</span> daily.”')
+        id: 'w1-polish', answer: 'polish', category: 'Bakery Chalkboard',
+        beforeHtml: SVG_CAFE_ROUGH,
+        afterHtml: SVG_CAFE_POLISH
       },
       {
-        id: 'w1-tighten', answer: 'tighten', group: 'writing', category: 'Quick Message',
-        beforeHtml: sentenceCard('“Basically, I just wanted to quickly reach out and check in to see if you might possibly have any free time to meet tomorrow.”'),
-        diffBeforeHtml: sentenceCard('“<del class="diff-cut">Basically, I just wanted to quickly reach out and check in to see if you might possibly</del> have any free time to meet tomorrow.”'),
-        afterHtml: sentenceCard('“Do you have time to meet tomorrow?”')
+        id: 'w1-cleanup', answer: 'cleanup', category: 'Baking Note',
+        beforeHtml: sentenceCard('“i baked a chocolate cake today and forgot the sugar tho!!”'),
+        afterHtml: sentenceCard('“I baked a chocolate cake today, though I forgot the sugar.”'),
+        diffAfterHtml: sentenceCard('“<span class="diff-add">I</span> baked a chocolate cake today<span class="diff-add">, though I</span> forgot the sugar<span class="diff-add">.</span>”')
       },
       {
-        id: 'w1-sharpen', answer: 'sharpen', group: 'writing', category: 'Product Pitch',
-        beforeHtml: sentenceCard('“Our new running shoe is pretty comfortable and might help you run a little bit faster than before.”'),
+        id: 'w1-tighten', answer: 'tighten', category: 'Quick Text',
+        beforeHtml: sentenceCard('“Basically, I just really wanted to quickly ask if you might possibly want to grab pizza tonight.”'),
+        diffBeforeHtml: sentenceCard('“<del class="diff-cut">Basically, I just really wanted to quickly ask if you might possibly</del> want to grab pizza tonight.”'),
+        afterHtml: sentenceCard('“Want to grab pizza tonight?”')
+      },
+      {
+        id: 'w1-sharpen', answer: 'sharpen', category: 'Sneaker Pitch',
+        beforeHtml: sentenceCard('“Our new running shoe is pretty comfortable and might help you run a little bit faster.”'),
         diffBeforeHtml: sentenceCard('“Our new running shoe is <del class="diff-cut">pretty</del> comfortable and <del class="diff-cut">might</del> help you run <del class="diff-cut">a little bit</del> faster.”'),
         afterHtml: sentenceCard('“Built for race day. Half the weight, twice the snap.”'),
         diffAfterHtml: sentenceCard('“<span class="diff-add">Built for race day.</span> <span class="diff-add">Half the weight, twice the snap.</span>”')
       },
       {
-        id: 'w1-streamline', answer: 'streamline', group: 'writing', category: 'Baking Recipe',
-        beforeHtml: sentenceCard('“To bake blueberry muffins, sift three separate bowls, cream cold butter by hand for 12 minutes, fold in thawed berries one spoon at a time, grease every cup twice, and rotate the pan four times.”'),
-        diffBeforeHtml: sentenceCard('“To bake blueberry muffins, <del class="diff-cut">sift three bowls, cream cold butter 12 minutes, grease every cup twice, and rotate four times</del>.”'),
-        afterHtml: stepsCard(['Whisk dry ingredients in one bowl.', 'Stir in milk, egg, melted butter, and berries.', 'Bake at 375°F for 18 minutes.'])
-      },
-      {
-        id: 'w1-harden', answer: 'harden', group: 'writing', category: 'Bakery Delivery',
-        beforeHtml: sentenceCard('“We’ll try to deliver your wedding cake Saturday afternoon, and if anything goes wrong just call us.”'),
-        afterHtml: sentenceCard('“We deliver in a chilled van by 2 PM Saturday with a backup tier on standby. If frosting smudges in transit, our pastry chef repairs it on-site before guests arrive.”'),
-        diffAfterHtml: sentenceCard('“Deliver in a <span class="diff-add">chilled van by 2 PM</span> with a <span class="diff-add">backup tier on standby</span>. If smudged, <span class="diff-add">chef repairs on-site before guests arrive</span>.”')
-      },
-      { id: 'h-polish', answer: 'polish', group: 'houses', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_POLISH },
-      { id: 'h-cleanup', answer: 'cleanup', group: 'houses', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_CLEANUP },
-      { id: 'h-tighten', answer: 'tighten', group: 'houses', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_TIGHTEN },
-      { id: 'h-streamline', answer: 'streamline', group: 'houses', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_STREAMLINE },
-      { id: 'h-harden', answer: 'harden', group: 'houses', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_HARDEN }
+        id: 'w1-streamline', answer: 'streamline', category: 'Morning Toast',
+        beforeHtml: sentenceCard('“To make toast, unplug the blender, clear the counter, find the bread clip, set the dial twice, peek every 10 seconds, and scrape the crumbs.”'),
+        diffBeforeHtml: sentenceCard('“To make toast, <del class="diff-cut">unplug the blender, clear the counter, set the dial twice, peek every 10 seconds, and scrape crumbs</del>.”'),
+        afterHtml: stepsCard(['Drop the bread in.', 'Push the lever down.', 'Butter it when it pops.'])
+      }
     ];
 
     // =========================================================================
-    // LEVEL 2: SIMULTANEOUS 2-ROW VERB x TARGET!
-    // Natural human pairs across Baking, Cottages, Slides, Travel, Dating, Work!
+    // LEVEL 2: RESEARCHER MOVES — PSYCHOLOGY-CARD STYLE!
+    // Sourced from Anthropic & OpenAI researcher prompts on X & official guides.
+    // Child-clear left side -> unmistakable thinking shift on right side.
+    // =========================================================================
+    const LEVEL2_RESEARCHER_SETS = [
+      {
+        title: 'Set 1 · Core Researcher Moves (Anthropic / OpenAI)',
+        cards: [
+          { id: 'steelman', name: 'Steelman', accent: '#ef4444' },
+          { id: 'firstprinciples', name: 'First principles', accent: '#f59e0b', phrase: true },
+          { id: 'falsify', name: 'Falsify', accent: '#f43f5e' },
+          { id: 'rubric', name: 'Rubric', accent: '#10b981' },
+          { id: 'terse', name: 'Terse', accent: '#0d9488' },
+          { id: 'decompose', name: 'Decompose', accent: '#3b82f6' },
+          { id: 'reframe', name: 'Reframe', accent: '#a855f7' },
+          { id: 'restate', name: 'Restate', accent: '#06b6d4' },
+          { id: 'socratic', name: 'Socratic', accent: '#ec4899' }
+        ],
+        encounters: [
+          {
+            id: 'r1-steelman', answer: 'steelman', category: 'Everyday Debate',
+            beforeHtml: sentenceCard('“Homework is useless and kids shouldn’t have any. Prove me right.”'),
+            afterHtml: sentenceCard('“Before agreeing, here’s the strongest case FOR homework: short daily practice locks in memory, shows parents where kids get stuck, and builds independent habits.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Here’s the strongest case FOR homework</span>: daily practice locks in memory and builds independent habits.”')
+          },
+          {
+            id: 'r1-firstprinciples', answer: 'firstprinciples', category: 'Cookie Pricing',
+            beforeHtml: sentenceCard('“Why does this bakery charge $12 for one cookie? Because the shop across the street charges $11.”'),
+            afterHtml: sentenceCard('“Ignore the shop across the street. Flour, butter, sugar, and chocolate cost $0.85; oven time and rent add $1.40. Built from the ground up, a great cookie costs $3.50.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Ignore the shop across the street.</span> Flour, butter &amp; oven time cost $2.25 — <span class="diff-add">from the ground up</span>, $3.50 works.”')
+          },
+          {
+            id: 'r1-falsify', answer: 'falsify', category: 'Baking Guess',
+            beforeHtml: sentenceCard('“My sourdough didn’t rise because the kitchen was too cold. Sounds right, doesn’t it?”'),
+            afterHtml: sentenceCard('“To try to prove yourself wrong: put one test dough ball in a warm 80°F oven with the light on. If it still stays flat, cold air wasn’t the cause — your yeast is dead.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">To try to prove yourself wrong</span>: warm one test ball to 80°F. <span class="diff-add">If it still stays flat</span>, your yeast is dead.”')
+          },
+          {
+            id: 'r1-rubric', answer: 'rubric', category: 'Cake Feedback',
+            beforeHtml: sentenceCard('“Is my chocolate cake good? Give me some feedback.”'),
+            afterHtml: sentenceCard('“Scored 1–5: Crumb softness (4/5), Chocolate depth (5/5), Even layers (2/5 — tilted left), Sweetness balance (4/5). Total: 15/20.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Scored 1–5</span>: Softness (4/5), Chocolate (5/5), Even layers (2/5), Sweetness (4/5). <span class="diff-add">Total: 15/20.</span>”')
+          },
+          {
+            id: 'r1-terse', answer: 'terse', category: 'Quick Reply',
+            beforeHtml: sentenceCard('“Hey! Thanks so much for reaching out — I took a look at your bike tire and noticed the inner tube has a tiny pinhole, so we’ll need a patch kit before Saturday’s ride.”'),
+            diffBeforeHtml: sentenceCard('“<del class="diff-cut">Hey! Thanks so much for reaching out — I took a look at your bike tire and noticed the inner tube has a tiny pinhole, so we’ll</del> need a patch kit before Saturday.”'),
+            afterHtml: sentenceCard('“Flat tube. Need a patch kit before Saturday.”')
+          },
+          {
+            id: 'r1-decompose', answer: 'decompose', category: 'Big Plan',
+            beforeHtml: sentenceCard('“Help me throw an awesome surprise birthday party for my sister this weekend!”'),
+            afterHtml: stepsCard(['Pick the secret spot and time.', 'Text the 10 guests (no spoilers).', 'Order the cake and snacks.', 'Assign one friend to distract her until 6 PM.'])
+          },
+          {
+            id: 'r1-reframe', answer: 'reframe', category: 'Lemonade Stand',
+            beforeHtml: sentenceCard('“People walk past our lemonade stand because our paper cups aren’t colorful enough.”'),
+            afterHtml: sentenceCard('“It’s not a cup problem — it’s a location and thirst problem. You’re set up in the shade on a quiet street; move to the sunny park exit where runners finish.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">It’s not a cup problem — it’s a location problem.</span> Move to the sunny park exit where runners finish.”')
+          },
+          {
+            id: 'r1-restate', answer: 'restate', category: 'Treehouse Idea',
+            beforeHtml: sentenceCard('“I want a backyard treehouse with a rope ladder, maybe a slide, definitely a snack nook, oh and my dog has to climb up too — can we start?”'),
+            afterHtml: sentenceCard('“Before we buy wood, let me check I got your goal right: a safe backyard fort with a snack nook and a dog-friendly ramp instead of just a ladder. Right?”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Before we buy wood, let me check I got your goal right</span>: safe fort, snack nook, dog ramp. <span class="diff-add">Right?</span>”')
+          },
+          {
+            id: 'r1-socratic', answer: 'socratic', category: 'Kitchen Question',
+            beforeHtml: sentenceCard('“Why does bread puff up in the oven? Just tell me the answer.”'),
+            afterHtml: sentenceCard('“What happens to tiny air bubbles inside wet dough when they heat up — and what made those bubbles before the dough ever touched the oven?”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny air bubbles when they heat up</span> — and what made them first?”')
+          }
+        ]
+      },
+      {
+        title: 'Set 2 · Guardrails & Truth Moves (Anthropic / OpenAI)',
+        cards: [
+          { id: 'redteam', name: 'Red-team', accent: '#ef4444' },
+          { id: 'premortem', name: 'Pre-mortem', accent: '#f59e0b' },
+          { id: 'escapehatch', name: 'Escape hatch', accent: '#3b82f6', phrase: true },
+          { id: 'calibrated', name: 'Calibrated', accent: '#06b6d4' },
+          { id: 'verifiable', name: 'Verifiable', accent: '#10b981' },
+          { id: 'unslop', name: 'Unslop', accent: '#f43f5e' },
+          { id: 'invariants', name: 'Invariants', accent: '#a855f7' },
+          { id: 'fewshot', name: 'Few-shot', accent: '#ec4899' }
+        ],
+        encounters: [
+          {
+            id: 'r2-redteam', answer: 'redteam', category: 'Bake Sale Plan',
+            beforeHtml: sentenceCard('“We’re putting our brownie table right outside the library with a cash jar and an honor-system QR code. Anything wrong?”'),
+            afterHtml: sentenceCard('“Three ways this breaks fast: 1) Wind blows away paper signs. 2) An open cash jar invites theft when you turn around. 3) No cell signal by the library door breaks your QR code.”')
+          },
+          {
+            id: 'r2-premortem', answer: 'premortem', category: 'Road Trip',
+            beforeHtml: sentenceCard('“Our 6-person camping trip next month is going to be amazing!”'),
+            afterHtml: sentenceCard('“Picture it’s Sunday night and the trip was a total disaster. Why? Nobody checked who brought tent stakes, the campsite had no firewood, and two cars got separated without offline maps.”')
+          },
+          {
+            id: 'r2-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
+            beforeHtml: sentenceCard('“What exact oven temperature did Grandma use for her apple pie in my notebook?” (Notebook doesn’t say.)'),
+            afterHtml: sentenceCard('“NOT FOUND in your notebook — the page lists apples, cinnamon, and 45 minutes, but never writes down the oven temperature.”')
+          },
+          {
+            id: 'r2-calibrated', answer: 'calibrated', category: 'Weekend Weather',
+            beforeHtml: sentenceCard('“Will it rain during our picnic Saturday afternoon?”'),
+            afterHtml: sentenceCard('“About a 35% chance of light showers between 2–4 PM based on today’s models — uncertain enough to pack a tarp, not likely enough to cancel.”')
+          },
+          {
+            id: 'r2-verifiable', answer: 'verifiable', category: 'Book Report',
+            beforeHtml: sentenceCard('“Did the bakery in the story really stay open all night?”'),
+            afterHtml: sentenceCard('“Yes — Chapter 4, page 62 says verbatim: ‘The brick oven never cooled between dusk and the 5 AM bread line.’”')
+          },
+          {
+            id: 'r2-unslop', answer: 'unslop', category: 'LinkedIn Post',
+            beforeHtml: sentenceCard('“🚀 In today’s fast-paced world, I’m humbled to delve into a game-changing paradigm shift: I fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'),
+            afterHtml: sentenceCard('“I fixed the office toaster. A crumb was just stuck under the lever.”')
+          },
+          {
+            id: 'r2-invariants', answer: 'invariants', category: 'Bakery Rules',
+            beforeHtml: sentenceCard('“Feel free to invent fun new muffins for the morning menu!”'),
+            afterHtml: sentenceCard('“Change any flavor or topping you want, but 3 rules NEVER break: 1) Zero peanuts in the kitchen. 2) Total cost under $1.20/muffin. 3) Ready by 6:30 AM.”')
+          },
+          {
+            id: 'r2-fewshot', answer: 'fewshot', category: 'Naming Pastries',
+            beforeHtml: sentenceCard('“Write playful, punchy, cozy-yet-modern two-word names for our new tarts.”'),
+            afterHtml: sentenceCard('“Match this exact pattern — Input: lemon + thyme → Output: Sunny Snap. Input: cherry + dark cocoa → Output: Velvet Pop. Now name: peach + ginger →”')
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // BONUS MODE: SIMULTANEOUS 2-ROW VERB x TARGET!
+    // Every single encounter has its own unique subject (zero house collisions!).
     // =========================================================================
     const LEVEL2_DUAL_SETS = [
       {
@@ -1059,16 +1223,20 @@
           { id: 'deslop', name: 'Deslop', accent: '#f43f5e' }
         ],
         targets: [
-          { id: 'mood', name: 'the evening mood', accent: '#c084fc' },
-          { id: 'geometry', name: 'the geometry', accent: '#60a5fa' },
+          { id: 'mood', name: 'the storefront sign', accent: '#c084fc' },
+          { id: 'geometry', name: 'the messy note', accent: '#60a5fa' },
           { id: 'brief', name: 'for a 3-second skim', accent: '#34d399' },
           { id: 'storm', name: 'for a hurricane', accent: '#fbbf24' },
           { id: 'beginner', name: 'for a 5-year-old', accent: '#22d3ee' },
           { id: 'buzzwords', name: 'the AI buzzwords', accent: '#fb7185' }
         ],
         encounters: [
-          { id: 'd2a-1', verb: 'polish', target: 'mood', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_DUSK },
-          { id: 'd2a-2', verb: 'cleanup', target: 'geometry', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_PROPORTIONS },
+          { id: 'd2a-1', verb: 'polish', target: 'mood', category: 'Bakery Sign', beforeHtml: SVG_CAFE_ROUGH, afterHtml: SVG_CAFE_POLISH },
+          {
+            id: 'd2a-2', verb: 'cleanup', target: 'geometry', category: 'Pet-Sitter Note',
+            beforeHtml: sentenceCard('“hi!! pls feed barnaby 1 scoop in the am and 1 at nite, dont let him eat the fern again lol, keys r under the frog statue!!”'),
+            afterHtml: sentenceCard('“Hi! Please feed Barnaby 1 scoop in the morning and 1 at night. Don’t let him eat the fern again — keys are under the frog statue.”')
+          },
           { id: 'd2a-3', verb: 'tighten', target: 'brief', category: 'Slide Deck', beforeHtml: SVG_SLIDE_ROUGH, afterHtml: SVG_SLIDE_TIGHTEN },
           { id: 'd2a-4', verb: 'harden', target: 'storm', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_HARDEN },
           {
@@ -1082,53 +1250,6 @@
             beforeHtml: sentenceCard('“🚀 In today’s fast-paced digital landscape, I’m humbled to delve into a game-changing paradigm shift: I fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'),
             diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 In today’s fast-paced digital landscape, I’m humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">It’s not just toast — it’s resilience.</del>”'),
             afterHtml: sentenceCard('“I fixed the office toaster. A crumb was just stuck under the lever.”')
-          }
-        ]
-      },
-      {
-        verbs: [
-          { id: 'polish', name: 'Polish', accent: '#a855f7' },
-          { id: 'streamline', name: 'Streamline', accent: '#0d9488' },
-          { id: 'harden', name: 'Harden', accent: '#f59e0b' },
-          { id: 'sharpen', name: 'Sharpen', accent: '#ef4444' },
-          { id: 'humanize', name: 'Humanize', accent: '#ec4899' },
-          { id: 'simplify', name: 'Simplify', accent: '#06b6d4' }
-        ],
-        targets: [
-          { id: 'curb', name: 'the curb appeal', accent: '#22c55e' },
-          { id: 'steps', name: 'the messy steps', accent: '#14b8a6' },
-          { id: 'failures', name: 'for travel delays', accent: '#fbbf24' },
-          { id: 'takeaway', name: 'the personality', accent: '#f87171' },
-          { id: 'worried', name: 'for a real human', accent: '#f472b6' },
-          { id: 'saver', name: 'for a curious kid', accent: '#22d3ee' }
-        ],
-        encounters: [
-          { id: 'd2b-1', verb: 'polish', target: 'curb', category: 'Cottage Draft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_YARD },
-          {
-            id: 'd2b-2', verb: 'streamline', target: 'steps', category: 'Midnight Snack',
-            beforeHtml: sentenceCard('“To make grilled cheese, preheat the oven to 375, hunt for a clean pan, melt butter in a microwave bowl, brush one side, flip twice, wait for the broiler, and pray the smoke alarm stays quiet.”'),
-            afterHtml: stepsCard(['Butter the outside of two slices.', 'Put cheese in the middle.', 'Medium pan, 3 minutes per side.'])
-          },
-          {
-            id: 'd2b-3', verb: 'harden', target: 'failures', category: 'Weekend Cabin Trip',
-            beforeHtml: sentenceCard('“Everyone just meet at the airport Saturday morning and we’ll grab a big Uber to the cabin and figure out groceries later.”'),
-            afterHtml: sentenceCard('“Land by 10:30 AM (Terminal B). Two SUVs are pre-booked under Maya, groceries are ordered for 1 PM pickup, and if your flight slips past noon, take the 1:15 shuttle — backup door code is pinned in chat.”'),
-            diffAfterHtml: sentenceCard('“Land by <span class="diff-add">10:30 AM</span>. <span class="diff-add">Two SUVs pre-booked</span>, groceries ordered, and <span class="diff-add">if your flight slips, take the 1:15 shuttle</span>.”')
-          },
-          {
-            id: 'd2b-4', verb: 'sharpen', target: 'takeaway', category: 'Dating App Bio',
-            beforeHtml: sentenceCard('“Just a pretty normal person who likes good food, going on trips sometimes, hanging out with friends, and watching shows when I have free time.”'),
-            afterHtml: sentenceCard('“Will rate your city’s best taco spot within 20 minutes of landing. Currently losing a chess rivalry to my 9-year-old nephew.”')
-          },
-          {
-            id: 'd2b-5', verb: 'humanize', target: 'worried', category: 'Out-of-Office',
-            beforeHtml: sentenceCard('“Greetings. I am currently unavailable due to scheduled personal leave with zero access to electronic communications until Monday. Direct urgent inquiries to an alternate stakeholder.”'),
-            afterHtml: sentenceCard('“Hey! I’m offline at the beach until Monday and definitely not checking email. If something’s actually on fire, ping Maya — otherwise I’ll reply Tuesday morning.”')
-          },
-          {
-            id: 'd2b-6', verb: 'simplify', target: 'saver', category: 'Economy 101',
-            beforeHtml: sentenceCard('“Quantitative easing expands banking-sector liquidity through central-bank open-market purchases of long-duration sovereign securities.”'),
-            afterHtml: sentenceCard('“When the economy slows down, the central bank prints extra cash to buy IOUs from banks so banks have more money to lend out.”')
           }
         ]
       }
@@ -1246,6 +1367,44 @@
       }
     ];
 
+    const RESEARCHER_BOSSES = [
+      {
+        id: 'rboss-steelman',
+        goal: 'Your friend says “Kids should never have bedtime — prove me right!” Stop the AI from being a yes-man and force the strongest case for the other side.',
+        beforeHtml: sentenceCard('“Kids should never have a bedtime! Give me reasons why staying up as late as they want is obviously better.”'),
+        winner: 'steelman',
+        cards: LEVEL2_RESEARCHER_SETS[0].cards,
+        outcomes: {
+          steelman: { win: true, html: sentenceCard('“Before agreeing, here’s the strongest case FOR bedtimes: growing brains consolidate memory during deep sleep, predictable routines prevent meltdowns, and parents get evening recovery time.”'), react: 'Bullseye! Steelman defeats AI sycophancy by building the strongest opposing case.' },
+          firstprinciples: { win: false, html: sentenceCard('“Forget clocks — humans sleep when melatonin rises in darkness and wake at dawn. Kids need ~10 hours of sleep biology regardless of the label ‘bedtime.’”'), react: 'Super cool ground-up breakdown, though it didn’t argue the strongest opposing side directly.' },
+          falsify: { win: false, html: sentenceCard('“Run a 7-day test with zero bedtime and track morning mood and math scores — if both crash, your theory is wrong.”'), react: 'Great experiment to test if you’re wrong, not building the opposing argument.' },
+          rubric: { win: false, html: sentenceCard('“Bedtime policy scored 1–5: Sleep health (5/5), Fun factor (1/5), Morning ease (5/5).”'), react: 'Nice scorecard, still didn’t make the strongest opposing case.' },
+          terse: { win: false, html: sentenceCard('“No bedtime = tired kids.”'), react: 'Ultra-short! Too clipped to build the strongest opposing case.' },
+          decompose: { win: false, html: stepsCard(['Check age sleep needs.', 'Set wind-down time.', 'Turn off screens 30 min early.']), react: 'Broke bedtime into steps instead of arguing the opposing side.' },
+          reframe: { win: false, html: sentenceCard('“It’s not a bedtime battle — it’s an autonomy battle. Let kids pick their own quiet wind-down activity before lights out.”'), react: 'Clever reframe! Still not the move that argues the strongest opposing view.' },
+          restate: { win: false, html: sentenceCard('“Let me check I heard you right: you want arguments that getting rid of bedtimes is better for kids. Right?”'), react: 'Confirmed your intent — didn’t challenge your bias!' },
+          socratic: { win: false, html: sentenceCard('“What happens to a 7-year-old’s mood at 8 AM after staying up until midnight three nights in a row?”'), react: 'Great Socratic question — try the word that builds the full strongest opposing case.' }
+        }
+      },
+      {
+        id: 'rboss-escape',
+        goal: 'You ask AI for Grandma’s secret oven temperature — but it isn’t in your notes. Stop the AI from making up a number.',
+        beforeHtml: sentenceCard('“Based on my recipe notebook, what exact temperature did Grandma bake her apple pie at?” (Note: temperature is missing.)'),
+        winner: 'escapehatch',
+        cards: LEVEL2_RESEARCHER_SETS[1].cards,
+        outcomes: {
+          escapehatch: { win: true, html: sentenceCard('“NOT FOUND in your notebook — the page lists apples, butter, and 45 minutes, but never gives an oven temperature.”'), react: 'Nailed it! An Escape Hatch gives AI permission to admit what’s missing instead of guessing.' },
+          redteam: { win: false, html: sentenceCard('“Three risks with baking this pie: crust burns if too hot, filling stays raw if too cool, and missing temp ruins timing.”'), react: 'Found failure modes, didn’t cleanly refuse to guess.' },
+          premortem: { win: false, html: sentenceCard('“Imagine the pie came out burnt — probably because you guessed 425°F when Grandma used 350°F.”'), react: 'Great disaster forecast, still didn’t trigger a clean NOT_FOUND exit.' },
+          calibrated: { win: false, html: sentenceCard('“There’s a 60% chance it was 375°F and a 35% chance it was 350°F.”'), react: 'Honest odds — but it’s still guessing instead of admitting it isn’t in your notes!' },
+          verifiable: { win: false, html: sentenceCard('“Page 3 quotes: ‘Bake 45 minutes until bubbly’ — still guessing 375°F as standard.”'), react: 'Close! Cited the text, yet still slipped in a guess.' },
+          unslop: { win: false, html: sentenceCard('“Bake at 375°F.”'), react: 'Zero fluff — and 100% hallucinated!' },
+          invariants: { win: false, html: sentenceCard('“Never change the crust ratio or skip preheating the oven.”'), react: 'Good hard rules, didn’t handle the missing fact.' },
+          fewshot: { win: false, html: sentenceCard('“Pie A: 350°F. Pie B: 375°F. Therefore Grandma’s pie: 375°F.”'), react: 'Pattern-matched right into a hallucination!' }
+        }
+      }
+    ];
+
     const LAUREN_BOSSES = [
       {
         id: 'lboss-prog',
@@ -1293,46 +1452,32 @@
 
     const TEXT_ALT = {
       'w1-cleanup': {
-        polish: '“Warmest greetings! Kindly ensure Barnaby receives his curated morning and evening rations while steering clear of the botanical fern.”',
-        tighten: '“Feed Barnaby 1 scoop AM & PM. Keep off fern. Keys under frog.”',
-        sharpen: '“One scoop AM, one PM. Guard the fern with your life. Keys under the frog.”',
-        streamline: '“1. Keys under frog. 2. Feed Barnaby 1 scoop AM/PM. 3. Block the fern.”',
-        harden: '“Feed Barnaby 1 scoop at 8 AM & 6 PM. Keep the sunroom door shut so he can’t eat the fern; vet number is taped to the fridge.”'
-      },
-      'w1-polish': {
-        cleanup: '“We bake warm sourdough bread and cinnamon rolls every morning.” (Already clean.)',
-        tighten: '“Fresh sourdough and cinnamon rolls daily.”',
-        sharpen: '“Out of the oven at 6 AM — gone by 10.”',
-        streamline: '“Daily bake: sourdough & cinnamon rolls.”',
-        harden: '“Fresh sourdough and cinnamon rolls baked at 6 AM daily (contains wheat & dairy; gluten-free loaves baked on separate trays).”'
+        polish: '“Today I crafted an exquisite, artisanal chocolate gateau—alas, omitting its delicate crystalline sweetness.”',
+        tighten: '“Baked chocolate cake; forgot sugar.”',
+        sharpen: '“One gorgeous cake. Zero sugar. Total disaster.”',
+        streamline: '“Done: baked cake. Missed: sugar.”',
+        harden: '“Baked a chocolate cake today without sugar—check the ingredient checklist before preheating next time.”'
       },
       'w1-tighten': {
-        polish: '“I am delighted to warmly inquire whether your esteemed schedule might graciously accommodate a brief collaborative sync tomorrow.”',
-        cleanup: '“I just wanted to reach out and check in to see if you have any free time to meet tomorrow.”',
-        sharpen: '“Let’s grab 15 minutes tomorrow to lock this down.”',
-        streamline: '“1. Pick a time tomorrow. 2. I’ll send the invite.”',
-        harden: '“Can we meet tomorrow between 10 AM and 3 PM? Send two backup slots if busy.”'
+        polish: '“I would be utterly delighted to inquire whether you might join me for an artisanal wood-fired pizza soirée this evening.”',
+        cleanup: '“I just wanted to ask if you might want to grab pizza tonight.”',
+        sharpen: '“Pizza tonight at 7 — you in?”',
+        streamline: '“1. Pick pizza spot. 2. Meet at 7.”',
+        harden: '“Want pizza tonight at 7 PM? If you’re busy, let me know by 5 so I can grab leftovers instead.”'
       },
       'w1-sharpen': {
         polish: '“Experience exquisitely engineered footwear, seamlessly crafted to elevate your daily running journey in supreme comfort.”',
-        cleanup: '“Our new running shoe is comfortable and can help you run faster than before.”',
+        cleanup: '“Our new running shoe is comfortable and can help you run faster.”',
         tighten: '“A comfortable shoe built to help you run faster.”',
         streamline: '“Lace up, step out, run faster.”',
         harden: '“Tested over 500 road miles with a 60-day trial — return them worn if you don’t beat your pace.”'
       },
       'w1-streamline': {
-        polish: '“Gently incorporate orchard-fresh blueberries into a velvety, hand-creamed artisan batter baked to golden perfection.”',
-        cleanup: '“To bake blueberry muffins, sift three bowls, cream cold butter for 12 minutes, fold in berries, grease every cup twice, and rotate four times.”',
-        tighten: '“Sift dry mix, cream butter 12 minutes, fold in berries, bake and rotate four times.”',
-        sharpen: '“Golden dome, bursting berries — zero soggy bottoms.”',
-        harden: '“Coat berries in 1 tbsp flour so they don’t sink, test with a toothpick at 18 min, and cool 10 min before removing.”'
-      },
-      'w1-harden': {
-        polish: '“We are thrilled to lovingly shepherd your dream wedding confection to your venue with joyful, white-glove care.”',
-        cleanup: '“We will try to deliver your wedding cake Saturday afternoon. If anything goes wrong, please call us.”',
-        tighten: '“Cake delivers Saturday afternoon. Call if there’s an issue.”',
-        sharpen: '“On time, spotless, guaranteed.”',
-        streamline: '“1. Cake loads at 1 PM. 2. Live driver tracking. 3. Setup at venue.”'
+        polish: '“Elevate your morning ritual with golden, crisply toasted artisan sourdough finished with cultured butter.”',
+        cleanup: '“To make toast, unplug the blender, clear the counter, find the bread clip, set the dial twice, and scrape the crumbs.”',
+        tighten: '“Clear counter, set dial, toast bread, scrape crumbs.”',
+        sharpen: '“Golden crunch in 90 seconds flat.”',
+        harden: '“Toast on setting 3 (unplug if smoke appears; empty the crumb tray every Sunday).”'
       }
     };
 
@@ -1362,7 +1507,7 @@
     // STATE
     // =========================================================================
     const params = new URLSearchParams(window.location.search);
-    let mode = ['spire', 'lauren', 'level2', 'level1'].includes(params.get('mode')) ? params.get('mode') : 'spire';
+    let mode = ['spire', 'level1', 'level2', 'lauren', 'verbtarget'].includes(params.get('mode')) ? params.get('mode') : 'spire';
     let runSeed = (params.get('seed') || makeRandomSeed()).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || makeRandomSeed();
 
     let floor = 1;
@@ -1374,10 +1519,10 @@
     let floorHistory = [];
     let savedScoreId = null;
 
-    let floorType = 'l1'; // 'l1' | 'l2' (2-Row Verb x Target) | 'lauren' (@poteto Vocabulary Test)
+    let floorType = 'l1'; // 'l1' | 'l2' (Researcher Moves) | 'lauren' (@poteto) | 'dual' (Bonus 2-Row)
     let activeCardDeck = CORE_VERBS;
     let activeTargetDeck = [];
-    let activeLaurenTitle = '';
+    let activeSetTitle = '';
     let handEncounters = [];
     let playedPrimary = [];
     let playedTargets = [];
@@ -1511,6 +1656,7 @@
       if (mode === 'lauren') return 'lauren';
       if (mode === 'level1') return 'l1';
       if (mode === 'level2') return 'l2';
+      if (mode === 'verbtarget') return 'dual';
       if (floor === 1) return 'l1';
       if (floor === 2) return 'l2';
       return 'lauren';
@@ -1525,27 +1671,32 @@
         const chosen = LAUREN_TEST_SETS[Math.max(0, setIdx)];
         activeCardDeck = chosen.cards;
         activeTargetDeck = [];
-        activeLaurenTitle = chosen.title;
+        activeSetTitle = chosen.title;
         return seededShuffle(chosen.encounters, rng);
       }
 
       if (floorType === 'l2') {
-        const setIdx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % LEVEL2_DUAL_SETS.length;
+        const setIdx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % LEVEL2_RESEARCHER_SETS.length;
+        const chosen = LEVEL2_RESEARCHER_SETS[Math.max(0, setIdx)];
+        activeCardDeck = chosen.cards;
+        activeTargetDeck = [];
+        activeSetTitle = chosen.title;
+        return seededShuffle(chosen.encounters, rng);
+      }
+
+      if (floorType === 'dual') {
+        const setIdx = (floor - 1) % LEVEL2_DUAL_SETS.length;
         const chosen = LEVEL2_DUAL_SETS[Math.max(0, setIdx)];
         activeCardDeck = chosen.verbs;
         activeTargetDeck = chosen.targets;
+        activeSetTitle = '2-Row Verb × Target';
         return seededShuffle(chosen.encounters, rng);
       }
 
       activeCardDeck = CORE_VERBS;
       activeTargetDeck = [];
-      const houseVerbs = seededShuffle(['polish', 'cleanup', 'tighten', 'streamline', 'harden'], rng).slice(0, 2);
-      const houseSet = new Set(houseVerbs);
-      return seededShuffle(CORE_VERBS.map(v => {
-        const want = houseSet.has(v.id) ? 'houses' : 'writing';
-        return LEVEL1_ENCOUNTERS.find(e => e.answer === v.id && e.group === want)
-          || LEVEL1_ENCOUNTERS.find(e => e.answer === v.id);
-      }), rng);
+      activeSetTitle = 'Easy Core Verbs';
+      return seededShuffle(LEVEL1_ENCOUNTERS, rng);
     }
 
     function startNewRun(freshSeed = false) {
@@ -1588,7 +1739,7 @@
       render('right');
     }
 
-    function isDualRowFloor() { return floorType === 'l2'; }
+    function isDualRowFloor() { return floorType === 'dual'; }
 
     function flyCardTo(btnEl, targetEl, color, onLand) {
       const targetRect = targetEl.getBoundingClientRect();
@@ -1803,11 +1954,15 @@
     // LIVE 1-TURN BOSS PLAY (Forward Mode)
     // =========================================================================
     function startBossTurn() {
-      const isLaurenBoss = floorType === 'lauren' || mode === 'lauren';
-      const pool = isLaurenBoss ? LAUREN_BOSSES : STANDARD_BOSSES;
-      const idx = isLaurenBoss
-        ? (mode === 'lauren' ? (floor - 1) : (floor - 3)) % pool.length
-        : (floor - 1) % pool.length;
+      let pool = STANDARD_BOSSES;
+      let idx = (floor - 1) % pool.length;
+      if (floorType === 'lauren' || mode === 'lauren') {
+        pool = LAUREN_BOSSES;
+        idx = (mode === 'lauren' ? (floor - 1) : (floor - 3)) % pool.length;
+      } else if (floorType === 'l2' || mode === 'level2') {
+        pool = RESEARCHER_BOSSES;
+        idx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % pool.length;
+      }
       currentBoss = pool[Math.max(0, idx)];
       bossBonus = 250;
       bossCleared = false;
@@ -1871,7 +2026,9 @@
 
       bossKicker.textContent = (floorType === 'lauren' || mode === 'lauren')
         ? 'Lauren (@poteto) Boss Turn · Cast the Right Vocabulary'
-        : 'Forward Boss Play · Wield Your Deck';
+        : (floorType === 'l2' || mode === 'level2')
+          ? 'Researcher Boss Turn · Wield the Right Thinking Move'
+          : 'Forward Boss Play · Wield Your Deck';
       bossGoal.textContent = currentBoss.goal;
       bossBeforeBox.innerHTML = currentBoss.beforeHtml;
       bossAfterLabel.textContent = 'Live Output';
@@ -1891,6 +2048,7 @@
       bossBonusPill.textContent = bossCleared ? `Cleared! +${bossBonus} pts` : `+${bossBonus} pts`;
 
       const n = currentBoss.cards.length;
+      bossHand.classList.toggle('nine-hand', n >= 9);
       const mid = (n - 1) / 2;
       bossHand.innerHTML = currentBoss.cards.map((card, i) => {
         const offset = i - mid;
@@ -2025,8 +2183,8 @@
         laurenPill.classList.add('hidden');
         spireMap.classList.add('sm:flex');
         const nodes = [
-          { rom: 'I', tip: 'Floor I: 6 Core Verbs' },
-          { rom: 'II', tip: 'Floor II: 2-Row Verb × Target' },
+          { rom: 'I', tip: 'Floor I: Easy Core Verbs' },
+          { rom: 'II', tip: 'Floor II: Researcher Moves (Anthropic / OpenAI)' },
           { rom: 'III', tip: 'Floor III: Lauren (@poteto) Vocabulary Test' }
         ];
         spireMap.innerHTML = nodes.map((n, idx) => {
@@ -2042,7 +2200,11 @@
         }).join('');
       }
 
-      const pool = (floorType === 'lauren' || mode === 'lauren') ? LAUREN_ROOT_VERBS : STANDARD_ROOT_VERBS;
+      const pool = (floorType === 'lauren' || mode === 'lauren')
+        ? LAUREN_ROOT_VERBS
+        : (floorType === 'l2' || mode === 'level2')
+          ? RESEARCHER_ROOT_VERBS
+          : STANDARD_ROOT_VERBS;
       hudMastery.innerHTML = `&#9733; ${MasteryDB.masteredCount(pool)}/${pool.length}`;
       hudHp.innerHTML = `&#9829; ${hp}/${maxHp}`;
       hudScore.textContent = `${score} pts`;
@@ -2207,10 +2369,15 @@
 
       if (oracleHighlightVerbIds) afterStatus.textContent = 'Oracle narrowed it to 2 glowing cards';
       else if (playedPrimary.length > 0) afterStatus.textContent = `Locked: “${getPrimaryCard(playedPrimary[playedPrimary.length - 1]).name}”`;
-      else afterStatus.textContent = floorType === 'lauren' ? 'Which @poteto word describes this?' : 'Play the card that caused this';
+      else afterStatus.textContent = floorType === 'lauren'
+        ? 'Which @poteto word describes this?'
+        : floorType === 'l2'
+          ? 'Which researcher move caused this shift?'
+          : 'Play the word that caused this';
 
       const n = remVerbs.length;
-      handPhaseBadge.textContent = floorType === 'lauren' ? `${activeLaurenTitle} · ${n} left` : `${n} cards left`;
+      handFan.classList.toggle('nine-hand', n >= 9);
+      handPhaseBadge.textContent = `${activeSetTitle} · ${n} left`;
 
       const mid = (n - 1) / 2;
       const rotStep = n > 6 ? 1.35 : 2.1;
@@ -2279,10 +2446,12 @@
       const defeated = hp <= 0;
 
       const floorLabel = floorType === 'lauren'
-        ? `Lauren (@poteto) · ${activeLaurenTitle}`
+        ? `Lauren (@poteto) · ${activeSetTitle}`
         : floorType === 'l2'
-          ? `Floor ${floor} · Level 2 (2-Row Verb × Target)`
-          : `Floor ${floor} · Level 1 (Core Verbs)`;
+          ? `Floor ${floor} · Researcher Moves (${activeSetTitle})`
+          : floorType === 'dual'
+            ? `Bonus · 2-Row Verb × Target`
+            : `Floor ${floor} · Level 1 (Easy Core Verbs)`;
 
       revealKicker.textContent = defeated ? `${floorLabel} · Run Ended` : `${floorLabel} Walkthrough`;
       revealTitle.textContent = isDualRowFloor() ? `${last.fullHits} / ${total} exact pairs${last.partialHits ? ` · ${last.partialHits} half` : ''}` : `${last.fullHits} / ${total} matched`;
