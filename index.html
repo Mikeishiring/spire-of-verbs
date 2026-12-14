@@ -1090,6 +1090,11 @@ body[data-scene="club"]:not(.vista) :is(.game-bar,.comparison,.answer-slot,.spir
   position:relative;min-height:40px;white-space:nowrap;font:600 14px Arial,sans-serif;
   color:#fff;padding:0 14px;border-radius:5px;
 }
+#ink-guide {padding:0 13px 0 10px;color:#fae9ce;white-space:nowrap;font:500 14px Arial,sans-serif;}
+@media(max-width:380px){
+  #ink-guide {padding:0 7px;font-size:12px;}
+  #ink-tools button {padding:0 10px;}
+}
 #ink-tools button:disabled {color:#a1a4a7;cursor:default;}
 #ink-tools #ink-done {color:#24170d;background:#f3d7a3;}
 #ink-tools #ink-done:focus-visible {outline-color:#654322;}
@@ -10365,7 +10370,7 @@ const roomVS=`
     #endif
     #ifdef DECK
       attribute vec3 paper;
-      uniform float shuffle,ruffle,deckBurst;
+      uniform float shuffle,ruffle,deckBurst,displayFan;
       varying vec2 cardUV;
       varying float mixFoil,cardRank;
     #endif
@@ -10414,6 +10419,23 @@ const roomVS=`
         p.y+=.011*raise+bridge*(.032-.02*abs(cardUV.y-.5));
         p.y+=top*(.006+.013*cardUV.y)+.004*apart*sin(cardRank*2.64)*inside;
         mixFoil=max(smoothstep(.0,.081,t)*(1.-smoothstep(.90,1.,t)),min(1.,top*4.));
+        // A running spread. The thumb card leads out and is the last one
+        // back. Keep the corners and the torn foil on the same curved path.
+        if(displayFan>0.&&cardRank>36.5){
+          float i=(cardRank-37.)/15.;
+          float lead=1.-i;
+          float open=smoothstep(.018+.185*lead,.254+.178*lead,displayFan);
+          float shut=smoothstep(.625+.161*i,.853+.144*i,displayFan);
+          float weight=open*(1.-shut);
+          float turn=-.988+1.58*i;
+          vec2 edge=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*v;
+          vec3 fan=vec3(.385-.303*i+edge.x,.0025+restHeight+.013*i,
+            .217-.069*i-.061*sin(3.14159*i)+edge.y);
+          fan.y+=.032*smoothstep(.23,.344,fan.x);
+          p.xyz=mix(p.xyz,fan,weight);
+          p.y+=weight*(1.-weight)*(.218+.065*cardUV.y);
+          mixFoil=max(mixFoil,smoothstep(0.,.087,weight));
+        }
         // The last few leaves kick sideways in sequence when the foil tears.
         // The corner uses this vertex program too, so it rides the top card.
         if(deckBurst>0.&&cardRank>44.5){
@@ -10466,6 +10488,9 @@ const roomFS=`
     uniform sampler2D lightmap,unlit;
     uniform vec4 region;
     uniform vec2 movement;
+    #if defined(TABLE) || defined(LAMP)
+      uniform float coolGlass;
+    #endif
     uniform float time,oracle,glint,lamp,flash,hovered,shuffle,onFoot,storey;
     uniform vec4 inkA,inkB,guest;
     varying vec4 film;
@@ -10485,6 +10510,7 @@ const roomFS=`
       uniform float scarlet,held;
     #endif
     #ifdef TABLE
+      uniform float displayFan;
       uniform sampler2D overhead,overheadOff;
       uniform sampler2D handwriting;
       uniform float marked;
@@ -10538,9 +10564,16 @@ const roomFS=`
       float brightness=dot(c,vec3(.25,.6,.15));
       float highlight=smoothstep(.48,.94,brightness);
       #ifdef LAMP
+        // The filtered bulb changes the transmitted light, leaving the
+        // patina and deep shadows on the metal cage intact.
         c*=vec3(1.,.97,.922);
         float hot=exp(-sq((world.x+.567+movement.x*.184)/.028));
         c+=vec3(.116,.071,.038)*hot*highlight*lamp;
+        float glass=smoothstep(.235,.81,max(c.r,c.g))*lamp*coolGlass;
+        float centre=smoothstep(.68,1.,min(c.r,c.g));
+        vec3 bulb=storey>.5&&storey<1.5?vec3(1.24,.81+.11*centre,.34+.36*centre):
+          vec3(.43+.39*centre,.77+.15*centre,1.06);
+        c=mix(c,bulb*max(c.r,c.g),glass);
       #endif
       #ifdef CHAIN
         c=mix(vec3(.58,.39,.16),c,baked.a);
@@ -10587,6 +10620,10 @@ const roomFS=`
       #endif
       #ifdef TABLE
         float r=length(world.xz-vec2(.596,-.071));
+        float pool=lamp*coolGlass*exp(-sq(length(world.xz-vec2(-.592,-.134))/.43));
+        vec3 tint=storey>.5&&storey<1.5?vec3(1.34,.74,.46):vec3(.52,.99,1.56);
+        c*=mix(vec3(1.),tint,pool);
+        c+=tint*.096*pool;
         // Ink lives in felt coordinates, under the nearby pen and hand shadows.
         vec2 uv=(world.xz+vec2(.72,.26))/vec2(1.44,.72);
         if(marked>.5&&abs(world.y-.002)<.00028&&uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.){
@@ -10606,6 +10643,13 @@ const roomFS=`
         float shape=boxDist(mat2(.951,.309,-.309,.951)*offset,vec2(.05+rise*.043,.071));
         float wide=.007+.045*rise;
         c*=1.-(.87-.49*rise)*(1.-smoothstep(-wide*.48,wide*1.7,shape));
+        if(displayFan>0.){
+          float spread=smoothstep(.107,.361,displayFan)*(1.-smoothstep(.671,.927,displayFan));
+          float along=clamp((.385-world.x)/.303,0.,1.);
+          float deckZ=.217-.069*along-.061*sin(3.14159*along);
+          float shade=boxDist(vec2(world.x-.24,world.z-deckZ-.01),vec2(.203,.069));
+          c*=1.-.57*spread*(1.-smoothstep(-.034,.044,shade));
+        }
       #endif
       #if defined(TABLE) || defined(JOURNAL) || defined(DECK)
         c*=1.-penShadow(inkA);
@@ -10865,23 +10909,32 @@ function makeVisitor(T,scene,shared,nudge) {
     [5.44,.219,.25],[5.81,.283,.176],[6.32,.492,.121],[6.97,.87,.114]
   ];
   let next=10.2,phase=0,speed=1,moving=false,tapped=false,direction=0,walk=0;
-  let xx=0,zz=0,visible=false;
-  function call(still){
+  let xx=0,zz=0,visible=false,curious=false,standing=-10,pose=0;
+  const ease=v=>{v=Math.max(0,Math.min(v,1));return v*v*(3-2*v)};
+  function call(still,peek=false){
+    curious=peek;
+    standing=-10;
     if(still){
-      moving=!moving;phase=2.6;speed=0;
+      moving=peek||!moving;phase=2.6;speed=0;
     }else if(moving){
-      speed=2.3;
+      speed=peek?1.55:2.3;
     }else{
-      moving=true;phase=0;speed=1;direction=0;tapped=false;
+      moving=true;phase=0;speed=peek?1.55:1;direction=0;tapped=false;
     }
   }
   function step(now,dt,still,allow){
     if(!moving && !still && allow && now>=next)call(false);
     if(still&&speed!==0)moving=false;
     if(!still&&speed===0)moving=false;
-    if(moving && !still)phase+=dt*speed;
+    if(moving&&!still&&curious&&((phase>=2.11&&phase<3.65)||(phase>=4.54&&phase<5.6))){
+      standing=now;curious=false;
+    }
+    const age=now-standing;
+    if(moving&&!still&&age>=1.84)phase+=dt*speed;
+    pose=still?Number(curious):ease(age/.31)*(1-ease((age-1.51)/.31));
     if(phase>6.97){
       next=now+36+Math.random()*29;moving=false;phase=0;
+      if(curious)call(false,true);
     }
     visible=group.visible=moving;
     if(!moving){shared.guest.value.w=0;return;}
@@ -10895,6 +10948,7 @@ function makeVisitor(T,scene,shared,nudge) {
     if(phase>1.03&&phase<1.54)target=2.89;
     if(phase>2.16&&phase<3.65)target=.64;
     if(phase>4.56&&phase<5.39)target=.27;
+    target+=(Math.atan2(.97-zz,-xx)-target)*pose;
     if(phase>1.29&&!tapped){nudge();tapped=true;}
     const angle=target-direction;
     direction+=Math.atan2(Math.sin(angle),Math.cos(angle))*(still?1:Math.min(1.,dt*14*speed));
@@ -10902,12 +10956,16 @@ function makeVisitor(T,scene,shared,nudge) {
     const sniff=Math.sin(now*13),bounce=Math.sin(walk*2)*.0034*stride;
     group.position.set(xx,.0021,zz);
     group.rotation.y=-direction;
-    trunk.position.y=bounce;
+    // Rock onto the hind feet. Keep them planted as Pip brings the
+    // forepaws together, then turns his nose towards the player.
+    const rear=.988*pose,c=Math.cos(rear),s=Math.sin(rear);
+    trunk.rotation.z=rear;
+    trunk.position.set(-.031+.031*c+.012*s,.012+.031*s-.012*c+bounce,0);
     rump.scale.y=.029+Math.sin(now*6.4)*.001;
     shoulders.rotation.z=.09*Math.sin(walk);
     head.position.set(.042,.026+.0014*sniff+.0025*stride,0);
-    head.rotation.z=-.206+sniff*.071+.16*(1.-stride);
-    head.rotation.y=-.15+.14*Math.sin(now*5.7);
+    head.rotation.z=-.206+sniff*.071+.16*(1.-stride)-rear*.85;
+    head.rotation.y=-.15+.14*Math.sin(now*5.7)+pose*.19*Math.sin(4.7*now);
     for(const [outer,inside,s] of ears){
       outer.rotation.x=s*(.29+.119*Math.pow(Math.max(0,Math.sin(now*9+s)),12));
       outer.rotation.y=s*.61;
@@ -10920,6 +10978,17 @@ function makeVisitor(T,scene,shared,nudge) {
       foot.position.set(x+.003+slide*.018,.003+Math.max(0,Math.cos(q))*.009*stride,z);
       thigh.position.set(x+slide*.008,.015+(front?0:.004),z*.95);
       thigh.rotation.z=.47*slide;
+      if(front){
+        const wave=pose*Math.sin(15*now+side*1.57);
+        const dx=foot.position.x+.031+.007*pose+.003*wave,dy=foot.position.y-.012+.008*pose;
+        foot.position.set(-.031+dx*c-dy*s,.012+dx*s+dy*c,z*(1-.54*pose));
+        foot.rotation.z=rear*.36+.21*wave;
+        thigh.rotation.z+=.43*pose;
+        thigh.position.z*=1-.34*pose;
+      }else{
+        thigh.position.x-=.006*pose;
+        thigh.rotation.z-=rear*.66;
+      }
     }
     for(let j=0;j<path.length;j++){
       const q=j/tail.length;
@@ -10929,11 +10998,11 @@ function makeVisitor(T,scene,shared,nudge) {
     shared.guest.value.set(xx,zz,direction,1);
   }
   function reset(t){
-    moving=visible=group.visible=false;
+    moving=visible=group.visible=curious=false;standing=-10;pose=0;
     next=t+10.2;phase=0;speed=1;
     shared.guest.value.w=0;
   }
-  return {call,step,reset,get visible(){return visible;},get at(){return group.position;}};
+  return {call,step,reset,get visible(){return visible;},get at(){return group.position;},get rise(){return pose;}};
 }
 
 
@@ -11383,7 +11452,8 @@ function makeDeskWear(T,stage,parts,u,{pens,sound}){
     if(Math.abs(angle)<.0001)return;
     const c=1-cos(angle),s=sin(angle);
     // Rock about the foot of the gilded stem, leaving the plinth fixed.
-    rock.makeRotationZ(angle).setPosition(.589*c+.054*s,.054*c-.589*s,0);
+    const hinge=.054+bearing.matrix.elements[13];
+    rock.makeRotationZ(angle).setPosition(.589*c+hinge*s,hinge*c-.589*s,0);
     neutral.copy(bearing.matrix);
     tilted.multiplyMatrices(rock,neutral);
     bearing.matrix.copy(tilted);bearing.matrixWorldNeedsUpdate=true;
@@ -11613,11 +11683,12 @@ function makeDeskSounds(io){
       }
       if(active.size>=12)fadeOut(active.values().next().value);
       const gain=ctx.createGain(),stereo=ctx.createStereoPanner?.();
+      const output=typeof soundBus!=='undefined'&&soundBus||ctx.destination;
       gain.gain.value=Math.min(1,volume);
       if(stereo){
         stereo.pan.value=Math.max(-.67,Math.min(.67,x*.83));
-        gain.connect(stereo);stereo.connect(ctx.destination);
-      }else gain.connect(ctx.destination);
+        gain.connect(stereo);stereo.connect(output);
+      }else gain.connect(output);
       const voice={kind,start:now,gain,sources:new Set()};
       active.add(voice);
       const tune=.973+.054*Math.random();
@@ -11697,14 +11768,24 @@ function makeDeskSounds(io){
         brush(.063,1670,1.86,.141,.65,431,.14);
         brush(.173,6140,1.3,.067,.94,2120,.15);
         ring(.082,1630,.95,.009,1120);tick(1.24,.22,.72);
+        if(surface==='echo')for(const at of [.65,1.16]){
+          tick(at,.6,.87);brush(at+.01,3700,.452,.144,.77,890,.023);
+        }
       }else if(kind==='clock'){
         for(let i=0;i<6;i++)tick(.039*i+.002*i*i,.54-i*.04,i%2?1.54:1.09);
         ring(.228,986,1.06,.036);ring(.229,2512,.48,.012);ring(.439,784,1.12,.031);
+        if(surface==='echo'){
+          ring(.84,659,.9,.046);ring(1.49,493,.91,.034);tick(2.14,.63,.9);
+        }
       }else if(kind==='switch'){
         for(const [t,p] of [[0,1.97],[.014,2.45],[.035,1.82],[.044,2.18],[.15,1.7],[.196,2.1]])tick(t,.26,p);
         tick(.083,1.05,.87);tick(.111,.53,1.28);
         brush(.071,1720,.112,.141,.68);ring(.083,416,.094,.065,271);
         ring(.125,3511,.19,.009);
+      }else if(kind==='ratchet'){
+        tick(0,.77,.78);tick(.046,.55,1.18);
+        ring(.012,322,.193,.056,188);
+        ring(.044,1174,.624,.047);ring(.048,1762,.448,.021);
       }else if(kind==='turn'){
         for(let i=0;i<7;i++)tick(.058*i+.013*i*i,.34-.035*i,1.25);
         ring(0,973,.84,.033);ring(.009,1472,.65,.02);ring(.042,2625,.44,.008);
@@ -11730,7 +11811,7 @@ function makeDeskSounds(io){
 
 // A nib is a point on the packed pen mesh. Intersect the pointer ray with
 // the felt, then solve backwards from that point to the centre of the pen.
-function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
+function makeDeskInk(T,table,cam,io,root,{support,returnPen,dropPen,repeatTap,sound,stage,u}){
   const {sin,cos,hypot,atan2,PI}=Math;
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   const V=T.Vector3,ray=new V(),aim=new V(),offset=new V(),target=new V();
@@ -11749,13 +11830,19 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
   const gripYaw=-2.072,gripPitch=.944;
   const inverse=qPen(gripYaw,gripPitch).invert();
   const wrist=new T.Quaternion().setFromEuler(new T.Euler(.38,.915,-.669,'YXZ'));
+  const pinch=new T.Quaternion().setFromEuler(new T.Euler(-.11,PI*.5,.15,'YXZ'));
+  const writing=inverse.clone().multiply(wrist);
+  const pointOnPen=new V(-.000166,.00102,.080091);
+  const contact=new V(.032,.052,.097);
+  const palm=new V(.1352,.0204,.0371).applyQuaternion(wrist.clone().invert());
   const smooth=x=>{const v=clamp(x,0,1);return v*v*(3-2*v);};
+  const phase=(t,a,b)=>smooth((t-a)/(b-a));
   function look(still){
     // Lean over the letter once. Lock the perspective when the stroke starts.
     const time=performance.now();
     if(session){
-      if(!session.locked)lean=still?1:session.fromLean+(1-session.fromLean)*smooth((time-session.start)/380);
-    }else lean=still?0:exitFrom*(1-smooth((time-exitAt)/310));
+      if(!session.locked)lean=still?1:session.fromLean+(1-session.fromLean)*phase(time-session.start,90,650);
+    }else lean=still?0:exitFrom*(1-smooth((time-exitAt)/(retreat?.carry?540:330)));
     if(lean<=0)return;
     cam.position.lerp(eyeAt,lean);
     cam.quaternion.slerp(down,lean);
@@ -11765,32 +11852,49 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     }
     cam.updateMatrixWorld();
   }
-  function handPose(p,f,tip=nib){
+  // The thumb and index meet on opposite sides of the horizontal barrel.
+  // The contact point slides towards the nib as the wrist turns it upright.
+  const thumb=[
+    [-43,14,-51,18,14],[-51,8,-56,15,13],[-55,-1,-62,13,12],[-56,-11,-69,12,11],
+    [-55,-21,-76,11.4,10.5],[-52,-31,-83,11,10],[-46,-39,-89,10,9.4],
+    [-41,-44,-93,8.1,7.5],[-37,-47,-96,4,4]
+  ];
+  const curls=[.69,.853,.912,.962],flat=[.7,.639,.59,.53];
+  const grasp=new T.Quaternion(),turn=new T.Quaternion(),base=new V(),socket=new V();
+  const endOfPen=pointOnPen.clone().applyQuaternion(writing.clone().invert());
+  let shaped=-1;
+  function handPose(p,reach,close,roll){
     if(!hand){
       const shop=cabinetShop(T,u);
       shop.top.uniforms.paint.value[6].set(.193,.115,.083);
       hand=tailorHand(T,stage,shop,1);
-      // Thumb pad across the shaft, index resting above the nib and the
-      // barrel supported by the side of the middle finger.
-      hand.shape(.06,[.69,.853,.912,.962],.84,0,[
-        [-43,14,-51,18,14],[-51,8,-56,15,13],[-55,-1,-62,13,12],[-56,-11,-69,12,11],
-        [-55,-21,-76,11.4,10.5],[-52,-31,-83,11,10],[-46,-39,-89,10,9.4],
-        [-41,-44,-93,8.1,7.5],[-37,-47,-96,4,4]
-      ]);
     }
-    const follow=qPen(p.a,p.pitch).multiply(inverse);
-    const turn=new T.Quaternion().slerp(follow,smooth((f-.45)/.55));
-    const base=new V(.1352,.0204,.0371).applyQuaternion(turn).add(tip);
-    base.x+=.14*(1-f);base.z+=.48*(1-f);base.y+=.037*sin(PI*f);
-    const pose=turn.multiply(wrist);
+    const shape=Math.round(40*roll)+Math.round(32*close)*41;
+    if(shaped!==shape){
+      const open=1-close;
+      const thumbPath=thumb.map(([x,y,z,a,b],i)=>{
+        const k=phase(i,3,8);
+        return [x-9*open*k,y-3*(1-roll)*k+13*open*k,z+(12*(1-roll)+18*open)*k,a,b];
+      });
+      const bend=flat.map((n,i)=>n+(curls[i]-n)*roll-open*(i===0?.19:.112));
+      hand.shape(.06+.136*open,bend,.84,0,thumbPath);
+      shaped=shape;
+    }
+    turn.slerpQuaternions(pinch,writing,roll);
+    grasp.copy(qPen(p.a,p.pitch)).multiply(turn);
+    socket.copy(palm).addScaledVector(endOfPen,p.scale);
+    base.lerpVectors(contact,socket,roll).applyQuaternion(grasp).add(p.pos);
+    base.x+=(.294-p.pos.x*.58)*(1-reach);
+    base.z+=.47*(1-reach);
+    base.y+=.073*sin(PI*reach)+.025*(1-close);
     const eye=cam.position.clone();eye.x+=.17;eye.y+=.134;
-    hand.place(base,pose,{pos:eye,yaw:0,lean:0});
+    hand.place(base,grasp,{pos:eye,yaw:0,lean:0});
     const mark=(index,pt,r)=>{
       const w=hand.world(pt);u.contacts.value[7+index].set(w.x,w.z,Math.max(0,w.y-r*.6-.003),r);
     };
     mark(0,new V(0,.018,.043),.04);mark(1,new V(0,.014,-.074),.046);
     for(let i=0;i<5;i++)mark(i+2,hand.ends[i],.012);
-    u.boardShade.value=f;
+    u.boardShade.value=reach;
   }
   function sheet(){
     if(ctx)return;
@@ -11829,6 +11933,8 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     marked.value=marks.length?1:0;
     if(texture)texture.needsUpdate=true;
     undo.disabled=erase.disabled=!marks.length;
+    guide.hidden=!!marks.length;
+    undo.hidden=erase.hidden=!marks.length;
     io.awake();
   }
   function repaint(){
@@ -11905,6 +12011,7 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
       return;
     }
     s.locked=true;
+    s.pickup=null;
     const px=(aim.x+.72)*scale,py=(aim.z+.26)*scale;
     if(previous&&hypot(px-previous[0],py-previous[1])<.85)return;
     // A change of direction exposes the broad edge of the fountain nib.
@@ -11922,11 +12029,36 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     const s=session;
     if(!s||e.isPrimary===false||s.id!==null&&e.pointerId!==s.id)return;
     if(s.id===null&&e.target!==pad)return;
+    if(s.origin&&hypot(e.clientX-s.origin.x,e.clientY-s.origin.y)<5)return;
+    if(s.origin&&s.id===null)s.followAt=performance.now();
+    s.origin=null;
+    if(s.press){
+      if(hypot(e.clientX-s.press.clientX,e.clientY-s.press.clientY)<4)return;
+      point(s.press,true);
+      s.press=null;
+    }
     if(s.id!==null)for(const q of e.getCoalescedEvents?.()||[])point(q,true);
     point(e,s.id!==null);io.awake();
   }
   function end(e,cancel=false){
     if(!session||session.id!==e.pointerId)return;
+    const s=session,press=s.press;
+    s.press=null;
+    if(!cancel&&press&&hypot(e.clientX-press.clientX,e.clientY-press.clientY)<4){
+      // A second quick tap on the barrel interrupts the reach. Subsequent
+      // taps can still shake the clip loose without landing random dots.
+      const origin=s.pickup;
+      if(origin&&e.timeStamp-origin.timeStamp<=300&&hypot(e.clientX-origin.x,e.clientY-origin.y)<32){
+        const p=s.pen;
+        finish(false,'repeat');
+        repeatTap(p,origin,e);return;
+      }
+      point(e,false);
+      const onBook=Math.abs(support(aim.x,aim.z)-.0396)<.001;
+      if(!onBook)step(0,true);
+      finish(true,onBook?'return':'drop');return;
+    }
+    if(!cancel&&press)point(press,true);
     if(!cancel&&stroke)point(e,true);
     session.id=null;
     if(cancel&&stroke)back();
@@ -11939,9 +12071,11 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
   const pad=element('div','ink-pad',root);
   pad.tabIndex=0;pad.hidden=true;
   pad.setAttribute('role','application');
-  pad.setAttribute('aria-label','Writing on felt. Move with arrows. Space lifts or lowers the nib. Escape puts the pen down.');
+  pad.setAttribute('aria-label','Drag to write. Click to drop. Arrows move the pen. Space lifts or lowers the nib. Enter drops it. Escape returns it.');
   const tools=element('div','ink-tools',root);
   tools.hidden=true;tools.setAttribute('role','group');tools.setAttribute('aria-label','Ink');
+  const guide=element('span','ink-guide',tools);
+  guide.textContent='Drag to write · Click to drop';
   function control(id,label,action){
     const b=element('button','ink-'+id,tools);
     b.type='button';b.textContent=label;
@@ -11949,23 +12083,26 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     return b;
   }
   const undo=control('undo','Undo',back),erase=control('clear','Clear ink',clear);
-  const done=control('done','Put down',()=>finish(true));
-  done.title='Put down (Esc)';
+  const done=control('done','Put back',()=>finish(true));
+  done.title='Return to notebook (Esc)';
   pad.addEventListener('pointerdown',e=>{
     if(!session||e.button!==0||!e.isPrimary||session.id!==null)return;
     e.preventDefault();pad.focus({preventScroll:true});pad.setPointerCapture(e.pointerId);
-    lift();session.id=e.pointerId;point(e,true);io.awake();
+    lift();session.id=e.pointerId;session.press=e;session.origin=null;session.followAt=null;
+    point(e,false);io.awake();
   });
   pad.addEventListener('lostpointercapture',e=>end(e,true));
   pad.addEventListener('contextmenu',e=>{e.preventDefault();finish(true);});
   function take(p,g,button){
     retreat=null;
     const from=p.pos.clone();
-    const start=performance.now();
-    const x=g?.x??io.canvas.clientWidth*.5,y=g?.y??io.canvas.clientHeight*.8;
+    const start=g?.start??performance.now();
+    const x=io.canvas.clientWidth*.39,y=io.canvas.clientHeight*.62;
     const main=document.querySelector?.('main');
     session={pen:p,from,x,y,at:start,start,angle:p.a,pitch:p.pitch,fromLean:lean,
-      id:g?.id??null,button,down:false,steer:0,force:0,main,inert:main?.inert};
+      id:g?.id??null,button,down:false,steer:0,force:0,main,inert:main?.inert,
+      origin:g&&{x:g.x,y:g.y},pickup:g?.pickup,contact:false};
+    guide.textContent=g?.touch?'Drag to write · Tap to drop':'Drag to write · Click to drop';
     p.tapUntil=0;p.awake=false;p.grabbed=true;p.v.set(0,0,0);
     p.released=p.recall=null;p.tilt=p.spin=0;
     if(main)main.inert=true;
@@ -11974,25 +12111,29 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     document.body.classList.add('writing-pen');
     document.body.classList.add('dragging-pen');
     pad.focus?.({preventScroll:true});
-    cast(x,y);sound('slide',.73,p.pos.x);update();
+    cast(x,y);update();
   }
-  function finish(restoreFocus=false){
+  function finish(restoreFocus=false,action='return'){
     if(!restoreFocus){
+      if(retreat)u.boardShade.value=0;
       exitFrom=lean=0;retreat=null;hand?.hide();
     }
     if(!session)return;
     if(u.boardShade)u.boardShade.value=0;
     exitAt=performance.now();exitFrom=lean;
     const {pen:p,button,id,main,inert}=session;
-    if(hand&&restoreFocus&&!io.reduced()&&nib.y>=0)retreat={a:p.a,pitch:p.pitch,tip:nib.clone()};
-    else hand?.hide();
+    if(hand&&restoreFocus&&!io.reduced()&&nib.y>=0){
+      retreat={pen:p,carry:action==='return'&&session.roll>0,roll:session.roll||0,
+        pose:{a:p.a,pitch:p.pitch,scale:p.scale,pos:p.pos.clone()}};
+    }else hand?.hide();
     lift();session=null;
     if(id!==null)for(const el of [button,pad])if(el.hasPointerCapture?.(id))el.releasePointerCapture(id);
     pad.hidden=tools.hidden=true;
     if(main)main.inert=inert;
     document.body.classList.remove('writing-pen','dragging-pen');
     nib.set(0,-1,0);p.grabbed=false;
-    returnPen(p);
+    if(action==='drop')dropPen(p);
+    else if(action==='return')returnPen(p);
     if(restoreFocus)button.focus?.({preventScroll:true});
     io.awake();
   }
@@ -12007,6 +12148,7 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     }
     e.preventDefault();
     if(e.key==='Escape'){finish(true);return true;}
+    if(e.key==='Enter'&&!e.repeat){finish(true,'drop');return true;}
     if(e.key===' '&&!e.repeat){
       if(session.down)lift();
       else point({clientX:session.x,clientY:session.y,timeStamp:e.timeStamp},true);
@@ -12023,22 +12165,32 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
   function step(dt,still){
     if(!session){
       if(retreat){
-        const f=still?0:1-smooth((performance.now()-exitAt)/240);
-        if(f>0)handPose(retreat,f,retreat.tip);
+        const {pen,pose,carry,roll}=retreat;
+        const elapsed=(performance.now()-exitAt)*.001;
+        const age=elapsed-(carry?.48:0);
+        const f=still?0:1-phase(age,.016,.3);
+        if(f>0)handPose(carry?pen:pose,f,1-phase(age,-.023,.096),roll*(carry?1-phase(elapsed,.06,.439):1));
         else{hand.hide();retreat=null;u.boardShade.value=0;}
       }
       return;
     }
     const s=session,p=s.pen;
     const age=(performance.now()-s.start)*.001;
-    const q=still||s.down?1:clamp(age/.36,0,1);
-    const f=q*q*(3-2*q),follow=still?1:1-Math.exp(-dt*19);
+    const instant=still||s.down||s.locked;
+    const q=instant?1:clamp((age-.287)/.404,0,1);
+    const f=smooth(q),follow=still?1:1-Math.exp(-dt*19);
     const yaw=gripYaw+s.steer*.49,tilt=.99-.025*s.force;
-    if(!s.down)cast(s.x,s.y);
+    if(!s.down){
+      const k=still||!s.followAt?1:smooth((performance.now()-s.followAt)/132);
+      cast(s.x*k+io.canvas.clientWidth*.39*(1-k),s.y*k+io.canvas.clientHeight*.62*(1-k));
+    }
+    if(!s.contact&&(instant||age>=.251)){
+      s.contact=true;sound('slide',.73,p.pos.x);
+    }
     if(f<1){
       // Sweep the cap up over the wrist, keeping the centre clear of the book.
-      p.a=s.angle+atan2(sin(yaw-s.angle),cos(yaw-s.angle))*f+.92*sin(q*PI);
-      p.pitch=s.pitch+(tilt-s.pitch)*f+.32*sin(q*PI);
+      p.a=s.angle+atan2(sin(yaw-s.angle),cos(yaw-s.angle))*f+.26*sin(q*PI);
+      p.pitch=s.pitch+(tilt-s.pitch)*f+.18*sin(q*PI);
     }else{
       p.a+=atan2(sin(yaw-p.a),cos(yaw-p.a))*follow;
       p.pitch+=(tilt-p.pitch)*follow;
@@ -12046,15 +12198,107 @@ function makeDeskInk(T,table,cam,io,root,{support,returnPen,sound,stage,u}){
     }
     s.force*=1-follow*.48;s.steer*=1-follow*.37;
     // Calibrated point of the actual nib after removing the model's rest yaw.
-    offset.set(-.000166,.00102,.080091).multiplyScalar(p.scale)
+    offset.copy(pointOnPen).multiplyScalar(p.scale)
       .applyEuler(new T.Euler(p.pitch,p.a,0,'YXZ'));
     target.copy(aim);target.y+=s.down?0:.012;
     p.pos.lerpVectors(s.from,target.sub(offset),f);
-    p.pos.y+=.083*sin(q*PI);
+    p.pos.y+=.084*sin(q*PI);
     nib.copy(p.pos).add(offset);
-    handPose(p,f);
+    s.roll=phase(q,.08,.92);
+    handPose(p,instant?1:phase(age,0,.265),instant?1:phase(age,.157,.31),s.roll);
   }
-  return {take,move,end,finish,key,step,look,clear,spill,get active(){return !!session;}};
+  let reaching=false;
+  function reach(g,still){
+    const age=(performance.now()-g.start)*.001;
+    if(still||age<.048||g.repeating)return;
+    retreat=null;reaching=true;
+    handPose(g.pen,phase(age,0,.265),phase(age,.157,.31),0);
+  }
+  function stopReach(){
+    if(!reaching)return;
+    hand.hide();u.boardShade.value=0;reaching=false;
+  }
+  return {take,move,end,finish,key,step,look,clear,spill,reach,stopReach,get active(){return !!session;}};
+}
+
+// Three concentric sleeves retract into the original ruby plinth. The
+// bearing and the engraved hinge of the heart ride the uppermost lip.
+function makeHeartStand(T,stage,shared,sound){
+  const shop=cabinetShop(T,shared),origin=[0,0,0],up=[0,1,0];
+  const {sin,cos,PI}=Math,step=.042;
+  const root=new T.Group();
+  root.name='Ruby pedestal';root.position.set(.589,.056,-.071);
+  stage.add(root);
+  const sleeves=[.088,.079,.071].map((radius,i)=>{
+    const {lathe,rod,build}=shop.builder();
+    const r=radius;
+    // Recessed enamel, turned lips, a knurled lower edge and brass settings.
+    lathe(origin,up,[[-.045,r-.006,.42],[-.042,r,.75],[-.038,r],[-.01,r],
+      [-.006,r-.002],[-.003,r-.005]],2,56);
+    lathe(origin,up,[[-.045,r-.004,.55],[-.044,r+.001],[-.041,r+.001],[-.039,r]],0,56);
+    lathe(origin,up,[[-.011,r-.001],[-.009,r+.003],[-.007,r+.004],[-.006,r+.004],
+      [-.005,r+.001],[-.003,r+.001],[0,r-.001,.66],[0,.001,.56]],0,64);
+    for(const y of [-.037,-.014]){
+      lathe(origin,up,[[y-.001,r],[y,r+.0009],[y+.001,r]],5,56);
+    }
+    for(let j=0;j<18;j++){
+      const a=j*PI/9-.5,n=[sin(a),0,cos(a)];
+      const pt=(angle,y,offset=.0006)=>[(r+offset)*sin(angle),y,(r+offset)*cos(angle)];
+      if(j%3===0){
+        lathe(pt(a,-.025),n,[[-.001,.008],[.001,.0085],[.002,.007],[.002,.005]],5,16);
+        lathe(pt(a,-.025),n,[[.001,.0059],[.003,.0054],[.005,.003],[.005,.0001]],10,8);
+      }else{
+        for(const sign of [-1,1])rod(pt(a+sign*.071,-.03),pt(a,-.021),.00145,5,7);
+      }
+    }
+    const drum=build(root,'Ruby stage '+(i+1));
+    drum.visible=false;
+    return drum;
+  });
+  const tray=shop.builder();
+  tray.lathe(origin,up,[[-.006,.072],[-.005,.093],[-.004,.1],[-.001,.1],[0,.097],[0,.001,.48]],2,72);
+  tray.lathe(origin,up,[[-.004,.099],[-.003,.101],[-.002,.101],[0,.098]],0,72);
+  tray.lathe(origin,up,[[0,.078],[.0008,.078],[.0008,.076],[0,.076]],1,72);
+  const cap=tray.build(root,'Ruby bearing plate');
+  let spins,height,start,goal,from,travel,locked,lastChime;
+  function reset(){
+    spins=height=goal=from=locked=0;
+    start=lastChime=-10;travel=1;
+    root.visible=false;
+    for(const sleeve of sleeves)sleeve.visible=false;
+  }
+  reset();
+  function turn(now){
+    if(++spins%3)return;
+    from=height;goal=(goal+1)%4;start=now+.13;
+    travel=(goal? .68:.38)*Math.max(1,Math.abs(goal-from));
+  }
+  function advance(now,still){
+    const k=Math.min(1,Math.max(0,(now-start)/travel));
+    const x=still?1:k*k*(3-2*k);
+    const level=from+(goal-from)*x;
+    const next=goal>from?Math.floor(level+.025):Math.ceil(level-.025);
+    if(locked!==next){
+      locked=next;
+      if(!still){
+        lastChime=now;
+        sound(goal?'ratchet':'thud',goal?.86:.55,.585);
+      }
+    }
+    const age=now-lastChime;
+    const settle=still||age>.34?0:.079*sin(29*age)*Math.exp(-age*11);
+    height=Math.max(0,level+settle);
+    root.visible=height>.001;
+    cap.position.y=step*height+.00085;
+    for(let i=0;i<sleeves.length;i++){
+      const drum=sleeves[i];
+      drum.visible=height>i+.001;
+      drum.position.y=step*(i===2?height:Math.min(i+1,height));
+      drum.rotation.y=(i===1?-1:1)*PI/3*Math.max(0,Math.min(1,height-i));
+    }
+    return step*height;
+  }
+  return {reset,turn,advance};
 }
 
 // WebGL picking proxies use the same camera as the geometry and are also
@@ -12147,10 +12391,13 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       .multiply(new M().makeTranslation(-at.x,-at.y,-at.z));
   }
   const wheel=parts.Heart,gem=wheel.material.uniforms;
+  const pedestal=makeHeartStand(T,stage,u,sound);
+  let rise=0;
   const filmFrames=turns.map((tex,i)=>calibration.clone().multiply(pivot(new M(),anchor,tau*i/turns.length)));
   wheel.matrixAutoUpdate=false;
   let angle=0,rollStart=0,rollEnd=0,rollTime=-5,rollDuration=1.7,rollSpeed=0;
   function spin(vel=0){
+    pedestal.turn(now);
     sound('turn');
     if(io.reduced()){angle+=tau/8;rollTime=-5;return;}
     const sign=vel<0?-1:1;
@@ -12159,7 +12406,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     rollEnd=full*tau;
     rollTime=now;rollDuration=clamp(1.32+abs(rollEnd-angle)*.092,1.47,2.54);
   }
-  function spinFrame(){
+  function spinFrame(still){
     if(grab?.key!=='heart'){
       const f=clamp((now-rollTime)/rollDuration,0,1);
       if(f<1){
@@ -12172,6 +12419,9 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       }
     }
     pivot(wheel.matrix,anchor,angle);
+    rise=pedestal.advance(now,still);
+    wheel.matrix.elements[13]+=rise;
+    if(io.rubyLight)io.rubyLight.position.y=.16+rise;
     wheel.matrixWorldNeedsUpdate=true;
     const slot=((angle/tau)%1+1)%1*turns.length;
     const a=Math.floor(slot)%turns.length,b=(a+1)%turns.length;
@@ -12181,17 +12431,29 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     gem.whirl.value=clamp(abs(rollSpeed)*.099,0,1);
   }
   let on=true,pulled=-6,chainTime=4.75,chainAmount=.0,shuffling=-6,pages=0,nextLift=7.6,topAt=-4;
+  let spreads=0,lights=0,knocks=0,fanAt=-10,fanSound=0;
+  const fan={value:0},filter={value:0};
+  const riffleTimes=[.072,.12,.17,.217,.251,.302,.678,.753,.808,.89,.975];
+  parts.Deck.material.uniforms.displayFan=parts.Table.material.uniforms.displayFan=fan;
+  parts.Lamp.material.uniforms.coolGlass=parts.Table.material.uniforms.coolGlass=filter;
   const chain=parts.Chain;
   chain.matrixAutoUpdate=false;
   function lampSwitch(){
     on=!on;pulled=now;chainTime=now;chainAmount=.16;
+    if(on)lights++;
     switches[room]=on;
     spots.lamp.setAttribute('aria-pressed',String(on));
     sound('switch');
   }
   function shuffle(){
-    if(io.reduced()){u.ruffle.value=u.ruffle.value>.3?0:.84;sound('paper');return;}
-    if(now-shuffling<1.91)return;
+    if(++spreads%3===0){
+      fanAt=Math.max(now,shuffling+1.84);fanSound=0;
+      sound('paper',.66);
+      if(io.reduced()){fan.value=.5;u.ruffle.value=0;}
+      return;
+    }
+    if(io.reduced()){fan.value=0;u.ruffle.value=u.ruffle.value>.3?0:.84;sound('paper');return;}
+    if(now-shuffling<1.91||now-fanAt<2.56)return;
     shuffling=now;pages=0;sound('paper');
   }
   const climates=['Clear','Rain','Storm','Snow'];
@@ -12216,6 +12478,12 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     const lag=now-pulled;
     const power=still?(on?1:0):lag<.084?(on?0:1):on?1-Math.exp(-(lag-.084)*34):Math.exp(-(lag-.084)*14);
     u.lamp.value=power;
+    const cool=lights>0&&lights%2===0;
+    const hue=filter.value=still?Number(cool):filter.value+(Number(cool)-filter.value)*(1-exp(-dt*11));
+    if(io.beam){
+      if(room===1)io.beam.set(.23+.77*hue,1.-.5*hue,.63-.46*hue);
+      else io.beam.set(1-.73*hue,.386+.32*hue,.097+.903*hue);
+    }
     if(now-chainTime>5.2){chainTime=now+6+Math.random()*18;chainAmount=.054+wind*.06;}
     const age=Math.max(0,now-chainTime);
     const swing=still?0:sin(age*9.4)*exp(-1.32*age)*chainAmount+.014*wind*sin(now*4);
@@ -12224,6 +12492,14 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       .multiply(new M().makeRotationZ(swing)).multiply(new M().makeTranslation(.539,-.237,.117));
     chain.matrixWorldNeedsUpdate=true;
     if(still){u.shuffle.value=0;return;}
+    const spread=(now-fanAt)/2.56;
+    fan.value=spread>=1?0:Math.max(0,spread);
+    if(fan.value>0){
+      while(fanSound<riffleTimes.length&&spread>riffleTimes[fanSound]){
+        sound(fanSound===10?'deck':'paper',fanSound===10?.77:.44,.32-.019*fanSound);
+        fanSound++;
+      }
+    }
     const q=clamp((now-shuffling)/1.9,0,1);
     u.shuffle.value=q>=1?0:q;
     if(q<1){
@@ -12254,7 +12530,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       released:null};
   });
   const wear=typeof makeDeskWear==='function'?makeDeskWear(T,stage,parts,u,{pens,sound}):null;
-  const ink=makeDeskInk(T,parts.Table,cam,io,root,{support,returnPen,sound,stage,u});
+  const ink=makeDeskInk(T,parts.Table,cam,io,root,{support,returnPen,dropPen,repeatTap,sound,stage,u});
   let coolTimer;
   function tap(key,e){
     const broken=wear?.hit(key,now,e.timeStamp);
@@ -12263,6 +12539,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       clearTimeout(coolTimer);coolTimer=setTimeout(()=>io.awake(),570);
     }
     if(broken&&key==='lamp')chainAmount=.48;
+    if(broken&&key==='deck'){fanAt=-10;fan.value=0;}
     return broken;
   }
   const point=new V();
@@ -12364,6 +12641,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       p.a=p.recall.a+(p.recall.target-p.recall.a)*e;
       p.pitch=p.recall.pitch*(1-e);
       if(q===1){
+        pos.copy(p.home);
         penContact(p,.43,.0396);
         p.recall=p.released=null;p.awake=false;v.set(0,0,0);p.a=p.heading;p.pitch=p.spin=p.tilt=0;
       }
@@ -12442,6 +12720,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     p.tilt=small?.19:.53;p.spin=small?.68:sign*.37;
   }
   function penTap(p,e){
+    p.rattleAt=e.timeStamp;
     p.tapUntil=performance.now()+315;
     hop(p);
     if(!tap(p.key,e))return;
@@ -12451,6 +12730,18 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     const red=p.key==='red';
     p.v.set((p.pos.x>0?-1:1)*(red?.49:.21),red?1.44:.76,red?-.18:-.075);
     p.spin=red?-12:3.4;p.tilt=red?1.51:-1.22;
+  }
+  function repeatTap(p,origin,e){
+    // Only the second tap confirms that this was a burst, not a pickup.
+    p.pos.copy(origin.from);p.a=origin.angle;p.pitch=origin.pitch;
+    tap(p.key,origin);
+    penTap(p,e);
+  }
+  function dropPen(p){
+    p.awake=p.audible=true;p.recall=null;p.released=io.vista()?null:now;
+    p.v.set(-.046,-.116,.016);p.tilt=-4.7;p.spin=p.key==='red'?1.56:.81;
+    withinBoard(p);
+    if(io.reduced())penContact(p,.58);
   }
   function nudge(){
     const p=pens[1];
@@ -12477,8 +12768,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
   function penFrame(dt,still) {
     const bottomRay=point.set(0,-.945,.5).unproject(cam).sub(cam.position);
     frontZ=cam.position.z+bottomRay.z*(.011-cam.position.y)/bottomRay.y;
-    ink.step(dt,still);
-    if(still&&grab?.pen){
+    if(still&&grab?.pen&&grab.moved){
       grab.pen.pos.copy(grab.to);grab.pen.v.set(0,0,0);
     }
     if(!still && pens.some(p=>p.awake)){
@@ -12488,6 +12778,8 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
         collide();
       }
     }
+    ink.step(dt,still);
+    if(grab?.pen&&!grab.moved)ink.reach(grab,still);
     for(const [i,p] of pens.entries()){
       const {pos,a,obj,scale}=p;
       if(still&&p.awake&&!p.grabbed){
@@ -12515,13 +12807,14 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
   }
   const visitor=makeVisitor(T,stage,u,nudge);
 
-  // A still grip turns the nib down. Fast travelling gestures keep their
-  // momentum and can be released at any point without leaving a line.
+  // A click and a long press lead into the same grip. Leave a fast drag
+  // free for a throw before the fingers close.
   function armNib(g){
     clearTimeout(g.timer);
     g.timer=setTimeout(()=>{
       if(grab!==g||!io.live()||document.hidden)return;
-      grab=null;hint.hidden=true;
+      grab=null;hint.hidden=true;ink.stopReach();
+      if(g.moved)g.start=performance.now()-240;
       ink.take(g.pen,g,g.el);
     },290);
   }
@@ -12530,8 +12823,10 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     const pen=pens.find(item=>item.key===key);
     const b=key==='pan'?e.target:e.currentTarget;
     grab={key,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,pan0:pan,
-      pen,el:b,id:e.pointerId,at:e.timeStamp,prev:e.timeStamp,moved:false,spin:0};
+      pen,el:b,id:e.pointerId,at:e.timeStamp,prev:e.timeStamp,moved:false,spin:0,touch:e.pointerType==='touch'};
     if(pen){
+      grab.start=performance.now();
+      grab.repeating=e.timeStamp-pen.rattleAt<=300;
       pen.tapUntil=Infinity;
       grab.from=pen.pos.clone();
       sound('pickup',.83,pen.pos.x);
@@ -12540,7 +12835,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       grab.z=pen.pos.z;grab.angle=pen.a;
       grab.to=pen.pos.clone();grab.lift=clamp(.121-pen.pos.y,0,.087);grab.to.y+=grab.lift;
       grab.trail=[];sample(grab,e);
-      pen.grabbed=pen.awake=pen.audible=true;pen.recall=pen.released=null;
+      pen.grabbed=pen.audible=true;pen.awake=false;pen.recall=pen.released=null;
       pen.spin=pen.tilt=0;
       pen.v.set(0,0,0);
       document.body.classList.add('holding');
@@ -12562,6 +12857,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     g.x=e.clientX;g.y=e.clientY;
     if(g.moved){
       if(g.pen){
+        ink.stopReach();g.pen.awake=true;
         g.pen.tapUntil=0;
         if(hypot(dx,dy)>.64*Math.max(4,e.timeStamp-g.prev))armNib(g);
         if(e.getCoalescedEvents)for(const sampleEvent of e.getCoalescedEvents())sample(g,sampleEvent);
@@ -12586,6 +12882,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     if(g.el.hasPointerCapture?.(g.id))g.el.releasePointerCapture(g.id);
     document.body.classList.remove('holding');
     if(g.pen){
+      ink.stopReach();
       const p=g.pen;
       p.tapUntil=0;
       p.grabbed=false;p.awake=true;
@@ -12595,9 +12892,13 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
         p.v.set(0,0,0);p.spin=p.tilt=0;
         if(covered(p))returnPen(p);
       }else{
-        if(!g.moved&&e.timeStamp-g.at<290){
-          // Taps load the clip against the supporting surface. They must
-          // never add the pickup height again on every press.
+        if(!g.moved){
+          if(!g.repeating||e.timeStamp-p.rattleAt>300){
+            hint.hidden=true;
+            const pickup={x:g.x,y:g.y,from:g.from,angle:p.a,pitch:p.pitch,timeStamp:e.timeStamp};
+            ink.take(p,{...g,id:null,pickup},g.el);
+            return;
+          }
           p.pos.copy(g.from);p.pos.y=support(p.pos.x,p.pos.z)+p.rad;
           penTap(p,e);
         }
@@ -12627,20 +12928,22 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
   }
   spot('sky','Clear. Change weather','window',()=>{if(performance.now()>ignoreSky)changeWeather(true);});
   spot('dial','Release steam','dial',()=>{
-    sound(room===0?'steam':'clock');
-    io.dial(io.reduced());
+    const extra=io.dial(io.reduced());
+    sound(room===0?'steam':'clock',1,.66,extra?'echo':'');
   }).hidden=true;
   spot('lamp','Desk lamp','lamp',lampSwitch).setAttribute('aria-pressed','true');
   spot('heart','Spin the ruby heart','ruby',e=>{if(e.detail===0){spin();tap('heart',e);}});
   attach('heart');
   spot('deck','Shuffle the deck','deck',shuffle);
   spot('notebook','Call the mouse and return loose pens','note',()=>{
-    sound('book');pens.forEach(returnPen);visitor.call(io.reduced());
+    sound('book');pens.forEach(returnPen);visitor.call(io.reduced(),++knocks%3===0);
   });
   for(const [i,p] of pens.entries()){
     const key=p.key;
-    const b=spot(key,(i?'Red':'Blue')+' pen · Hold to write, flick to throw','pen',e=>{
-      if(e.detail===0){sound('pickup',.83,p.pos.x);penTap(p,e);if(!io.vista())p.released=now;}
+    const b=spot(key,(i?'Red':'Blue')+' pen · Click to pick up, flick to throw','pen',e=>{
+      if(e.detail===0){
+        sound('pickup',.83,p.pos.x);hint.hidden=true;ink.take(p,null,e.currentTarget);
+      }
     });
     b.setAttribute('aria-keyshortcuts','W');
     b.title+=' (W to write)';
@@ -12665,6 +12968,8 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     room=index;
     pulled=shuffling=topAt=dealAt=-6;
     angle=rollSpeed=0;rollTime=-5;chainAmount=0;
+    pedestal.reset();rise=0;
+    spreads=lights=knocks=fan.value=filter.value=0;fanAt=-10;
     on=switches[index];u.lamp.value=on?1:0;
     spots.lamp.setAttribute('aria-pressed',String(on));
     u.shuffle.value=u.ruffle.value=0;
@@ -12673,7 +12978,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     spots.dial.hidden=index===2;
     visitor.reset(now);
     for(const p of pens){
-      p.tapUntil=0;
+      p.tapUntil=0;p.rattleAt=-Infinity;
       p.awake=p.grabbed=false;p.recall=p.released=null;p.spin=p.tilt=p.pitch=0;p.a=p.heading;
       p.v.set(0,0,0);p.pos.copy(p.home);
     }
@@ -12703,7 +13008,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
     put('sky',screenW*.5,skyHeight*.5,screenW,skyHeight);
     if(room!==2)rect('dial',pixel(.79,.655,-.679),pixel(1.05,.395,-.679),4);
     rect('lamp',pixel(-.737,.476,-.126),pixel(-.454,-.015,-.043),6);
-    rect('heart',pixel(.484,.264,-.085),pixel(.685,-.006,-.008),6);
+    rect('heart',pixel(.484,.264+rise,-.085),pixel(.685,-.006,-.008),6);
     const top=pixel(.369,.045,.184),lower=pixel(.454,-.01,.337);
     rect('deck',top,lower,21);
     const left=pixel(-.61,.042,.156),right=pixel(-.323,-.015,.301);
@@ -12716,8 +13021,8 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       put(p.key,(a.x+b.x)*.5,(a.y+b.y)*.5,hypot(a.x-b.x,a.y-b.y)+24,clamp(screenW*.021,26,44),atan2(b.y-a.y,b.x-a.x));
     }
     if(visitor.visible){
-      const at=visitor.at,p=pixel(at.x,.031,at.z);
-      put('mouse',p.x,p.y,Math.max(90,screenW*.105),Math.max(53,screenW*.061));
+      const at=visitor.at,p=pixel(at.x,.031+.026*visitor.rise,at.z);
+      put('mouse',p.x,p.y,Math.max(90,screenW*.105),Math.max(53,screenW*.061)*(1+visitor.rise));
     }else spots.mouse.hidden=true;
   }
   function step(t,still){
@@ -12733,7 +13038,7 @@ function makeDesk(T,stage,cam,parts,u,turns,calibration,io){
       value.value+=((target===key?1:0)-value.value)*len;
     }
     atmosphere(dt,still,idle);
-    spinFrame();
+    spinFrame(still);
     visitor.step(t,dt,still,idle);
     document.body.classList.toggle('mouse-crossing',!still&&visitor.visible&&abs(visitor.at.x)<.19);
     penFrame(dt,still);
@@ -12771,15 +13076,16 @@ function makeInstrument(T,stage,u){
     return needle;
   }
   const h=hand(.078,.009,.669,false),m=hand(.106,.006,.665,false),s=hand(.115,.004,.662,true);
-  let start=-20,shift=0,now=0;
+  let start=-20,shift=0,now=0,uses=0,extra=false;
   function reset(){
-    start=-20;
+    start=-20;uses=0;extra=false;
     shift=0;
     u.releaseSteam.value=0;
   }
   function tap(still){
-    start=now;
+    start=now;extra=++uses%3===0;
     if(still)shift=1-shift;
+    return extra&&!still;
   }
   function step(t,still){
     now=t;
@@ -12791,18 +13097,23 @@ function makeInstrument(T,stage,u){
     if(i===1){
       const d=new Date();
       const minutes=d.getMinutes()+d.getSeconds()/60;
-      const wind=still?shift*.25:Math.pow(Math.max(0,1-time/1.3),3.3);
+      // Every third wind releases the escapement backwards for two turns.
+      const reverse=1-Math.min(1,time/2.18);
+      const wind=still?shift*.25:extra?-2*reverse*reverse*(3-2*reverse):
+        Math.pow(Math.max(0,1-time/1.3),3.3);
       h.rotation.z=-tau*((d.getHours()%12+minutes/60)/12-wind);
       m.rotation.z=-tau*(minutes/60-2*wind);
       const recoil=still?0:u.dialKick?.value||0;
       m.rotation.z+=recoil*.38;
       s.rotation.z=-tau*(d.getSeconds()/60-3*wind)-1.86*recoil;
     } else {
-      const valve=still?shift:Math.min(1,Math.max(0,time*9))*Math.exp(-time*.91);
+      const vent=t=>Math.min(1,Math.max(0,t*9))*Math.exp(-Math.max(0,t)*.91);
+      const echo=extra&&!still?.83*vent((time-.65)*2.78)+.61*vent((time-1.16)*3.52):0;
+      const valve=still?shift:vent(time*(extra?2.45:1))+echo;
       const flutter=still?0:.11*Math.sin(t*2.1)+.038*Math.sin(t*8.6);
       const recoil=still?0:u.dialKick?.value||0;
       s.rotation.z=.63-flutter-valve*2.88+1.37*recoil;
-      u.releaseSteam.value=valve+.38*Math.abs(recoil);
+      u.releaseSteam.value=valve+echo*.75+.38*Math.abs(recoil);
     }
   }
   return {reset,step,tap};
@@ -15577,7 +15888,7 @@ async function makeClub(T, assets, clock, io) {
     m.position.set(x,y,z);stage.add(m);return m;
   }
   const pool=light(-.49,.346,.057,.63,[1,.386,.097],0);
-  light(.54,.16,.025,.442,[1.,.102,.044],1);
+  const rubyLight=light(.54,.16,.025,.442,[1.,.102,.044],1);
   // Sparse motes inside the lamp beam with real camera depth and soft falloff.
   const pts=new T.BufferGeometry(),spots=[];
   for(let k=0;k<72;k++) spots.push((k*.832111)%1,(k*.72139)%1,(k*.4897)%1);
@@ -15599,7 +15910,7 @@ async function makeClub(T, assets, clock, io) {
   }));
   motes.frustumCulled=false;stage.add(motes);
 
-  const desk=makeDesk(T,stage,view,objects,common,turns,calibration,{...io,dial:instrument.tap});
+  const desk=makeDesk(T,stage,view,objects,common,turns,calibration,{...io,dial:instrument.tap,rubyLight,beam:pool.material.uniforms.hue.value});
   const player=await makeCardPlayer(T,common,io,foil);
   let gallery=null,inHall=false;
   const hidden=new Map();
