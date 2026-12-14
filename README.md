@@ -1,56 +1,33 @@
 # Spire of Verbs
 
-A *Slay the Spire* & *Yu-Gi-Oh!*–inspired reverse-prompting deduction card game and 3-page visual guide showing why **"polish"** fails with AI — and what works instead.
+A *Slay the Spire* & *Yu-Gi-Oh!*–inspired reverse-prompting deduction card game set inside the interactive 3D **Midnight Club**, paired with a live **Supabase Hall of Trophies** leaderboard and visual prompt guides.
 
-* **Play Live:** https://mikeishiring.github.io/spire-of-verbs/
+* **Play Live (3D Midnight Club + Live Leaderboard):** https://mikeishiring.github.io/spire-of-verbs/
 * **Jump straight to Level 2 (`Verb × Target` Fusion):** https://mikeishiring.github.io/spire-of-verbs/?mode=level2
+* **Researcher & Lauren (`@poteto`) Deck Edition:** https://mikeishiring.github.io/spire-of-verbs/researcher.html
+* **52-Word AI Prompt Dictionary:** https://mikeishiring.github.io/spire-of-verbs/dictionary.html
 * **3-Page Visual House Guide:** https://mikeishiring.github.io/spire-of-verbs/guide.html
 
 ---
 
-## Why This Exists
+## Highlights
 
-Asking an AI to **"polish"** something is vague — models often over-decorate, add glossy marketing buzzwords, or change the identity of what you made. Narrower verbs (**Clean up**, **Tighten**, **Sharpen**, **Streamline**, **Harden**) — paired with an explicit **Target** and a **Guardrail** — steer AI with precision.
+- **3D Midnight Club World**: Three interactive Spire floors (Basement + Boiler Room, Ground Floor, Top Floor Club), working elevator rides, tactile 3D dealt cards with physical wear, interactive desk instruments, and synthesized Web Audio foley.
+- **Live Supabase Hall of Trophies (`L` or Leaderboard button)**:
+  - **Three-Trophy Podium** (`2nd — 1st Center — 3rd`) crowning the Top 3 climbers with their uploaded PFP / Twitter avatar.
+  - **Ranked PFP Roster** with thumbnails, accuracy stats, run counts, and clickable `#SEED` challenge buttons.
+  - **Image & `@X` PFP Uploads**: Upload, drag-and-drop, or paste (`Ctrl+V`) an image (auto-cropped & compressed to WebP in Supabase Storage `spire-avatars`) or enter an `@X` handle.
+  - **Returning-Player Persistence**: Remembers your identity, PFP, and personal best across page refreshes via `localStorage` + cookie + Supabase sync.
 
-Instead of reading a blog post about it, you deduce the prompt **in reverse** from real Before → After transformations.
-
----
-
-## How to Play
-
-### Level 1 — Single Verb (Floor I)
-* See a **Before → After** transformation (everyday sentences and visual house sketches).
-* Play one of your 6 fanned 3D holographic **Verb Cards** (`Polish`, `Clean up`, `Tighten`, `Sharpen`, `Streamline`, `Harden`).
-* **One-way process of elimination:** Each card can only be played once per floor, and answers stay hidden until the 6th card triggers the end-of-floor 3D flip reveal.
-
-### Level 2 — `Verb × Target` Fusion (Floors II & III)
-* Play **two cards** per encounter: first a gold-rimmed **Verb Card**, then a platinum-sapphire **Target Card** (`Proportions`, `Materials`, `Atmosphere`, `Voice`, `Steps`, `Guarantee`).
-* Every 6-card hand uses all 6 Verbs once and all 6 Targets once, with rotated pairings between floors so you must read both *what moved* and *what changed*.
-
-### Spire Systems & Controls
-* **Hearts (`♥ 5/5`):** Misses cost hearts on floor resolution; strong floors (`5+/6`) heal `+1 ♥` at the campfire.
-* **Relics (1 charge each per floor):**
-  * **Oracle (`O`):** Highlights 2 candidate cards in your active hand (50/50 peek).
-  * **Rewind (`Z`):** Undoes your last played card.
-* **Keyboard shortcuts:** `1–6` plays a card, `O` uses Oracle, `Z` uses Rewind, `Enter` climbs to the next floor.
-* **Seeded Challenge Links:** Click **Share** or **Share Result & Link** to copy a spoiler-free emoji scorecard and `?seed=...` URL so friends play your exact hand.
-
----
-
-## Project Structure
-
-Zero build step, zero backend — pure static HTML hosted directly on GitHub Pages:
+## Project Files
 
 ```text
 spire-of-verbs/
-├── index.html   # Spire of Verbs game (Level 1 + Level 2 Fusion, 3D cards, canvas FX, Web Audio synth)
-├── guide.html   # 3-page visual house explainer (Verbs -> Verb + Target -> Verb + Target + Guardrail)
+├── index.html             # Unified 3D Midnight Club game + Supabase 3-Trophy Leaderboard
+├── researcher.html        # Researcher Deck & Lauren (@poteto) edition
+├── dictionary.html        # 52-word AI Prompt Dictionary
+├── guide.html             # 3-page visual house guide
+├── supabase/migrations/   # Postgres schema, RLS policies, leaderboard view & spire-avatars bucket
 ├── README.md
 └── LICENSE
 ```
-
-## Local Development & Deploying Updates
-
-Open `index.html` or `guide.html` directly in any browser (or serve locally with `python -m http.server`).
-
-Any commit pushed to `main` automatically deploys to GitHub Pages at https://mikeishiring.github.io/spire-of-verbs/ within ~20 seconds.
