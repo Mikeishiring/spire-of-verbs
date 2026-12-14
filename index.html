@@ -3892,12 +3892,17 @@ const WORD_BOOK = [
 
     function startNewRun(freshSeed = false) {
       if (freshSeed) runSeed = makeRandomSeed();
-      syncUrlSeed();
-      floor = 1;
-      hp = maxHp;
       score = 0;
       floorHistory = [];
       currentRunUid = makeUuidV4();
+      startDeck();
+    }
+
+    // Crossing into a bonus deck refreshes hearts, but continues the same run.
+    function startDeck() {
+      syncUrlSeed();
+      floor = 1;
+      hp = maxHp;
       resetRunSubmissionState();
       startFloor();
     }
@@ -4525,8 +4530,8 @@ const WORD_BOOK = [
       if (busy || riding) return;
       const next = () => {
         mode = modeSelect.value = nextMode;
-        // Keep one challenge seed through the climb and its bonus hands.
-        startNewRun(mode === 'spire');
+        if (mode === 'spire') startNewRun(true);
+        else startDeck();
         handFan.querySelector('button')?.focus({preventScroll:true});
       };
       if (currentRoom() === floors[0]) next();
