@@ -2130,6 +2130,63 @@ body.dealt {
   .podium-card.slot-1 .podium-score { font-size: 17px; }
 }
 
+/* End of the climb */
+#tribute.awarded #rank-board {outline:none;}
+#award-total {
+  display:flex;flex:none;align-items:baseline;justify-content:space-between;
+  margin:16px 4px 0;color:#ffebc8;font:normal 17px Georgia,serif;
+}
+#award-total strong {color:#ffcf7e;font:normal clamp(23px,2vw,31px)/1 Georgia,serif;}
+#tribute #award-actions {
+  display:flex;flex:none;flex-direction:column;gap:10px;
+  border-top:1px solid #d6a35466;padding-top:12px;margin:8px 2px 0;
+}
+#tribute #award-actions :is(#trophy-entry,#trophy-retry){
+  position:static;min-width:0;height:46px;font-size:17px;
+}
+#tribute #award-actions #trophy-entry.posted {
+  height:26px;background:none;border:none;color:#ffe5ad;font-size:15px;
+}
+#award-actions #trophy-entry strong {display:none;}
+#tribute #award-actions #trophy-retry {
+  background:linear-gradient(#ffe2a3,#dfaa5e);border-color:#ffdf9e;color:#311b0f;
+  box-shadow:inset 0 0 0 3px #efc27b,inset 0 0 0 4px #92612d,0 3px 0 #8b562c,0 6px 12px #0007;
+  text-shadow:0 1px #ffe8ba;
+}
+#tribute #award-actions #trophy-retry svg {color:inherit;}
+#tribute.awarded #rank-board.compact {
+  width:min(344px,calc(100vw - 24px));right:12px;top:auto;bottom:max(14px,env(safe-area-inset-bottom));
+  max-height:calc(100dvh - 78px);padding:14px 16px 18px;
+}
+#tribute.awarded #rank-board.compact .spire-seal {display:none;}
+#tribute.awarded #rank-board.compact #hide-ranks {top:-6px;bottom:auto;}
+#tribute.awarded #rank-board.compact {box-shadow:0 0 0 120vmax #05030633,0 10px 35px #0008;}
+body.flat-awards #tribute #rank-board {
+  top:50%;left:50%;transform:translate(-50%,-50%);animation:none;
+  background:linear-gradient(135deg,#281e1c,#110e11 65%);box-shadow:0 0 0 120vmax #05030699,0 10px 35px #0008;
+  padding:18px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 100px);
+  border-block:1px solid #be965d;
+}
+body.flat-awards :is(#bow,#show-ranks,#hide-ranks,.portrait-target),
+body.flat-awards #scene-tools > :not(#back-to-play,#sound-btn){display:none!important;}
+@media(max-height:610px){
+  #tribute.awarded #rank-board.compact,body.flat-awards #tribute #rank-board {
+    max-height:calc(100dvh - 78px);padding:8px 12px 13px;
+  }
+  #tribute.awarded #rank-board :is(.spire-seal,#honours){display:none;}
+  #tribute.awarded #rank-board h2 {font-size:22px;}
+  #tribute.awarded #award-total,#tribute.awarded #rank-board #rank-list {margin-top:6px;}
+  #tribute.awarded #award-actions {flex-direction:row;gap:8px;margin-top:4px;padding-top:7px;align-items:center;}
+  #tribute #award-actions :is(#trophy-entry,#trophy-retry) {flex:1;height:41px;font-size:15px;padding:0 4px;gap:4px;}
+}
+@media(max-width:639px) and (orientation:portrait){
+  #tribute.awarded #rank-board.compact {
+    left:0;right:0;margin-inline:auto;max-height:54dvh;
+  }
+  #tribute.awarded #rank-board .rank-title {padding-bottom:10px;}
+  #tribute.awarded #rank-board #honours {display:none;}
+  #tribute.awarded #rank-board #rank-list {margin-top:6px;}
+}
 body[data-room=trophies] {cursor:auto;}
 #visit-trophies[hidden],#lb-visit[hidden] {display:none!important;}
 body[data-room=trophies] #desk,body:not([data-room=trophies]) #tribute,
@@ -2230,7 +2287,7 @@ body.bowing #tribute *{pointer-events:none!important;}
 #trophy-entry:not(:disabled):hover {filter:brightness(1.18);}
 #tribute #trophy-entry:disabled {cursor:default;box-shadow:none;}
 #tribute #trophy-entry.posted span::before {content:'✓ ';color:#ffdb8a;}
-#tribute:has(#rank-board.compact:not([hidden])) #trophy-entry {visibility:hidden;}
+
 #entry-dialog {
   position:fixed;inset:0;margin:auto;width:min(412px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
   padding:24px 26px;color:#fff1cd;background:linear-gradient(138deg,#352829,#141115 77%);
@@ -2370,7 +2427,7 @@ body.bowing #scene-tools {visibility:hidden;}
   padding:17px 14px 12px;border:1px solid #be965d;border-width:1px 0;
 }
 #tribute:has(#rank-board.compact)::before{display:none;}
-#tribute:has(#rank-board.compact:not([hidden])) :is(#bow,#trophy-retry,.portrait-target,#trophy-entry){visibility:hidden;}
+#tribute:has(#rank-board.compact:not([hidden])) > :is(#bow,#trophy-retry,.portrait-target,#trophy-entry){visibility:hidden;}
 #rank-board #rank-list{padding:0 2px;margin-top:13px;}
 #rank-board .rank-row {min-height:clamp(43px,5.95vh,56px);}
 #rank-board .rank-name {font-size:16px;}
@@ -2695,7 +2752,7 @@ body.lesson-trip {overflow:hidden;}
     <button type="button" id="show-ranks" aria-controls="rank-board" aria-expanded="false" hidden>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 20V10h6v10zm6 0V4h8v16zm8 0v-7h6v7z"/></svg>Rankings
     </button>
-    <aside id="rank-board" aria-label="Rankings" hidden>
+    <aside id="rank-board" aria-label="Rankings" tabindex="-1" hidden>
       <div class="rank-title">
         <svg class="spire-seal" viewBox="0 0 224 72" fill="none" aria-hidden="true">
         <defs>
@@ -2722,7 +2779,9 @@ body.lesson-trip {overflow:hidden;}
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 6 6-6 6"/></svg>
         </button>
       </div>
+      <div id="award-total" hidden><span>Final score</span><strong></strong></div>
       <ol id="rank-list" tabindex="0" aria-label="Players by score"></ol>
+      <div id="award-actions" hidden></div>
     </aside>
     <button type="button" id="trophy-entry" aria-haspopup="dialog" aria-controls="entry-dialog" aria-live="polite" hidden>
       <span>Submit score</span><strong></strong>
@@ -3683,7 +3742,12 @@ const WORD_BOOK = [
     const currentRoom = () => floors[(floor - 1) % floors.length];
     let riding = false;
     let lessonRide = false;
-    let takeLift = (from, to, change) => change();
+    let awardedRun = null;
+    let openAwards;
+    function finalHandWon() {
+      return inReveal && hp > 0 && mode === 'verbtarget' && floor === BONUS.verbtarget.hands;
+    }
+    let takeLift = (from, to, change, after) => { change(); after?.(); };
     let finishLift = () => {};
     let maxHp = 5;
     let hp = 5;
@@ -4460,10 +4524,10 @@ const WORD_BOOK = [
       document.getElementById('lesson-trophies').hidden = !(score > 0 && climbing && rankedMode() === 'spire' &&
         !document.getElementById('visit-trophies').hidden);
       lessonCount.textContent = last.fullHits + '/' + last.total + ' correct';
-      openScore.hidden = climbing;
+      openScore.hidden = climbing || finalHandWon();
       startBonus.hidden = !clearedSpire;
       continueBtn.textContent = defeated ? 'Try again' : clearedSpire ? 'New climb'
-        : complete ? BONUS[course.next]?.name || 'New climb' : climbing ? 'Next floor' : 'Next hand';
+        : finalHandWon() ? 'Awards room' : complete ? BONUS[course.next].name : climbing ? 'Next floor' : 'Next hand';
       if (climbing) continueBtn.insertAdjacentHTML('beforeend', '<span aria-hidden="true">↑</span>');
 
       const matches = handEncounters.map(roundMatch);
@@ -4485,9 +4549,11 @@ const WORD_BOOK = [
       setGameMenu(false);
       if (leaderboardModal.hidden) continueBtn.focus({preventScroll:true});
 
-      // The lift moves the scenery only. Keep the finished hand intact until
-      // the player asks for a new one, even if they read past the end of the ride.
-      if (climbing) {
+      // A return to the final lesson must not start another automatic ride.
+      if (finalHandWon() && awardedRun !== currentRunUid) {
+        awardedRun = currentRunUid;
+        openAwards();
+      } else if (climbing) {
         lessonRide = true;
         document.body.classList.add('lesson-trip');
         const nextRoom = floors[floor].scene;
@@ -4539,6 +4605,11 @@ const WORD_BOOK = [
     continueBtn.addEventListener('click', () => {
       if (!inReveal || busy || (riding && !lessonRide)) return;
       const keyboard = continueBtn.matches(':focus-visible');
+      if (finalHandWon()) {
+        if (riding) finishLift();
+        else openAwards();
+        return;
+      }
       if (lessonRide && riding) finishLift();
       if (hp > 0 && floor === BONUS[mode]?.hands) return beginDeck(BONUS[mode].next);
       const restart = hp <= 0 || (mode === 'spire' && floor === floors.length);
@@ -4990,7 +5061,7 @@ const WORD_BOOK = [
     function scoreOutcome() {
       if (hp <= 0) return 'defeat';
       const completed = mode === 'spire' && floorHistory.length === floors.length
-        || mode === 'verbtarget' && floor === BONUS.verbtarget.hands && inReveal;
+        || finalHandWon();
       return completed ? 'victory' : 'banked';
     }
     function scoreKey(outcome) {
@@ -5026,7 +5097,7 @@ const WORD_BOOK = [
         if (!form.isConnected || key !== scoreKey(scoreOutcome())) return;
         if (saved) {
           entryDialog.close();
-          document.getElementById('bow').focus({preventScroll:true});
+          document.getElementById(finalHandWon() ? 'rank-board' : 'bow').focus({preventScroll:true});
         } else {
           entryError.textContent = 'Couldn’t save your score. Please try again.';
         }
@@ -15645,6 +15716,60 @@ async function makeCardPlayer(T,common,io,reverse) {
 }
 
 // The showroom is a lift destination, independent of the three scoring floors.
+
+// Keep the score and actions outside the scrolling standings. Use the same
+// submit and restart controls when the player closes the board to see the podium.
+function arrangeAwards(open){
+  const total=document.getElementById('award-total');
+  const actions=document.getElementById('award-actions');
+  const retry=document.getElementById('trophy-retry');
+  const bow=document.getElementById('bow');
+  const finished=finalHandWon();
+  const show=finished&&open;
+  document.getElementById('tribute').classList.toggle('awarded',show);
+  total.hidden=actions.hidden=!show;
+  retry.lastChild.nodeValue=finished?'New climb':'Try again';
+  if(show){
+    total.querySelector('strong').textContent=score.toLocaleString('en-US')+' pts';
+    if(!actions.contains(retry))actions.append(trophyEntry,retry);
+  }else if(actions.contains(retry)){
+    bow.before(trophyEntry);
+    bow.after(retry);
+  }
+}
+function renderRankRows(rows,empty,{sample=false,inspected=-1,onInspect}={}){
+  const roster=document.getElementById('rank-list');
+  const items=document.createDocumentFragment();
+  for(const [i,row] of rows.entries()){
+    const li=document.createElement('li');
+    const item=document.createElement(onInspect&&i<3?'button':'div');
+    const part=(cls,text)=>{
+      const el=document.createElement('span');el.className=cls;el.textContent=text;item.append(el);return el;
+    };
+    const name=sanitizePlayerName(row.player_name)||'Climber';
+    item.className='rank-row';
+    if(onInspect&&i<3){
+      item.type='button';
+      item.setAttribute('aria-pressed',String(inspected===i));
+      item.addEventListener('click',()=>onInspect(i));
+    }
+    part('rank-no',String(i+1));
+    part('rank-face',nameInitials(name)).setAttribute('aria-hidden','true');
+    part('rank-name',name).title=name;
+    part('rank-points',Number(row.score).toLocaleString('en-US'));
+    if(!sample&&row.player_id===playerProfile.playerId)item.classList.add('mine');
+    li.append(item);items.append(li);
+  }
+  if(!rows.length){
+    const vacant=document.createElement('li');
+    vacant.className='rank-vacant';vacant.textContent=empty==='Unclaimed'?'No scores yet':empty;
+    items.append(vacant);
+  }
+  const focusIndex=Array.from(roster.querySelectorAll('button')).indexOf(document.activeElement);
+  roster.replaceChildren(items);
+  if(focusIndex>=0)roster.querySelectorAll('button')[focusIndex]?.focus({preventScroll:true});
+}
+
 // Static brass, stonework, lamps and leafwork share one vertex buffer.
 function makeTrophyRoom(T,city,awake,motion){
   let saluteRig;
@@ -16137,7 +16262,9 @@ function makeTrophyRoom(T,city,awake,motion){
   const expand=document.getElementById('show-ranks'),collapse=document.getElementById('hide-ranks');
   const compact=matchMedia('(max-width:879px), (max-height:519px)');
   let space=0,oldSpace=0,newSpace=0,sliding=0;
+  let rise=0,oldRise=0,newRise=0;
   function panelState(open,instant=false){
+    arrangeAwards(open);
     ranks.hidden=!open;expand.hidden=open;
     ranks.classList.toggle('compact',compact.matches);
     expand.setAttribute('aria-expanded',String(open));
@@ -16145,7 +16272,12 @@ function makeTrophyRoom(T,city,awake,motion){
     // before the doors open, when offsetWidth would still report zero.
     const width=max(250,min(326,innerWidth*.22));
     ranks.style.setProperty('--board-size',width+'px');
-    const margin=open&&!compact.matches?width+30:0;
+    // On phones the standings sit below the podium. Frame the medals in
+    // the visible space above them, then recenter when the panel closes.
+    const awards=open&&finalHandWon()&&compact.matches;
+    const margin=open&&!compact.matches?width+30:awards&&innerWidth>=640?368:0;
+    newRise=awards&&innerWidth<640&&innerWidth<=innerHeight ? .46 : 0;
+    oldRise=instant||motion.matches?newRise:rise;
     controls.style.setProperty('--rank-space',margin+'px');
     newSpace=margin/Math.max(1,innerWidth);
     oldSpace=instant||motion.matches?newSpace:space;
@@ -16155,42 +16287,14 @@ function makeTrophyRoom(T,city,awake,motion){
   }
   expand.addEventListener('click',()=>panelState(true));
   collapse.addEventListener('click',()=>panelState(false));
-  compact.addEventListener('change',()=>{if(active)panelState(!compact.matches,true);});
+  compact.addEventListener('change',()=>{if(active)panelState(finalHandWon()||!compact.matches,true);});
   window.addEventListener('resize',()=>{if(active)panelState(!ranks.hidden,true);});
   function showRankings(rows,empty){
-    const items=document.createDocumentFragment();
-    for(const [i,row] of rows.entries()){
-      const li=document.createElement('li');
-      const item=document.createElement(i<3?'button':'div');
-      const part=(cls,text)=>{
-        const el=document.createElement('span');el.className=cls;el.textContent=text;item.append(el);return el;
-      };
-      const name=sanitizePlayerName(row.player_name)||'Climber';
-      item.className='rank-row';
-      if(i<3){
-        item.type='button';
-        item.setAttribute('aria-pressed',String(inspected===i));
-        item.addEventListener('click',()=>{
-          if(bowing||riding||!active)return;
-          inspect(inspected===i?-1:i);
-          if(compact.matches)panelState(false);
-        });
-      }
-      part('rank-no',String(i+1));
-      part('rank-face',nameInitials(name)).setAttribute('aria-hidden','true');
-      part('rank-name',name).title=name;
-      part('rank-points',Number(row.score).toLocaleString('en-US'));
-      if(!sample&&row.player_id===playerProfile.playerId)item.classList.add('mine');
-      li.append(item);items.append(li);
-    }
-    if(!rows.length){
-      const vacant=document.createElement('li');
-      vacant.className='rank-vacant';vacant.textContent=empty==='Unclaimed'?'No scores yet':empty;
-      items.append(vacant);
-    }
-    const focusIndex=Array.from(roster.querySelectorAll('button')).indexOf(document.activeElement);
-    roster.replaceChildren(items);
-    if(focusIndex>=0)roster.querySelectorAll('button')[focusIndex]?.focus({preventScroll:true});
+    renderRankRows(rows,empty,{sample,inspected,onInspect(i){
+      if(bowing||riding||!active)return;
+      inspect(inspected===i?-1:i);
+      if(compact.matches)panelState(false);
+    }});
   }
   // A visitor can lean in to read a plaque, including on a narrow screen.
   // The native controls sit over the projected 3D portrait and nameplate.
@@ -16305,7 +16409,7 @@ function makeTrophyRoom(T,city,awake,motion){
   function enter(which){
     syncTrophyEntry();
     active=true;partyStart=performance.now();previousCue=0;inspect(-1,true);
-    panelState(!compact.matches,true);roster.scrollTop=0;
+    panelState(finalHandWon()||!compact.matches,true);roster.scrollTop=0;
     const token=++epoch;
     caption.textContent=sample?'Exhibition':MODE_LABELS[which];
     if(sample){showRows(characters,'',token);return;}
@@ -16321,6 +16425,7 @@ function makeTrophyRoom(T,city,awake,motion){
     document.body.classList.remove('bowing');
   }
   function leave(){
+    arrangeAwards(false);
     active=false;epoch++;lean=0;release();live.textContent='';
   }
   function salute(){
@@ -16355,6 +16460,7 @@ function makeTrophyRoom(T,city,awake,motion){
     angle=fromAngle+(target*[.005,.103,.14][side]-fromAngle)*progress;
     const slide=travel||still?1:ease((performance.now()-sliding)/420);
     space=oldSpace+(newSpace-oldSpace)*slide;
+    rise=oldRise+(newRise-oldRise)*slide;
     const weight=still||travel?0:1-dip;
     const x=weight*(eye.x*.117+.008*sin(.67*t));
     const y=weight*(eye.y*.034+.005*sin(1.22*t));
@@ -16367,6 +16473,7 @@ function makeTrophyRoom(T,city,awake,motion){
     cam.fov=2*atan(lens)*180/PI;
     cam.updateProjectionMatrix();
     cam.projectionMatrix.elements[8]=space*(1-dip);
+    cam.projectionMatrix.elements[9]=-rise*(1-dip);
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     // Pivot at the neck, lowering the eyes and moving them forward.
     // The floor inlay is directly along the sight line at the bottom.
@@ -17826,7 +17933,7 @@ function startLandscape(T) {
       label.textContent=list.selectedOptions[0].text;
       symbol.setAttribute('href','#way-'+list.value);
       for(const item of items){
-        item.hidden=![...list.options].some(opt=>opt.value===item.dataset.floor);
+        item.hidden=![...list.options].some(opt=>!opt.hidden&&opt.value===item.dataset.floor);
         item.setAttribute('aria-checked',String(list.value===item.dataset.floor));
       }
     }
@@ -17925,11 +18032,26 @@ function startLandscape(T) {
   button.addEventListener('click',()=>{returnTo=returnControl;showLandscape(true);});
   locationBtn.addEventListener('click',()=>{returnTo=locationBtn;showLandscape(true);});
   window.addEventListener('scoreposted', event => {
-    if (!vista || selected !== 'trophies' || riding) return;
+    if (selected !== 'trophies' || (!vista && !lessonRide)) return;
     ranking = event.detail;
     room.enter('trophies', ranking);
     awake();
   });
+  // Ride behind the last lesson. Enter the room only when the doors open.
+  openAwards=()=>{
+    if(!finalHandWon()||busy||riding||vista)return;
+    if(!leaderboardModal.hidden)closeLeaderboardModal();
+    ranking='spire';
+    returnTo=continueBtn;
+    lessonRide=true;
+    document.body.classList.add('lesson-trip');
+    takeLift(selected,'trophies',()=>choose('trophies'),()=>{
+      lessonRide=false;
+      document.body.classList.remove('lesson-trip');
+      showLandscape(true);
+      document.getElementById('rank-board').focus({preventScroll:true});
+    });
+  };
   function visitTrophies(which){
     if(!room?.lift||busy||riding)return;
     if(!leaderboardModal.hidden)closeLeaderboardModal();
@@ -17944,7 +18066,7 @@ function startLandscape(T) {
   document.getElementById('trophy-retry').addEventListener('click',()=>{
     if(busy||riding||selected!=='trophies'||!vista||document.body.classList.contains('bowing'))return;
     // A retry uses the mode being honoured. Returning via Escape preserves the run.
-    const which=ranking;
+    const which=finalHandWon()?'spire':ranking;
     takeLift(selected,floors[0].scene,()=>{
       mode=modeSelect.value=which;
       startNewRun(true);
@@ -18008,7 +18130,7 @@ function startLandscape(T) {
     } else if(vista) {
       keepExit();
       if(e.key.startsWith('Arrow')&&e.target.closest?.('#desk .pen'))return;
-      if(e.target!==list&&['ArrowUp','ArrowDown'].includes(e.key)){
+      if(e.target!==list&&!document.body.classList.contains('flat-awards')&&['ArrowUp','ArrowDown'].includes(e.key)){
         e.preventDefault();if(!e.repeat)adjacent(e.key==='ArrowUp'?1:-1);
       }
       e.stopImmediatePropagation();
@@ -18018,9 +18140,30 @@ function startLandscape(T) {
   window.addEventListener('pointermove',()=>{if(vista) keepExit();},{passive:true});
   const ctx=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'low-power'});
   if(!ctx){
-    list.querySelector('[value="trophies"]').remove();
+    // Without WebGL the same scoreboard and restart remain available.
+    list.querySelector('[value="trophies"]').hidden=true;
     if(selected==='trophies')choose(currentRoom().scene);
-    room=stillDesk(canvas,clubAssets,motion);
+    const flat=stillDesk(canvas,clubAssets,motion);
+    let epoch=0;
+    room={desk:flat.desk,enter(name){
+      const token=++epoch;
+      const awards=name==='trophies';
+      document.body.classList.toggle('flat-awards',awards);
+      if(!awards){
+        if(document.getElementById('tribute').classList.contains('awarded'))arrangeAwards(false);
+        flat.enter(name);
+        return;
+      }
+      syncTrophyEntry();
+      document.getElementById('honours').textContent=MODE_LABELS.spire;
+      document.getElementById('rank-board').hidden=false;
+      arrangeAwards(true);
+      const cached=leaderboardCache.spire;
+      renderRankRows(cached||[],cached?'Unclaimed':'…');
+      fetchLeaderboard('spire',50).then(rows=>{
+        if(token===epoch)renderRankRows(rows,'Unclaimed');
+      }).catch(()=>{if(token===epoch&&!cached)renderRankRows([],'Offline');});
+    }};
     room.enter(selected);
     return;
   }
@@ -18042,7 +18185,7 @@ function startLandscape(T) {
     if(keyboard&&!lessonRide)skip.focus({preventScroll:true});
     room.lift.start(index(from),index(to),change,()=>{
       riding=false;
-      if(lessonRide){
+      if(lessonRide&&!after){
         document.body.classList.remove('riding');
         sceneTools.inert=false;
         awake();
