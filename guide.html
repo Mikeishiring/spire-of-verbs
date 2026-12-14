@@ -1,0 +1,756 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompting Visually â€” Verbs, Context &amp; The Best House</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --background:#f6f6f9; --card:#ffffff; --card-border:#e6e8f0; --border:#d5dae6; --foreground:#141721; --muted-foreground:#61697c; --primary:#4f46e5; --primary-foreground:#ffffff; --accent:#a855f7; --success:#10b981; --warning:#d97706; --error:#ef4444; } @media (prefers-color-scheme: dark) { :root { --background:#0f1117; --card:#171a23; --card-border:#252a38; --border:#30374a; --foreground:#f3f5f9; --muted-foreground:#9aa3b8; --primary:#818cf8; --primary-foreground:#0f1117; --accent:#c084fc; --success:#34d399; --warning:#fbbf24; --error:#f87171; } } 
+    body {
+      background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    }
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--foreground) 9%, transparent),
+                  0 1px 2px 0 color-mix(in srgb, var(--foreground) 5%, transparent);
+    }
+    .hover-tip {
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.28);
+    }
+    .page-sheet {
+      break-after: page;
+    }
+  </style>
+</head>
+<body class="text-[var(--foreground)] antialiased m-0 p-0">
+  <main class="max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-16">
+
+    <!-- =========================================================
+         PAGE 1: CHANGE THE VERB (Original on left -> arrows -> 6 moves)
+         ========================================================= -->
+    <section class="page-sheet space-y-6" aria-labelledby="page1-title">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Page 1 &#183; Change the verb</div>
+          <h1 id="page1-title" class="text-xl font-semibold tracking-tight text-[var(--foreground)]">Same house, different one-word prompt</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">Hover any house to see what changed. <a href="./" class="ml-3 font-semibold text-[var(--primary)] underline">Play Spire of Verbs &rarr;</a></p>
+      </header>
+
+      <div class="flex flex-col lg:flex-row items-stretch gap-4 lg:gap-0">
+        <!-- Far Left: Original Baseline -->
+        <div class="lg:w-64 xl:w-72 shrink-0 flex flex-col justify-center">
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Original</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Rough sketch</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Rough crooked baseline house sketch">
+                <rect width="320" height="185" fill="#f7f5f0" />
+                <path d="M 18 156 Q 90 151, 162 157 T 302 154" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                <path d="M 48 154 l -3 -8 m 5 8 l 2 -9 m 210 9 l -2 -7 m 5 7 l 3 -6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" />
+                <polygon points="208,42 224,45 219,82 203,80" fill="#d6b4a1" stroke="#4b5563" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 218 36 C 213 28, 229 25, 224 18 C 220 13, 234 11, 231 6" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" />
+                <polygon points="88,88 230,93 226,155 92,154" fill="#fffdf9" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="64,92 158,38 242,95" fill="#e08b6f" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M 68 95 L 158 43 L 238 97" fill="none" stroke="#374151" stroke-width="1" stroke-dasharray="6 4" opacity="0.5" />
+                <polygon points="145,114 173,116 171,155 143,154" fill="#b08968" stroke="#374151" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="165" cy="137" r="2.2" fill="#374151" />
+                <polygon points="103,104 128,106 127,128 102,126" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="115" y1="105" x2="114" y2="127" stroke="#374151" stroke-width="1.4" />
+                <line x1="102" y1="116" x2="128" y2="117" stroke="#374151" stroke-width="1.4" />
+                <polygon points="189,112 215,110 216,136 190,137" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="202" y1="111" x2="203" y2="136" stroke="#374151" stroke-width="1.4" />
+              </svg>
+            </div>
+            <div class="mt-2.5 px-0.5 text-xs font-mono text-[var(--muted-foreground)]">"[Verb] this house"</div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Starting sketch: crooked walls, lopsided roof, uneven windows, leaning chimney.
+            </div>
+          </article>
+        </div>
+
+        <!-- Branching Arrows -->
+        <div class="hidden lg:flex w-16 shrink-0 items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 64 360" preserveAspectRatio="none" class="w-full h-full">
+            <defs>
+              <marker id="arrowHead1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted-foreground)" />
+              </marker>
+            </defs>
+            <path d="M 4 180 C 30 180, 28 84, 58 84" fill="none" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arrowHead1)" opacity="0.7" />
+            <path d="M 4 180 C 30 180, 28 276, 58 276" fill="none" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arrowHead1)" opacity="0.7" />
+            <circle cx="6" cy="180" r="3" fill="var(--muted-foreground)" opacity="0.8" />
+          </svg>
+        </div>
+
+        <div class="flex lg:hidden justify-center py-1 text-[var(--muted-foreground)]" aria-hidden="true">
+          <svg width="24" height="28" viewBox="0 0 24 28">
+            <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.8" />
+            <polyline points="6,17 12,24 18,17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Right: 3x2 Grid of Six Prompt Verbs -->
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-8">
+          <!-- Polish -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Polish</h2>
+              <span class="text-xs font-medium text-[var(--warning)]">Trap: AI gloss</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Over-decorated glossy mansion version of the house">
+                <defs>
+                  <linearGradient id="polishSky" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef3c7" />
+                    <stop offset="50%" stop-color="#fde68a" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#ede9fe" />
+                  </linearGradient>
+                  <linearGradient id="polishRoof" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#7c3aed" />
+                    <stop offset="50%" stop-color="#a855f7" />
+                    <stop offset="100%" stop-color="#ec4899" />
+                  </linearGradient>
+                  <linearGradient id="goldTrim" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="100%" stop-color="#ca8a04" />
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="185" fill="url(#polishSky)" />
+                <circle cx="160" cy="86" r="78" fill="#ffffff" opacity="0.55" />
+                <rect x="0" y="154" width="320" height="31" fill="#e9d5ff" opacity="0.45" />
+                <line x1="20" y1="154" x2="300" y2="154" stroke="#a855f7" stroke-width="1.5" opacity="0.5" />
+                <rect x="44" y="138" width="12" height="16" rx="2" fill="#d97706" />
+                <circle cx="50" cy="128" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.5" />
+                <rect x="264" y="138" width="12" height="16" rx="2" fill="#d97706" />
+                <circle cx="270" cy="128" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.5" />
+                <rect x="76" y="88" width="168" height="66" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+                <polygon points="56,90 160,34 264,90" fill="url(#polishRoof)" stroke="#d97706" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="160" cy="30" r="6" fill="url(#goldTrim)" stroke="#a16207" stroke-width="1.5" />
+                <line x1="160" y1="16" x2="160" y2="24" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" />
+                <path d="M 76 92 Q 86 99, 96 92 T 116 92 T 136 92 T 156 92 T 176 92 T 196 92 T 216 92 T 236 92 L 244 92" fill="none" stroke="#eab308" stroke-width="2" />
+                <rect x="122" y="96" width="9" height="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" />
+                <rect x="189" y="96" width="9" height="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" />
+                <path d="M 142 154 V 118 A 18 18 0 0 1 178 118 V 154 Z" fill="url(#goldTrim)" stroke="#92400e" stroke-width="1.8" />
+                <line x1="160" y1="100" x2="160" y2="154" stroke="#92400e" stroke-width="1.5" />
+                <path d="M 88 134 V 114 A 11 11 0 0 1 110 114 V 134 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6" />
+                <path d="M 210 134 V 114 A 11 11 0 0 1 232 114 V 134 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6" />
+                <path d="M 72 44 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#f59e0b" />
+                <path d="M 252 38 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#a855f7" />
+                <path d="M 238 64 l 1.8 5 l 5 1.8 l -5 1.8 l -1.8 5 l -1.8 -5 l -5 -1.8 l 5 -1.8 z" fill="#ec4899" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Over-dresses the cottage with gold trim, pillars, topiaries, gradients, and sparkles.
+            </div>
+          </article>
+
+          <!-- Clean up -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Clean up</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">No redesign</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Exact same cottage straightened and neatly aligned">
+                <rect width="320" height="185" fill="#f7f5f0" />
+                <line x1="24" y1="154" x2="296" y2="154" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                <rect x="204" y="44" width="16" height="40" fill="#d6b4a1" stroke="#374151" stroke-width="2" />
+                <rect x="90" y="90" width="140" height="64" fill="#fffdf9" stroke="#374151" stroke-width="2" />
+                <polygon points="74,90 160,40 246,90" fill="#e08b6f" stroke="#374151" stroke-width="2" stroke-linejoin="round" />
+                <rect x="146" y="114" width="28" height="40" fill="#b08968" stroke="#374151" stroke-width="2" />
+                <circle cx="168" cy="135" r="2" fill="#374151" />
+                <rect x="104" y="108" width="26" height="26" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="117" y1="108" x2="117" y2="134" stroke="#374151" stroke-width="1.4" />
+                <line x1="104" y1="121" x2="130" y2="121" stroke="#374151" stroke-width="1.4" />
+                <rect x="190" y="108" width="26" height="26" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="203" y1="108" x2="203" y2="134" stroke="#374151" stroke-width="1.4" />
+                <line x1="190" y1="121" x2="216" y2="121" stroke="#374151" stroke-width="1.4" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Exact same cottage and paletteâ€”just squared walls, level roof, and aligned windows.
+            </div>
+          </article>
+
+          <!-- Tighten -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Tighten</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Less clutter</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Compact minimalist house with excess stripped away">
+                <rect width="320" height="185" fill="#f7f5f0" />
+                <line x1="94" y1="154" x2="226" y2="154" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M 110 154 V 96 L 160 56 L 210 96 V 154 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" />
+                <polyline points="110,96 160,56 210,96" fill="none" stroke="#e08b6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="124" y="114" width="24" height="40" fill="#1f2937" />
+                <rect x="162" y="114" width="32" height="22" fill="#dbeafe" stroke="#1f2937" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Strips the chimney, overhangs, and duplicate windowâ€”compact footprint, zero excess.
+            </div>
+          </article>
+
+          <!-- Sharpen -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Sharpen</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">More punch</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="High-contrast bold geometric angular house">
+                <rect width="320" height="185" fill="#f3f4f6" />
+                <line x1="28" y1="154" x2="292" y2="154" stroke="#111827" stroke-width="2.5" />
+                <polygon points="154,154 154,54 248,96 248,154" fill="#111827" />
+                <polygon points="74,154 74,94 166,26 166,154" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-linejoin="miter" />
+                <polygon points="62,99 166,22 260,96 248,101 166,34 74,102" fill="#111827" />
+                <rect x="114" y="106" width="30" height="48" fill="#111827" />
+                <rect x="190" y="96" width="34" height="32" fill="#ffffff" />
+                <line x1="207" y1="96" x2="207" y2="128" stroke="#111827" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Dramatic angular pitch, stark black-and-white contrast, hard geometric edges.
+            </div>
+          </article>
+
+          <!-- Streamline -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Streamline</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Smooth flow</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Sleek single-level pavilion house with sweeping roof and seamless glass flow">
+                <rect width="320" height="185" fill="#f2f6f8" />
+                <rect x="20" y="154" width="280" height="5" rx="2.5" fill="#cbd5e1" />
+                <rect x="64" y="102" width="192" height="52" fill="#ffffff" stroke="#334155" stroke-width="1.8" />
+                <rect x="84" y="108" width="144" height="46" fill="#dbeafe" stroke="#334155" stroke-width="1.5" />
+                <line x1="132" y1="108" x2="132" y2="154" stroke="#334155" stroke-width="1.3" />
+                <line x1="180" y1="108" x2="180" y2="154" stroke="#334155" stroke-width="1.3" />
+                <line x1="94" y1="146" x2="116" y2="116" stroke="#ffffff" stroke-width="2" opacity="0.7" />
+                <line x1="146" y1="146" x2="168" y2="116" stroke="#ffffff" stroke-width="2" opacity="0.7" />
+                <path d="M 38 104 C 95 80, 215 78, 286 96 L 282 104 C 214 90, 98 92, 42 108 Z" fill="#0f766e" stroke="#134e4a" stroke-width="1.6" stroke-linejoin="round" />
+                <rect x="256" y="148" width="32" height="6" rx="2" fill="#94a3b8" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Continuous sweeping roof, flush glass entry, zero steps or friction.
+            </div>
+          </article>
+
+          <!-- Harden -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Harden</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Built for storms</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Storm-reinforced house with elevated foundation, steel shutters, and lightning rod">
+                <rect width="320" height="185" fill="#e5e9f0" />
+                <g stroke="#64748b" stroke-width="1.3" stroke-linecap="round" opacity="0.45">
+                  <line x1="42" y1="18" x2="32" y2="38" />
+                  <line x1="78" y1="12" x2="68" y2="32" />
+                  <line x1="258" y1="20" x2="248" y2="40" />
+                  <line x1="292" y1="34" x2="282" y2="54" />
+                  <line x1="56" y1="62" x2="46" y2="82" />
+                  <line x1="274" y1="74" x2="264" y2="94" />
+                </g>
+                <line x1="22" y1="162" x2="298" y2="162" stroke="#475569" stroke-width="2" />
+                <rect x="82" y="144" width="156" height="18" fill="#64748b" stroke="#1e293b" stroke-width="2" />
+                <line x1="112" y1="144" x2="112" y2="162" stroke="#1e293b" stroke-width="1.5" />
+                <line x1="160" y1="144" x2="160" y2="162" stroke="#1e293b" stroke-width="1.5" />
+                <line x1="208" y1="144" x2="208" y2="162" stroke="#1e293b" stroke-width="1.5" />
+                <rect x="88" y="88" width="144" height="56" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.4" />
+                <line x1="160" y1="20" x2="160" y2="42" stroke="#1e293b" stroke-width="2" />
+                <circle cx="160" cy="19" r="3" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5" />
+                <polygon points="72,90 160,40 248,90" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
+                <line x1="116" y1="65" x2="116" y2="90" stroke="#94a3b8" stroke-width="1.3" />
+                <line x1="160" y1="40" x2="160" y2="90" stroke="#94a3b8" stroke-width="1.3" />
+                <line x1="204" y1="65" x2="204" y2="90" stroke="#94a3b8" stroke-width="1.3" />
+                <rect x="146" y="106" width="28" height="38" fill="#475569" stroke="#0f172a" stroke-width="2" />
+                <rect x="150" y="112" width="20" height="8" fill="#f59e0b" opacity="0.85" />
+                <rect x="100" y="102" width="32" height="26" fill="#475569" stroke="#0f172a" stroke-width="2" />
+                <line x1="100" y1="109" x2="132" y2="109" stroke="#94a3b8" stroke-width="1.4" />
+                <line x1="100" y1="115" x2="132" y2="115" stroke="#94a3b8" stroke-width="1.4" />
+                <line x1="100" y1="121" x2="132" y2="121" stroke="#94a3b8" stroke-width="1.4" />
+                <rect x="188" y="102" width="32" height="26" fill="#475569" stroke="#0f172a" stroke-width="2" />
+                <line x1="188" y1="109" x2="220" y2="109" stroke="#94a3b8" stroke-width="1.4" />
+                <line x1="188" y1="115" x2="220" y2="115" stroke="#94a3b8" stroke-width="1.4" />
+                <line x1="188" y1="121" x2="220" y2="121" stroke="#94a3b8" stroke-width="1.4" />
+                <path d="M 244 90 V 156 L 254 160" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Elevated concrete foundation, steel shutters, metal roof seams, drainage, and lightning rod.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: ADD CONTEXT (Same rough Original on left -> "Polish the [target]" on right)
+         ========================================================= -->
+    <section class="page-sheet pt-10 border-t-2 border-dashed border-[var(--border)] space-y-6" aria-labelledby="page2-title">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Page 2 &#183; Add context</div>
+          <h2 id="page2-title" class="text-xl font-semibold tracking-tight text-[var(--foreground)]">Same basic sketchâ€”now tell "Polish" what you're aiming for</h2>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">Adding a target turns a vague verb into an intentional result.</p>
+      </header>
+
+      <div class="flex flex-col lg:flex-row items-stretch gap-4 lg:gap-0">
+        <!-- Far Left: Same Basic Original Sketch -->
+        <div class="lg:w-64 xl:w-72 shrink-0 flex flex-col justify-center">
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">Original</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Same rough sketch</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Same rough crooked baseline house sketch">
+                <rect width="320" height="185" fill="#f7f5f0" />
+                <path d="M 18 156 Q 90 151, 162 157 T 302 154" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                <path d="M 48 154 l -3 -8 m 5 8 l 2 -9 m 210 9 l -2 -7 m 5 7 l 3 -6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" />
+                <polygon points="208,42 224,45 219,82 203,80" fill="#d6b4a1" stroke="#4b5563" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 218 36 C 213 28, 229 25, 224 18 C 220 13, 234 11, 231 6" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" />
+                <polygon points="88,88 230,93 226,155 92,154" fill="#fffdf9" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="64,92 158,38 242,95" fill="#e08b6f" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M 68 95 L 158 43 L 238 97" fill="none" stroke="#374151" stroke-width="1" stroke-dasharray="6 4" opacity="0.5" />
+                <polygon points="145,114 173,116 171,155 143,154" fill="#b08968" stroke="#374151" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="165" cy="137" r="2.2" fill="#374151" />
+                <polygon points="103,104 128,106 127,128 102,126" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="115" y1="105" x2="114" y2="127" stroke="#374151" stroke-width="1.4" />
+                <line x1="102" y1="116" x2="128" y2="117" stroke="#374151" stroke-width="1.4" />
+                <polygon points="189,112 215,110 216,136 190,137" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="202" y1="111" x2="203" y2="136" stroke="#374151" stroke-width="1.4" />
+              </svg>
+            </div>
+            <div class="mt-2.5 px-0.5 text-xs font-mono text-[var(--muted-foreground)]">"Polish the [target]"</div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Starting from the exact same rough sketchâ€”this time naming what we actually want improved.
+            </div>
+          </article>
+        </div>
+
+        <!-- Branching Arrows (+ context) -->
+        <div class="hidden lg:flex w-20 shrink-0 flex-col items-center justify-center relative" aria-hidden="true">
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] z-10 whitespace-nowrap">+ target</span>
+          <svg viewBox="0 0 80 360" preserveAspectRatio="none" class="w-full h-full absolute inset-0">
+            <defs>
+              <marker id="arrowHead2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--primary)" />
+              </marker>
+            </defs>
+            <path d="M 4 180 C 38 180, 36 86, 74 86" fill="none" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arrowHead2)" opacity="0.75" />
+            <path d="M 4 180 C 38 180, 36 274, 74 274" fill="none" stroke="var(--primary)" stroke-width="1.6" marker-end="url(#arrowHead2)" opacity="0.75" />
+            <circle cx="6" cy="180" r="3" fill="var(--primary)" opacity="0.85" />
+          </svg>
+        </div>
+
+        <div class="flex lg:hidden items-center justify-center gap-2 py-1 text-xs text-[var(--primary)]" aria-hidden="true">
+          <span>+ target &#8595;</span>
+        </div>
+
+        <!-- Right: 2x2 Grid of Descriptive Targets -->
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
+          <!-- Polish the design -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">"Polish the design"</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Proportions &amp; lines</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Same cottage tuned with balanced architectural proportions and crisp shadow reveals">
+                <rect width="320" height="185" fill="#f8fafc" />
+                <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" opacity="0.55">
+                  <line x1="160" y1="22" x2="160" y2="166" />
+                  <line x1="68" y1="104" x2="252" y2="104" />
+                </g>
+                <line x1="28" y1="154" x2="292" y2="154" stroke="#334155" stroke-width="2" />
+                <rect x="82" y="88" width="156" height="66" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" />
+                <rect x="82" y="88" width="156" height="6" fill="#cbd5e1" />
+                <polygon points="66,88 160,44 254,88" fill="#475569" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="66" y1="88" x2="254" y2="88" stroke="#1e293b" stroke-width="2.4" />
+                <rect x="145" y="104" width="30" height="50" fill="#1e293b" />
+                <rect x="150" y="109" width="20" height="9" fill="#f8fafc" opacity="0.85" />
+                <rect x="100" y="104" width="26" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6" />
+                <line x1="100" y1="118" x2="126" y2="118" stroke="#1e293b" stroke-width="1.2" />
+                <rect x="194" y="104" width="26" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6" />
+                <line x1="194" y1="118" x2="220" y2="118" stroke="#1e293b" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Tunes roof pitch, symmetry, window-to-door datum alignment, and crisp eave shadows.
+            </div>
+          </article>
+
+          <!-- Polish the craftsmanship -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">"Polish the craftsmanship"</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Materials &amp; finish</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Same cottage elevated with fine timber siding, terracotta roof tiles, and stone steps">
+                <rect width="320" height="185" fill="#f6f3ec" />
+                <line x1="22" y1="154" x2="298" y2="154" stroke="#a8a29e" stroke-width="2" />
+                <rect x="204" y="42" width="18" height="42" fill="#9a523e" stroke="#44403c" stroke-width="1.8" />
+                <rect x="201" y="39" width="24" height="5" rx="1" fill="#57534e" />
+                <rect x="88" y="90" width="144" height="64" fill="#fef9f2" stroke="#44403c" stroke-width="2" />
+                <g stroke="#e7dfd3" stroke-width="1.2">
+                  <line x1="90" y1="101" x2="230" y2="101" />
+                  <line x1="90" y1="112" x2="230" y2="112" />
+                  <line x1="90" y1="123" x2="230" y2="123" />
+                  <line x1="90" y1="134" x2="230" y2="134" />
+                  <line x1="90" y1="145" x2="230" y2="145" />
+                </g>
+                <polygon points="72,90 160,38 248,90" fill="#c25e44" stroke="#44403c" stroke-width="2" stroke-linejoin="round" />
+                <line x1="96" y1="76" x2="224" y2="76" stroke="#9a3412" stroke-width="1.2" opacity="0.45" />
+                <line x1="118" y1="63" x2="202" y2="63" stroke="#9a3412" stroke-width="1.2" opacity="0.45" />
+                <line x1="140" y1="50" x2="180" y2="50" stroke="#9a3412" stroke-width="1.2" opacity="0.45" />
+                <rect x="142" y="150" width="36" height="5" rx="1" fill="#78716c" />
+                <rect x="146" y="112" width="28" height="38" fill="#8c583a" stroke="#44403c" stroke-width="1.8" />
+                <rect x="150" y="116" width="20" height="12" fill="#a46c49" stroke="#5c3a25" stroke-width="1" />
+                <rect x="150" y="132" width="20" height="14" fill="#a46c49" stroke="#5c3a25" stroke-width="1" />
+                <circle cx="169" cy="131" r="1.8" fill="#fcd34d" />
+                <rect x="98" y="106" width="34" height="28" fill="#ffffff" stroke="#44403c" stroke-width="1.6" />
+                <rect x="102" y="110" width="26" height="20" fill="#dbeafe" stroke="#78716c" stroke-width="1.2" />
+                <line x1="115" y1="110" x2="115" y2="130" stroke="#78716c" stroke-width="1.2" />
+                <rect x="96" y="134" width="38" height="3" fill="#78716c" />
+                <rect x="188" y="106" width="34" height="28" fill="#ffffff" stroke="#44403c" stroke-width="1.6" />
+                <rect x="192" y="110" width="26" height="20" fill="#dbeafe" stroke="#78716c" stroke-width="1.2" />
+                <line x1="205" y1="110" x2="205" y2="130" stroke="#78716c" stroke-width="1.2" />
+                <rect x="186" y="134" width="38" height="3" fill="#78716c" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Upgrades siding, layered roof tiles, cedar door panels, and a stone thresholdâ€”zero bloat.
+            </div>
+          </article>
+
+          <!-- Polish the curb appeal -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">"Polish the curb appeal"</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Yard &amp; welcome</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Same cottage enhanced with garden path, flower boxes, trees, and welcoming greenery">
+                <rect width="320" height="185" fill="#eef6f1" />
+                <rect x="0" y="150" width="320" height="35" fill="#bbf7d0" />
+                <path d="M 146 154 C 145 166, 132 174, 122 185 L 182 185 C 176 174, 174 166, 174 154 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.2" />
+                <rect x="44" y="126" width="7" height="28" fill="#78513c" />
+                <circle cx="48" cy="112" r="20" fill="#4ade80" stroke="#15803d" stroke-width="1.5" />
+                <circle cx="36" cy="118" r="13" fill="#22c55e" />
+                <rect x="268" y="128" width="7" height="26" fill="#78513c" />
+                <circle cx="272" cy="116" r="18" fill="#4ade80" stroke="#15803d" stroke-width="1.5" />
+                <circle cx="283" cy="122" r="11" fill="#22c55e" />
+                <rect x="204" y="44" width="16" height="40" fill="#d6b4a1" stroke="#374151" stroke-width="1.8" />
+                <rect x="90" y="90" width="140" height="64" fill="#fffdf9" stroke="#374151" stroke-width="1.8" />
+                <polygon points="74,90 160,40 246,90" fill="#e08b6f" stroke="#374151" stroke-width="1.8" stroke-linejoin="round" />
+                <rect x="146" y="114" width="28" height="40" fill="#0f766e" stroke="#374151" stroke-width="1.8" />
+                <circle cx="168" cy="135" r="2" fill="#fef08a" />
+                <circle cx="180" cy="118" r="3" fill="#fde047" stroke="#b45309" stroke-width="1.2" />
+                <rect x="104" y="106" width="26" height="24" fill="#dbeafe" stroke="#374151" stroke-width="1.8" />
+                <rect x="101" y="130" width="32" height="6" rx="1" fill="#92400e" />
+                <circle cx="107" cy="128" r="3.2" fill="#f43f5e" />
+                <circle cx="115" cy="127" r="3.5" fill="#fb923c" />
+                <circle cx="123" cy="128" r="3.2" fill="#f43f5e" />
+                <rect x="190" y="106" width="26" height="24" fill="#dbeafe" stroke="#374151" stroke-width="1.8" />
+                <rect x="187" y="130" width="32" height="6" rx="1" fill="#92400e" />
+                <circle cx="193" cy="128" r="3.2" fill="#f43f5e" />
+                <circle cx="201" cy="127" r="3.5" fill="#fb923c" />
+                <circle cx="209" cy="128" r="3.2" fill="#f43f5e" />
+                <ellipse cx="96" cy="152" rx="14" ry="7" fill="#16a34a" />
+                <ellipse cx="224" cy="152" rx="14" ry="7" fill="#16a34a" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Leaves the structure aloneâ€”adds a stone path, trees, flower boxes, and porch lantern.
+            </div>
+          </article>
+
+          <!-- Polish the lighting & mood -->
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">"Polish the lighting &amp; mood"</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Warmth &amp; atmosphere</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Same cottage at twilight with warm glowing windows and inviting golden light">
+                <defs>
+                  <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e293b" />
+                    <stop offset="65%" stop-color="#334155" />
+                    <stop offset="100%" stop-color="#7c2d12" stop-opacity="0.55" />
+                  </linearGradient>
+                  <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="320" height="185" fill="url(#duskSky)" />
+                <circle cx="58" cy="36" r="10" fill="#fef08a" opacity="0.9" />
+                <circle cx="63" cy="33" r="9" fill="#1e293b" />
+                <circle cx="256" cy="32" r="1.4" fill="#fef9c3" opacity="0.8" />
+                <circle cx="280" cy="48" r="1.2" fill="#fef9c3" opacity="0.7" />
+                <circle cx="96" cy="24" r="1.2" fill="#fef9c3" opacity="0.7" />
+                <rect x="0" y="154" width="320" height="31" fill="#0f172a" />
+                <polygon points="104,134 130,134 140,174 92,174" fill="#fde047" opacity="0.14" />
+                <polygon points="190,134 216,134 228,174 180,174" fill="#fde047" opacity="0.14" />
+                <polygon points="146,154 174,154 184,185 136,185" fill="#fb923c" opacity="0.22" />
+                <rect x="204" y="44" width="16" height="40" fill="#64748b" stroke="#0f172a" stroke-width="1.8" />
+                <rect x="90" y="90" width="140" height="64" fill="#475569" stroke="#0f172a" stroke-width="1.8" />
+                <polygon points="74,90 160,40 246,90" fill="#7c2d12" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round" />
+                <rect x="146" y="114" width="28" height="40" fill="#78350f" stroke="#0f172a" stroke-width="1.8" />
+                <rect x="150" y="118" width="20" height="10" fill="#fde047" />
+                <circle cx="117" cy="121" r="28" fill="url(#windowGlow)" />
+                <circle cx="203" cy="121" r="28" fill="url(#windowGlow)" />
+                <rect x="104" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8" />
+                <line x1="117" y1="108" x2="117" y2="134" stroke="#78350f" stroke-width="1.4" />
+                <line x1="104" y1="121" x2="130" y2="121" stroke="#78350f" stroke-width="1.4" />
+                <rect x="190" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8" />
+                <line x1="203" y1="108" x2="203" y2="134" stroke="#78350f" stroke-width="1.4" />
+                <line x1="190" y1="121" x2="216" y2="121" stroke="#78350f" stroke-width="1.4" />
+              </svg>
+            </div>
+            <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+              Same house geometryâ€”transforms the feeling purely through dusk light and warm windows.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: WHAT IS THE BEST HOUSE? (Verb + Context + Guardrail)
+         ========================================================= -->
+    <section class="pt-10 border-t-2 border-dashed border-[var(--border)] space-y-8 pb-12" aria-labelledby="page3-title">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[var(--border)]">
+        <div class="space-y-1">
+          <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Page 3 &#183; What is the best house?</div>
+          <h2 id="page3-title" class="text-xl font-semibold tracking-tight text-[var(--foreground)]">Combine the right verbs, name the target, and add one guardrail</h2>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">No single word gets you hereâ€”intent + constraint does.</p>
+      </header>
+
+      <!-- Original -> Formula Arrow -> The Best Balanced House -->
+      <div class="flex flex-col lg:flex-row items-stretch gap-5 lg:gap-0">
+        <!-- Left: Same Basic Original -->
+        <div class="lg:w-64 xl:w-72 shrink-0 flex flex-col justify-center">
+          <article class="group relative flex flex-col min-w-0" tabindex="0">
+            <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">Original</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Start here</span>
+            </header>
+            <div class="stage-card rounded-xl overflow-hidden">
+              <svg viewBox="0 0 320 185" class="w-full h-auto block" role="img" aria-label="Rough crooked baseline house sketch">
+                <rect width="320" height="185" fill="#f7f5f0" />
+                <path d="M 18 156 Q 90 151, 162 157 T 302 154" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                <path d="M 48 154 l -3 -8 m 5 8 l 2 -9 m 210 9 l -2 -7 m 5 7 l 3 -6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" />
+                <polygon points="208,42 224,45 219,82 203,80" fill="#d6b4a1" stroke="#4b5563" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 218 36 C 213 28, 229 25, 224 18 C 220 13, 234 11, 231 6" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" />
+                <polygon points="88,88 230,93 226,155 92,154" fill="#fffdf9" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="64,92 158,38 242,95" fill="#e08b6f" stroke="#374151" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M 68 95 L 158 43 L 238 97" fill="none" stroke="#374151" stroke-width="1" stroke-dasharray="6 4" opacity="0.5" />
+                <polygon points="145,114 173,116 171,155 143,154" fill="#b08968" stroke="#374151" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="165" cy="137" r="2.2" fill="#374151" />
+                <polygon points="103,104 128,106 127,128 102,126" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="115" y1="105" x2="114" y2="127" stroke="#374151" stroke-width="1.4" />
+                <line x1="102" y1="116" x2="128" y2="117" stroke="#374151" stroke-width="1.4" />
+                <polygon points="189,112 215,110 216,136 190,137" fill="#dbeafe" stroke="#374151" stroke-width="2" />
+                <line x1="202" y1="111" x2="203" y2="136" stroke="#374151" stroke-width="1.4" />
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <!-- Straight Formula Arrow -->
+        <div class="hidden lg:flex w-28 shrink-0 flex-col items-center justify-center relative px-2" aria-hidden="true">
+          <div class="text-xs font-medium text-center px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] z-10 leading-tight">
+            verb + target<br />+ guardrail
+          </div>
+          <svg viewBox="0 0 112 40" class="w-full h-10 absolute">
+            <defs>
+              <marker id="arrowHead3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--success)" />
+              </marker>
+            </defs>
+            <line x1="4" y1="20" x2="104" y2="20" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arrowHead3)" />
+          </svg>
+        </div>
+
+        <div class="flex lg:hidden items-center justify-center gap-2 py-1 text-xs text-[var(--success)]" aria-hidden="true">
+          <span>verb + target + guardrail &#8595;</span>
+        </div>
+
+        <!-- Right: The Best Balanced House -->
+        <div class="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
+          <div class="xl:col-span-7">
+            <article class="group relative flex flex-col min-w-0" tabindex="0">
+              <header class="flex items-baseline justify-between gap-2 mb-2 px-0.5">
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">The Balanced House</h3>
+                <span class="text-xs font-medium text-[var(--success)]">Built to live in</span>
+              </header>
+              <div class="stage-card rounded-xl overflow-hidden">
+                <svg viewBox="0 0 420 230" class="w-full h-auto block" role="img" aria-label="Harmonious well-crafted cottage combining clean proportions, warm timber materials, inviting garden path, storm-tight metal roof, and golden hour warmth">
+                  <defs>
+                    <linearGradient id="bestSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e0eef7" />
+                      <stop offset="68%" stop-color="#f7efe3" />
+                      <stop offset="100%" stop-color="#fde8c8" />
+                    </linearGradient>
+                    <radialGradient id="bestWarmth" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.5" />
+                      <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Golden afternoon sky -->
+                  <rect width="420" height="230" fill="url(#bestSky)" />
+                  <!-- Soft warm sun glow behind roofline -->
+                  <circle cx="328" cy="56" r="24" fill="#fef3c7" opacity="0.85" />
+                  <!-- Ground & soft green yard -->
+                  <rect x="0" y="186" width="420" height="44" fill="#c7e2c7" />
+                  <line x1="0" y1="186" x2="420" y2="186" stroke="#8fb392" stroke-width="1.5" />
+                  <!-- Flush stone walkway (streamlined entry, no awkward steps) -->
+                  <path d="M 192 186 C 190 202, 174 214, 160 230 L 246 230 C 236 214, 230 202, 228 186 Z" fill="#e5e0d8" stroke="#a8a29e" stroke-width="1.2" />
+                  <line x1="187" y1="200" x2="233" y2="200" stroke="#c7c0b6" stroke-width="1.2" />
+                  <line x1="176" y1="215" x2="240" y2="215" stroke="#c7c0b6" stroke-width="1.2" />
+
+                  <!-- Framing natural trees -->
+                  <rect x="64" y="152" width="8" height="36" fill="#6b4f3b" />
+                  <circle cx="68" cy="136" r="24" fill="#5c9e6c" stroke="#3b6e49" stroke-width="1.4" />
+                  <circle cx="52" cy="144" r="15" fill="#4c8c5c" />
+
+                  <rect x="348" y="154" width="8" height="34" fill="#6b4f3b" />
+                  <circle cx="352" cy="140" r="21" fill="#5c9e6c" stroke="#3b6e49" stroke-width="1.4" />
+                  <circle cx="366" cy="147" r="13" fill="#4c8c5c" />
+
+                  <!-- Sturdy raised stone foundation plinth (hardened without looking like a bunker) -->
+                  <rect x="114" y="176" width="192" height="12" fill="#78716c" stroke="#44403c" stroke-width="1.6" />
+                  <!-- Brick chimney with neat rain cap -->
+                  <rect x="268" y="48" width="22" height="52" fill="#9a523e" stroke="#44403c" stroke-width="1.8" />
+                  <rect x="264" y="44" width="30" height="5" rx="1" fill="#44403c" />
+
+                  <!-- Well-proportioned warm clapboard cottage body -->
+                  <rect x="118" y="106" width="184" height="70" fill="#fffaf2" stroke="#44403c" stroke-width="2" />
+                  <g stroke="#ece3d5" stroke-width="1.2">
+                    <line x1="120" y1="118" x2="300" y2="118" />
+                    <line x1="120" y1="130" x2="300" y2="130" />
+                    <line x1="120" y1="142" x2="300" y2="142" />
+                    <line x1="120" y1="154" x2="300" y2="154" />
+                    <line x1="120" y1="166" x2="300" y2="166" />
+                  </g>
+                  <!-- Crisp eave shadow band (refined architectural proportion) -->
+                  <rect x="118" y="106" width="184" height="6" fill="#d6ccc0" opacity="0.7" />
+
+                  <!-- Standing-seam architectural terracotta roof + clean gutter -->
+                  <polygon points="98,106 210,44 322,106" fill="#b8563c" stroke="#44403c" stroke-width="2" stroke-linejoin="round" />
+                  <g stroke="#8f3f29" stroke-width="1.2" opacity="0.5">
+                    <line x1="154" y1="75" x2="154" y2="106" />
+                    <line x1="210" y1="44" x2="210" y2="106" />
+                    <line x1="266" y1="75" x2="266" y2="106" />
+                  </g>
+                  <line x1="98" y1="106" x2="322" y2="106" stroke="#44403c" stroke-width="2.4" />
+                  <!-- Subtle storm downspout -->
+                  <path d="M 316 106 V 182 L 325 186" fill="none" stroke="#57534e" stroke-width="1.8" stroke-linecap="round" />
+
+                  <!-- Warm welcoming cedar door with transom + brass lantern -->
+                  <rect x="192" y="122" width="36" height="54" fill="#7c4a2d" stroke="#44403c" stroke-width="1.8" />
+                  <rect x="197" y="127" width="26" height="12" fill="#fef08a" stroke="#5c3a25" stroke-width="1.1" />
+                  <rect x="197" y="144" width="26" height="24" fill="#925a39" stroke="#5c3a25" stroke-width="1" />
+                  <circle cx="222" cy="154" r="2" fill="#fde047" />
+                  <!-- Warm lantern glow -->
+                  <circle cx="236" cy="134" r="14" fill="url(#bestWarmth)" />
+                  <rect x="233" y="130" width="6" height="8" rx="1" fill="#fde047" stroke="#92400e" stroke-width="1.2" />
+
+                  <!-- Balanced tall windows aligned strictly to door top, warm interior glow & flower boxes -->
+                  <rect x="134" y="122" width="40" height="36" fill="#ffffff" stroke="#44403c" stroke-width="1.6" />
+                  <rect x="138" y="126" width="32" height="28" fill="#fef3c7" stroke="#78716c" stroke-width="1.1" />
+                  <line x1="154" y1="126" x2="154" y2="154" stroke="#78716c" stroke-width="1.1" />
+                  <line x1="138" y1="140" x2="170" y2="140" stroke="#78716c" stroke-width="1.1" />
+                  <rect x="132" y="158" width="44" height="6" rx="1" fill="#7c4a2d" />
+                  <circle cx="140" cy="156" r="3.4" fill="#e11d48" />
+                  <circle cx="150" cy="155" r="3.8" fill="#f97316" />
+                  <circle cx="160" cy="156" r="3.4" fill="#e11d48" />
+                  <circle cx="168" cy="157" r="3" fill="#22c55e" />
+
+                  <rect x="246" y="122" width="40" height="36" fill="#ffffff" stroke="#44403c" stroke-width="1.6" />
+                  <rect x="250" y="126" width="32" height="28" fill="#fef3c7" stroke="#78716c" stroke-width="1.1" />
+                  <line x1="266" y1="126" x2="266" y2="154" stroke="#78716c" stroke-width="1.1" />
+                  <line x1="250" y1="140" x2="282" y2="140" stroke="#78716c" stroke-width="1.1" />
+                  <rect x="244" y="158" width="44" height="6" rx="1" fill="#7c4a2d" />
+                  <circle cx="252" cy="156" r="3.4" fill="#e11d48" />
+                  <circle cx="262" cy="155" r="3.8" fill="#f97316" />
+                  <circle cx="272" cy="156" r="3.4" fill="#e11d48" />
+                  <circle cx="280" cy="157" r="3" fill="#22c55e" />
+
+                  <!-- Soft natural shrubs anchoring base -->
+                  <ellipse cx="122" cy="184" rx="16" ry="7" fill="#3f8f54" />
+                  <ellipse cx="298" cy="184" rx="16" ry="7" fill="#3f8f54" />
+                </svg>
+              </div>
+              <div role="tooltip" class="hover-tip pointer-events-none absolute left-0 right-0 top-full mt-2 z-20 rounded-md px-3 py-2 text-xs bg-[var(--foreground)] text-[var(--background)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150">
+                Clean proportions + warm clapboard craft + standing-seam roof &amp; stone plinth + flush garden pathâ€”still a humble cottage.
+              </div>
+            </article>
+          </div>
+
+          <!-- Prompt Breakdown alongside the Best House (clean, unboxed typographic list) -->
+          <div class="xl:col-span-5 space-y-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">The prompt that built it</div>
+              <p class="text-sm leading-relaxed font-mono text-[var(--foreground)]">
+                "Clean up the proportions, polish the craftsmanship and curb appeal, harden the roof and foundation â€” keep it a modest cottage."
+              </p>
+            </div>
+
+            <dl class="space-y-2.5 pt-3 border-t border-[var(--border)] text-xs">
+              <div class="flex gap-2">
+                <dt class="font-semibold text-[var(--foreground)] w-24 shrink-0">Verbs</dt>
+                <dd class="text-[var(--muted-foreground)]">Pick exact moves (<span class="text-[var(--foreground)]">clean up</span>, <span class="text-[var(--foreground)]">polish</span>, <span class="text-[var(--foreground)]">harden</span>) instead of one vague wish.</dd>
+              </div>
+              <div class="flex gap-2">
+                <dt class="font-semibold text-[var(--foreground)] w-24 shrink-0">Targets</dt>
+                <dd class="text-[var(--muted-foreground)]">Aim each verb at a specific part (proportions, craftsmanship, curb appeal, roof).</dd>
+              </div>
+              <div class="flex gap-2">
+                <dt class="font-semibold text-[var(--foreground)] w-24 shrink-0">Guardrail</dt>
+                <dd class="text-[var(--muted-foreground)]"><span class="text-[var(--foreground)]">"Keep it a modest cottage"</span> stops the AI from turning it into a sparkly mansion.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom takeaway: "Best" depends on your goal -->
+      <div class="pt-6 border-t border-[var(--border)] grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+        <div class="space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Best for a quick fix</div>
+          <p class="text-[var(--muted-foreground)]">Don't ask for polishâ€”say <span class="font-mono text-[var(--foreground)]">"Clean up the alignment, don't redesign it."</span></p>
+        </div>
+        <div class="space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Best for rough conditions</div>
+          <p class="text-[var(--muted-foreground)]">Say <span class="font-mono text-[var(--foreground)]">"Harden the weak spots and tighten the clutter."</span></p>
+        </div>
+        <div class="space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Best for high craft</div>
+          <p class="text-[var(--muted-foreground)]">Say <span class="font-mono text-[var(--foreground)]">"Polish the [specific part] â€” keep the original identity."</span></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
+
