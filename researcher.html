@@ -481,10 +481,11 @@
         <span id="hud-score" class="text-sm font-semibold text-[var(--foreground)]">0 pts</span>
         <select id="mode-select" aria-label="Choose game edition or level"
           class="font-sans text-xs font-semibold rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)] cursor-pointer">
-          <option value="spire">Spire Run (I &rarr; II &rarr; III)</option>
-          <option value="level1">Level 1: Core Edit Verbs</option>
-          <option value="level2">Level 2: Everyday AI Moves</option>
-          <option value="level3">Level 3: Researcher Deck (16)</option>
+          <option value="spire">Spire Run (I &rarr; II &rarr; III &rarr; IV)</option>
+          <option value="level1">Level 1: Core Edit Verbs (6)</option>
+          <option value="level2">Level 2: Less, But Better (5)</option>
+          <option value="level3">Level 3: Terse Variations (5)</option>
+          <option value="level4">Level 4: Researcher Deck (15)</option>
           <option value="lauren">Extra Level: Lauren (@poteto)</option>
           <option value="verbtarget">Extra: 2-Row Verb &times; Target</option>
         </select>
@@ -784,20 +785,26 @@
       sharpen: 'makes AI replace soft hedges with punch and an unmistakable point',
       streamline: 'makes AI collapse extra steps into one smooth, simple path',
       harden: 'makes AI guard against real-world storms, failures, and edge cases',
-      // Level 2 Everyday AI Moves
-      tldr: 'makes AI distill a bloated wall of info down to the single headline takeaway',
-      deslop: 'makes AI strip out robotic buzzwords, emojis, and fake LinkedIn hype',
+      // Level 2 Less, But Better (5 Visual + Text close cousins)
+      clarity: 'makes AI keep all real options while replacing vague labels and pronouns with exact who/what/when',
+      simplicity: 'makes AI hide technical complexity and jargon behind one effortless everyday control or explanation',
+      minimalism: 'makes AI strip ornaments, badges, and extra words down to stark form and open whitespace',
+      tldr: 'makes AI skip the backstory and compress everything into the single bottom-line takeaway',
+      deslop: 'makes AI strip out robotic buzzwords, purple-sparkle clichés, and fake hype',
+      // Level 3 Terse Variations (5 short & direct close cousins)
+      terse: 'makes AI strip all filler down to ultra-clipped telegram fragments',
+      blunt: 'makes AI drop apologies and softening for unvarnished, straight-shooting candor',
+      bluf: 'makes AI put the decision on line one and brief context on line two',
+      actionable: 'makes AI turn backstory into concrete numbered steps to execute right now',
+      scannable: 'makes AI format key facts into bold labeled lines for a 2-second skim',
+      // Extras / legacy
       humanize: 'makes AI turn stiff corporate robot phrasing into warm natural speech',
-      eli5: 'makes AI translate dense jargon into a simple explanation a 5-year-old gets',
-      tonedown: 'makes AI cool an angry rant into a calm, diplomatic message',
-      roast: 'makes AI playfully tear apart weak ideas with sharp comedic honesty',
       simplify: 'makes AI translate dense jargon into plain everyday mechanics',
-      // Level 3 Anthropic / OpenAI Researcher Deck (16 combined moves)
+      // Level 4 Anthropic / OpenAI Researcher Deck (15 combined moves)
       steelman: 'makes AI argue the strongest possible case for the opposing side',
       firstprinciples: 'makes AI ignore how others price or do it and rebuild from raw unit facts',
       falsify: 'makes AI design a concrete test to try to disprove your own guess',
       rubric: 'makes AI grade against explicit scored criteria instead of vague praise',
-      terse: 'makes AI strip all pleasantries and answer in clipped, bare essentials',
       decompose: 'makes AI split one big fuzzy goal into clean, bite-sized steps',
       reframe: 'makes AI diagnose a different root problem instead of patching the symptom',
       restate: 'makes AI echo your goal and constraints back to confirm before acting',
@@ -832,10 +839,11 @@
     const DISPLAY_NAMES = {
       polish: 'Polish', cleanup: 'Clean up', tighten: 'Tighten', sharpen: 'Sharpen',
       streamline: 'Streamline', harden: 'Harden',
-      tldr: 'TL;DR', deslop: 'Deslop', humanize: 'Humanize', eli5: 'ELI5', tonedown: 'Tone down', roast: 'Roast',
-      simplify: 'Simplify',
+      clarity: 'Clarity', simplicity: 'Simplicity', minimalism: 'Minimalism', tldr: 'TL;DR', deslop: 'Deslop',
+      terse: 'Terse', blunt: 'Blunt', bluf: 'BLUF', actionable: 'Actionable', scannable: 'Scannable',
+      humanize: 'Humanize', simplify: 'Simplify',
       steelman: 'Steelman', firstprinciples: 'First principles', falsify: 'Falsify', rubric: 'Rubric',
-      terse: 'Terse', decompose: 'Decompose', reframe: 'Reframe', restate: 'Restate', socratic: 'Socratic',
+      decompose: 'Decompose', reframe: 'Reframe', restate: 'Restate', socratic: 'Socratic',
       redteam: 'Red-team', premortem: 'Pre-mortem', escapehatch: 'Escape hatch', calibrated: 'Calibrated',
       verifiable: 'Verifiable', unslop: 'Unslop', invariants: 'Invariants', fewshot: 'Few-shot',
       coyote: 'Coyote time', hitstop: 'Hitstop', impactframe: 'Impact frame', perceived: 'Perceived latency',
@@ -845,10 +853,11 @@
     };
 
     const STANDARD_ROOT_VERBS = ['polish', 'cleanup', 'tighten', 'sharpen', 'streamline', 'harden'];
-    const EVERYDAY_ROOT_VERBS = ['tldr', 'deslop', 'humanize', 'eli5', 'tonedown', 'roast'];
+    const LESS_ROOT_VERBS = ['clarity', 'simplicity', 'minimalism', 'tldr', 'deslop'];
+    const TERSE_ROOT_VERBS = ['terse', 'blunt', 'bluf', 'actionable', 'scannable'];
     const RESEARCHER_ROOT_VERBS = [
       'steelman', 'firstprinciples', 'falsify', 'rubric', 'reframe', 'socratic',
-      'terse', 'decompose', 'restate', 'redteam', 'premortem', 'escapehatch',
+      'decompose', 'restate', 'redteam', 'premortem', 'escapehatch',
       'calibrated', 'verifiable', 'invariants', 'fewshot'
     ];
     const LAUREN_ROOT_VERBS = [
@@ -1105,6 +1114,27 @@
     const SVG_LATENCY_BEFORE = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f8fafc"/><rect x="24" y="20" width="272" height="145" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="160" cy="80" r="14" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="55 25"/><text x="160" y="120" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700" font-family="sans-serif">1.8s blank white screen...</text><text x="160" y="140" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="sans-serif">Nothing paints until every photo finishes</text></svg>`;
     const SVG_LATENCY_AFTER = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f8fafc"/><rect x="24" y="20" width="272" height="145" rx="10" fill="#ffffff" stroke="#06b6d4" stroke-width="1.8"/><text x="40" y="48" fill="#0f172a" font-size="14" font-weight="800" font-family="sans-serif">Sourdough Recipe</text><text x="180" y="47" fill="#0891b2" font-size="10" font-weight="700" font-family="sans-serif">Instant paint (0.1s)</text><rect x="40" y="64" width="240" height="16" rx="4" fill="#e2e8f0"/><rect x="40" y="88" width="196" height="16" rx="4" fill="#e2e8f0"/><rect x="40" y="112" width="222" height="16" rx="4" fill="#f1f5f9"/><text x="40" y="148" fill="#0891b2" font-size="10" font-weight="700" font-family="sans-serif">Same 1.8s server — skeleton + stream feels 3&times; faster</text></svg>`;
 
+    // --- LEVEL 2 ("LESS, BUT BETTER") VISUAL SVGs (Paired side-by-side with Text!) ---
+    const SVG_L2_CLARITY_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f1f5f9"/><rect x="24" y="14" width="272" height="122" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><text x="42" y="44" fill="#94a3b8" font-size="14" font-weight="700" font-family="sans-serif">Order Status</text><text x="42" y="66" fill="#94a3b8" font-size="12" font-family="sans-serif">Item will be billed soon*</text><rect x="42" y="84" width="112" height="32" rx="6" fill="#e2e8f0"/><text x="98" y="105" text-anchor="middle" fill="#64748b" font-size="13" font-weight="700" font-family="sans-serif">Continue</text><rect x="166" y="84" width="112" height="32" rx="6" fill="#e2e8f0"/><text x="222" y="105" text-anchor="middle" fill="#64748b" font-size="13" font-weight="700" font-family="sans-serif">Proceed</text></svg>`;
+    const SVG_L2_CLARITY_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f1f5f9"/><rect x="24" y="14" width="272" height="122" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="42" y="44" fill="#0f172a" font-size="16" font-weight="800" font-family="sans-serif">Total: $18 (one-time)</text><text x="42" y="65" fill="#475569" font-size="12" font-family="sans-serif">Charged today · No subscription</text><rect x="42" y="84" width="138" height="32" rx="6" fill="#059669"/><text x="111" y="105" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">Pay $18 Now</text><rect x="192" y="84" width="86" height="32" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="235" y="105" text-anchor="middle" fill="#334155" font-size="13" font-weight="600" font-family="sans-serif">Cancel</text></svg>`;
+
+    const SVG_L2_SIMPLICITY_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#1e293b"/><text x="22" y="26" fill="#94a3b8" font-size="12" font-weight="700" font-family="sans-serif">ESPRESSO CONTROL (PRO)</text><g fill="#0f172a" stroke="#475569" stroke-width="1.5"><rect x="22" y="34" width="86" height="30" rx="4"/><rect x="117" y="34" width="86" height="30" rx="4"/><rect x="212" y="34" width="86" height="30" rx="4"/><rect x="22" y="74" width="86" height="30" rx="4"/><rect x="117" y="74" width="86" height="30" rx="4"/><rect x="212" y="74" width="86" height="30" rx="4"/></g><g fill="#38bdf8" font-size="12" font-family="monospace" text-anchor="middle"><text x="65" y="54">9.2 BAR</text><text x="160" y="54">PID 93C</text><text x="255" y="54">PRE 4.5s</text><text x="65" y="94">FLOW 2.1</text><text x="160" y="94">TAMP 18g</text><text x="255" y="94">VALVE B</text></g><text x="160" y="132" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="sans-serif">6 settings before 1 cup of coffee</text></svg>`;
+    const SVG_L2_SIMPLICITY_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f8fafc"/><circle cx="104" cy="75" r="42" fill="#0f172a"/><text x="104" y="80" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800" font-family="sans-serif">BREW</text><rect x="176" y="40" width="112" height="30" rx="15" fill="#e2e8f0"/><text x="232" y="60" text-anchor="middle" fill="#334155" font-size="13" font-weight="700" font-family="sans-serif">Mild</text><rect x="176" y="80" width="112" height="30" rx="15" fill="#4f46e5"/><text x="232" y="100" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Strong</text></svg>`;
+
+    const SVG_L2_MINIMAL_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#fef3c7"/><rect x="12" y="10" width="296" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="3"/><rect x="20" y="18" width="280" height="114" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="106" cy="75" r="36" fill="#ffffff" stroke="#92400e" stroke-width="4"/><line x1="106" y1="75" x2="106" y2="50" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><line x1="106" y1="75" x2="128" y2="75" stroke="#92400e" stroke-width="3" stroke-linecap="round"/><rect x="28" y="24" width="46" height="22" rx="11" fill="#ef4444"/><text x="51" y="39" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">NEW</text><rect x="160" y="28" width="126" height="24" rx="12" fill="#dc2626"/><text x="223" y="44" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">LUXURY EDITION</text><text x="162" y="76" fill="#78350f" font-size="14" font-weight="800" font-family="sans-serif">SWISS HERITAGE</text><text x="162" y="96" fill="#92400e" font-size="12" font-family="sans-serif">Waterproof · Steel</text><rect x="160" y="104" width="122" height="20" rx="4" fill="#fde68a" stroke="#d97706"/><text x="221" y="118" text-anchor="middle" fill="#78350f" font-size="12" font-weight="700" font-family="sans-serif">LIMITED RUN</text></svg>`;
+    const SVG_L2_MINIMAL_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#fafafa"/><circle cx="160" cy="64" r="32" fill="none" stroke="#18181b" stroke-width="2"/><line x1="160" y1="64" x2="160" y2="43" stroke="#18181b" stroke-width="2" stroke-linecap="round"/><line x1="160" y1="64" x2="177" y2="64" stroke="#18181b" stroke-width="2" stroke-linecap="round"/><circle cx="160" cy="64" r="2.5" fill="#18181b"/><text x="160" y="122" text-anchor="middle" fill="#52525b" font-size="13" letter-spacing="3" font-family="sans-serif">09:41</text></svg>`;
+
+    const SVG_L2_DESLOP_BEFORE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l2SlopBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="55%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#db2777"/></linearGradient><linearGradient id="l2SlopBtn" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs><rect width="320" height="150" fill="url(#l2SlopBg)"/><rect x="28" y="16" width="264" height="118" rx="14" fill="#1e1b4b" fill-opacity="0.72" stroke="#f0abfc" stroke-width="2"/><text x="160" y="48" text-anchor="middle" fill="#fde047" font-size="14" font-weight="800" font-family="sans-serif">UNLEASH SYNERGY!</text><text x="160" y="72" text-anchor="middle" fill="#f5d0fe" font-size="12" font-family="sans-serif">Next-Gen Artisanal Baking</text><rect x="92" y="88" width="136" height="30" rx="15" fill="url(#l2SlopBtn)"/><text x="160" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">ELEVATE NOW</text><path d="M 46 34 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#fde047"/><path d="M 274 30 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#f472b6"/></svg>`;
+    const SVG_L2_DESLOP_AFTER = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f8fafc"/><rect x="28" y="16" width="264" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="48" y="52" fill="#0f172a" font-size="17" font-weight="800" font-family="sans-serif">Oak Street Bakery</text><text x="48" y="76" fill="#475569" font-size="12.5" font-family="sans-serif">Fresh bread &amp; coffee · Open 7–3</text><rect x="48" y="92" width="102" height="28" rx="6" fill="#0f172a"/><text x="99" y="111" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">See Menu</text></svg>`;
+
+    // Same-Baseline BrewMax Coffee Offer SVGs (for Level 2 Live Mastery Test!)
+    const SVG_BREW_BASE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bmBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="55%" stop-color="#7e22ce"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs><rect width="320" height="150" fill="url(#bmBg)"/><rect x="12" y="10" width="296" height="130" rx="10" fill="#1e1b4b" stroke="#f59e0b" stroke-width="2.5"/><rect x="20" y="18" width="112" height="20" rx="10" fill="#ef4444"/><text x="76" y="32" text-anchor="middle" fill="#fef08a" font-size="12" font-weight="900" font-family="sans-serif">50% OFF!!!</text><text x="20" y="56" fill="#fde047" font-size="13" font-weight="800" font-family="sans-serif">UNLEASH SYNERGY BREW</text><text x="20" y="74" fill="#f5d0fe" font-size="12" font-family="monospace">9.2 BAR · PID 93C · TDS 1.4</text><text x="20" y="92" fill="#cbd5e1" font-size="12" font-family="sans-serif">Billed soon* · See FAQ A–D</text><rect x="20" y="102" width="124" height="26" rx="6" fill="#94a3b8"/><text x="82" y="119" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" font-family="sans-serif">Continue</text><rect x="156" y="102" width="124" height="26" rx="6" fill="#94a3b8"/><text x="218" y="119" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" font-family="sans-serif">Proceed</text><path d="M 284 22 l 3 7 l 7 3 l -7 3 l -3 7 l -3 -7 l -7 -3 l 7 -3 z" fill="#fde047"/></svg>`;
+    const SVG_BREW_DESLOP = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f8fafc"/><rect x="14" y="12" width="292" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="26" y="36" fill="#dc2626" font-size="12" font-weight="800" font-family="sans-serif">50% OFF FIRST MONTH</text><text x="26" y="56" fill="#0f172a" font-size="15" font-weight="800" font-family="sans-serif">BrewMax Espresso Plan</text><text x="26" y="76" fill="#475569" font-size="12" font-family="monospace">9.2 BAR · PID 93C · TDS 1.4</text><text x="26" y="94" fill="#64748b" font-size="12" font-family="sans-serif">Recurring billing* · FAQ A–D</text><rect x="26" y="104" width="120" height="24" rx="5" fill="#0f172a"/><text x="86" y="120" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Continue</text><rect x="156" y="104" width="120" height="24" rx="5" fill="#e2e8f0"/><text x="216" y="120" text-anchor="middle" fill="#334155" font-size="12" font-weight="700" font-family="sans-serif">Proceed</text></svg>`;
+    const SVG_BREW_TLDR = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f1f5f9"/><rect x="16" y="14" width="288" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="32" y="50" fill="#059669" font-size="12" font-weight="800" font-family="sans-serif">BOTTOM LINE</text><text x="32" y="82" fill="#0f172a" font-size="22" font-weight="800" font-family="sans-serif">$49/mo Espresso</text><text x="32" y="108" fill="#475569" font-size="13" font-family="sans-serif">50% off month 1 · Cancel anytime</text></svg>`;
+    const SVG_BREW_MINIMAL = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#fafafa"/><circle cx="160" cy="54" r="22" fill="none" stroke="#18181b" stroke-width="2"/><line x1="182" y1="54" x2="190" y2="54" stroke="#18181b" stroke-width="2"/><text x="160" y="104" text-anchor="middle" fill="#18181b" font-size="16" font-weight="600" letter-spacing="2" font-family="sans-serif">BREWMAX</text><text x="160" y="126" text-anchor="middle" fill="#71717a" font-size="12" font-family="sans-serif">$49 / month</text></svg>`;
+    const SVG_BREW_SIMPLE = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f8fafc"/><rect x="16" y="12" width="288" height="126" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="88" cy="75" r="36" fill="#0f172a"/><text x="88" y="80" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="sans-serif">BREW</text><text x="146" y="46" fill="#0f172a" font-size="14" font-weight="800" font-family="sans-serif">One-Button Coffee</text><text x="146" y="68" fill="#475569" font-size="12" font-family="sans-serif">Auto-heats every cup.</text><rect x="146" y="84" width="66" height="28" rx="14" fill="#e2e8f0"/><text x="179" y="103" text-anchor="middle" fill="#334155" font-size="12" font-weight="700" font-family="sans-serif">Mild</text><rect x="220" y="84" width="70" height="28" rx="14" fill="#4f46e5"/><text x="255" y="103" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Strong</text></svg>`;
+    const SVG_BREW_CLARITY = `<svg viewBox="0 0 320 150" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="150" fill="#f1f5f9"/><rect x="16" y="12" width="288" height="126" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/><text x="30" y="38" fill="#0f172a" font-size="15" font-weight="800" font-family="sans-serif">$24.50 first mo, then $49/mo</text><text x="30" y="60" fill="#475569" font-size="12" font-family="sans-serif">Order by Friday for Monday delivery.</text><text x="30" y="78" fill="#475569" font-size="12" font-family="sans-serif">Renews monthly · Cancel in 1 click.</text><rect x="30" y="94" width="154" height="30" rx="6" fill="#059669"/><text x="107" y="114" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="sans-serif">Start Plan ($24.50)</text><rect x="196" y="94" width="92" height="30" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.5"/><text x="242" y="114" text-anchor="middle" fill="#334155" font-size="12" font-weight="600" font-family="sans-serif">Not Now</text></svg>`;
+
     const VISUAL_SET = new Set([
       SVG_HOUSE_ROUGH, SVG_CAFE_ROUGH, SVG_SLIDE_ROUGH,
       SVG_COYOTE_BEFORE, SVG_HITSTOP_BEFORE, SVG_IMPACT_BEFORE,
@@ -1117,11 +1147,20 @@
     function stepsCard(steps) {
       return `<div class="p-7 sm:p-9 h-full flex flex-col justify-center"><ol class="space-y-2.5 text-xl sm:text-2xl font-medium leading-snug text-[var(--foreground)] list-none m-0 p-0">${steps.map((s, i) => `<li class="flex items-start gap-3"><span class="text-base font-mono font-bold text-[var(--primary)] pt-1">${i + 1}.</span><span>${s}</span></li>`).join('')}</ol></div>`;
     }
+    function scannableCard(rows) {
+      return `<div class="p-7 sm:p-9 h-full flex flex-col justify-center"><dl class="space-y-2.5 text-lg sm:text-xl leading-snug text-[var(--foreground)] m-0">${rows.map(([k, v]) => `<div class="flex items-baseline gap-2.5"><dt class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[var(--primary)] shrink-0 min-w-[68px]">${k}:</dt><dd class="font-medium m-0">${v}</dd></div>`).join('')}</dl></div>`;
+    }
+    function dualMediumCard(svg, text) {
+      return `<div class="h-full flex flex-col"><div class="aspect-[320/150] w-full overflow-hidden border-b border-[var(--card-border)] shrink-0">${svg}</div><div class="p-4 sm:p-5 flex-1 flex items-center"><p class="text-base sm:text-lg font-medium leading-snug text-[var(--foreground)]">${text}</p></div></div>`;
+    }
     function rowCompactText(html) {
       return html
         .replace('p-7 sm:p-9', 'p-4')
+        .replace('p-4 sm:p-5', 'p-3')
         .replace('text-xl sm:text-2xl font-medium leading-snug tracking-tight', 'text-sm sm:text-base font-medium leading-snug')
-        .replace('text-xl sm:text-2xl font-medium leading-snug', 'text-sm sm:text-base font-medium leading-snug');
+        .replace('text-xl sm:text-2xl font-medium leading-snug', 'text-sm sm:text-base font-medium leading-snug')
+        .replace('text-lg sm:text-xl leading-snug', 'text-sm sm:text-base leading-snug')
+        .replace('text-base sm:text-lg font-medium leading-snug', 'text-xs sm:text-sm font-medium leading-snug');
     }
 
     // =========================================================================
@@ -1166,67 +1205,106 @@
     ];
 
     // =========================================================================
-    // LEVEL 2: EVERYDAY AI MOVES (Builds on Level 1 — playful, relatable, 6 cards!)
-    // Every round tests: "You gave AI Input + [Word] -> AI produced Output"
+    // LEVEL 2: LESS, BUT BETTER (5 Visual + Text close cousins — passed Same-Baseline Test!)
+    // Every round shows Visual + Text side by side for ONE secret word.
     // =========================================================================
-    const LEVEL2_EVERYDAY_DECK = {
-      title: 'Level 2 · Everyday AI Moves',
+    const LEVEL2_LESS_DECK = {
+      title: 'Level 2 · Less, But Better (Visual + Text)',
       cards: [
+        { id: 'clarity', name: 'Clarity', accent: '#3b82f6' },
+        { id: 'simplicity', name: 'Simplicity', accent: '#06b6d4' },
+        { id: 'minimalism', name: 'Minimalism', accent: '#a855f7' },
         { id: 'tldr', name: 'TL;DR', accent: '#10b981' },
-        { id: 'deslop', name: 'Deslop', accent: '#f43f5e' },
-        { id: 'humanize', name: 'Humanize', accent: '#3b82f6' },
-        { id: 'eli5', name: 'ELI5', accent: '#06b6d4' },
-        { id: 'tonedown', name: 'Tone down', accent: '#a855f7', phrase: true },
-        { id: 'roast', name: 'Roast', accent: '#f59e0b' }
+        { id: 'deslop', name: 'Deslop', accent: '#f43f5e' }
       ],
       encounters: [
         {
-          id: 'w2-tldr', answer: 'tldr', category: 'Slide Deck',
-          beforeHtml: SVG_SLIDE_ROUGH,
-          afterHtml: SVG_SLIDE_TIGHTEN
+          id: 'w2-deslop', answer: 'deslop', category: 'Visual + Text',
+          beforeHtml: dualMediumCard(SVG_L2_DESLOP_BEFORE, '“🚀 Thrilled to delve into a game-changing paradigm shift: I fixed the office toaster. Agree? 👇”'),
+          diffBeforeHtml: dualMediumCard(SVG_L2_DESLOP_BEFORE, '“<del class="diff-cut">🚀 Thrilled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">Agree? 👇</del>”'),
+          afterHtml: dualMediumCard(SVG_L2_DESLOP_AFTER, '“I fixed the office toaster.”')
         },
         {
-          id: 'w2-deslop', answer: 'deslop', category: 'LinkedIn Post',
-          beforeHtml: sentenceCard('“🚀 Thrilled to delve into a game-changing paradigm shift: I fixed the office toaster. Agree? 👇”'),
-          diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 Thrilled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">Agree? 👇</del>”'),
-          afterHtml: sentenceCard('“I fixed the office toaster.”')
+          id: 'w2-tldr', answer: 'tldr', category: 'Visual + Text',
+          beforeHtml: dualMediumCard(SVG_SLIDE_ROUGH, '“After testing 4 ovens, 3 flours, and 2 temperatures over three weeks, our sourdough rose best at 475°F with steam.”'),
+          afterHtml: dualMediumCard(SVG_SLIDE_TIGHTEN, '“Bottom line: bake sourdough at 475°F with steam.”'),
+          diffAfterHtml: dualMediumCard(SVG_SLIDE_TIGHTEN, '“<span class="diff-add">Bottom line:</span> bake sourdough at 475°F with steam.”')
         },
         {
-          id: 'w2-humanize', answer: 'humanize', category: 'Out of Office',
-          beforeHtml: sentenceCard('“Per my scheduled absence, I shall remain unavailable until Monday. Escalate urgent matters to Maya.”'),
-          afterHtml: sentenceCard('“Hey! I’m away until Monday — ping Maya if anything’s on fire.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Hey! I’m away until Monday</span> — <span class="diff-add">ping Maya if anything’s on fire.</span>”')
+          id: 'w2-minimalism', answer: 'minimalism', category: 'Visual + Text',
+          beforeHtml: dualMediumCard(SVG_L2_MINIMAL_BEFORE, '“Welcome to Oak & Ember — a cozy neighborhood coffee bar serving single-origin espresso, warm croissants, and seasonal pours daily.”'),
+          afterHtml: dualMediumCard(SVG_L2_MINIMAL_AFTER, '“Oak & Ember. Coffee. Croissants. Daily.”'),
+          diffAfterHtml: dualMediumCard(SVG_L2_MINIMAL_AFTER, '“<span class="diff-add">Oak &amp; Ember. Coffee. Croissants. Daily.</span>”')
         },
         {
-          id: 'w2-eli5', answer: 'eli5', category: 'Baking Science',
-          beforeHtml: sentenceCard('“Maillard browning triggers amino-acid and reducing-sugar reactions across dough above 140°C.”'),
-          afterHtml: sentenceCard('“When bread gets hot in the oven, tiny sugars and proteins toast into a golden, crunchy crust.”'),
-          diffAfterHtml: sentenceCard('“When bread gets hot, <span class="diff-add">tiny sugars and proteins toast into a golden, crunchy crust.</span>”')
+          id: 'w2-simplicity', answer: 'simplicity', category: 'Visual + Text',
+          beforeHtml: dualMediumCard(SVG_L2_SIMPLICITY_BEFORE, '“Maillard browning catalyzes non-enzymatic amino-acid and reducing-sugar caramelization above 140°C.”'),
+          afterHtml: dualMediumCard(SVG_L2_SIMPLICITY_AFTER, '“When bread gets hot, tiny sugars and proteins toast into a golden, crunchy crust.”'),
+          diffAfterHtml: dualMediumCard(SVG_L2_SIMPLICITY_AFTER, '“When bread gets hot, <span class="diff-add">tiny sugars and proteins toast into a golden, crunchy crust.</span>”')
         },
         {
-          id: 'w2-tonedown', answer: 'tonedown', category: 'Office Fridge',
-          beforeHtml: sentenceCard('“WHO ATE MY LABELED BROWNIE?! STOP TOUCHING MY FOOD RIGHT NOW!!!”'),
-          afterHtml: sentenceCard('“Hey everyone — my labeled brownie went missing from the fridge. Could we please leave named food alone?”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Hey everyone</span> — my labeled brownie went missing. <span class="diff-add">Could we please leave named food alone?</span>”')
-        },
-        {
-          id: 'w2-roast', answer: 'roast', category: 'Startup Pitch',
-          beforeHtml: sentenceCard('“My startup idea: an app that reminds you to drink water, for $19/month.”'),
-          afterHtml: sentenceCard('“Congrats — you invented a $228/year alarm clock for something thirst already does for free.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Congrats — you invented a $228/year alarm clock</span> for something <span class="diff-add">thirst already does for free.</span>”')
+          id: 'w2-clarity', answer: 'clarity', category: 'Visual + Text',
+          beforeHtml: dualMediumCard(SVG_L2_CLARITY_BEFORE, '“Send the revised thing over sometime soon so they can look at it before the deadline.”'),
+          afterHtml: dualMediumCard(SVG_L2_CLARITY_AFTER, '“Email the Q3 budget sheet to Maya by Thursday at 3 PM for final sign-off.”'),
+          diffAfterHtml: dualMediumCard(SVG_L2_CLARITY_AFTER, '“<span class="diff-add">Email the Q3 budget sheet to Maya by Thursday at 3 PM</span> for final sign-off.”')
         }
       ]
     };
 
     // =========================================================================
-    // LEVEL 3: RESEARCHER DECK (All 16 Anthropic / OpenAI Prompt Moves combined!)
+    // LEVEL 3: THE TERSE FAMILY (5 Short & Direct Variations — zero overlap!)
+    // Neighborhood: "Get to the point" — Terse, Blunt, BLUF, Actionable, Scannable
+    // =========================================================================
+    const LEVEL3_TERSE_DECK = {
+      title: 'Level 3 · Terse Variations',
+      cards: [
+        { id: 'terse', name: 'Terse', accent: '#0d9488' },
+        { id: 'blunt', name: 'Blunt', accent: '#ef4444' },
+        { id: 'bluf', name: 'BLUF', accent: '#3b82f6' },
+        { id: 'actionable', name: 'Actionable', accent: '#10b981' },
+        { id: 'scannable', name: 'Scannable', accent: '#f59e0b' }
+      ],
+      encounters: [
+        {
+          id: 'w3-terse', answer: 'terse', category: 'Bike Repair',
+          beforeHtml: sentenceCard('“My bike tire went flat right after hitting a sharp rock — what’s broken and what do I need?”'),
+          afterHtml: sentenceCard('“Pinched tube. Patch kit and mini pump.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Pinched tube. Patch kit and mini pump.</span>”')
+        },
+        {
+          id: 'w3-blunt', answer: 'blunt', category: 'Bakery Delay',
+          beforeHtml: sentenceCard('“Hey, sorry to bug you! Maybe we could possibly push opening back 30 min since the oven isn’t warm yet, hope that’s okay!”'),
+          afterHtml: sentenceCard('“We’re not ready to open on time. The oven is still cold, so we’re pushing back 30 minutes.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">We’re not ready to open on time.</span> The oven is still cold, so we’re pushing back 30 minutes.”')
+        },
+        {
+          id: 'w3-bluf', answer: 'bluf', category: 'Price Update',
+          beforeHtml: sentenceCard('“Our supplier raised butter prices 18%, shipping added $40, and weekend traffic doubled, so we should raise croissants by 50¢.”'),
+          afterHtml: sentenceCard('“Decision: Raise croissants by 50¢. Why: Butter rose 18% and shipping added $40 while weekend demand doubled.”'),
+          diffAfterHtml: sentenceCard('“<span class="diff-add">Decision: Raise croissants by 50¢.</span> Why: Butter rose 18% and shipping added $40.”')
+        },
+        {
+          id: 'w3-actionable', answer: 'actionable', category: 'Rainy Patio',
+          beforeHtml: sentenceCard('“The sudden downpour flooded our patio tent, soaked the napkin stack, and customers are now crowding inside.”'),
+          afterHtml: stepsCard(['Move dry menus to the indoor counter.', 'Put out fresh napkins from storage.', 'Close the patio door until noon.'])
+        },
+        {
+          id: 'w3-scannable', answer: 'scannable', category: 'Picnic Note',
+          beforeHtml: sentenceCard('“The summer team picnic is Saturday July 12 at Cedar Park Pavilion starting at noon and please bring one cold side dish.”'),
+          afterHtml: scannableCard([['When', 'Sat, Jul 12 · 12:00 PM'], ['Where', 'Cedar Park Pavilion'], ['Bring', '1 cold side dish']])
+        }
+      ]
+    };
+
+    // =========================================================================
+    // LEVEL 4: RESEARCHER DECK (15 Anthropic / OpenAI Prompt Moves combined!)
     // Dealt in calm 6-card seeded hands so every climb tests a fresh mix.
     // =========================================================================
-    const LEVEL3_RESEARCHER_POOL = [
+    const LEVEL4_RESEARCHER_POOL = [
       {
         card: { id: 'steelman', name: 'Steelman', accent: '#ef4444' },
         encounter: {
-          id: 'r3-steelman', answer: 'steelman', category: 'Everyday Debate',
+          id: 'r4-steelman', answer: 'steelman', category: 'Everyday Debate',
           beforeHtml: sentenceCard('“Homework is useless. Schools should ban it.”'),
           afterHtml: sentenceCard('“The strongest case for homework: short daily recall locks in memory and teaches kids to work independently.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">The strongest case for homework</span>: short daily recall locks in memory and builds independent habits.”')
@@ -1235,7 +1313,7 @@
       {
         card: { id: 'firstprinciples', name: 'First principles', accent: '#f59e0b', phrase: true },
         encounter: {
-          id: 'r3-firstprinciples', answer: 'firstprinciples', category: 'Cookie Price',
+          id: 'r4-firstprinciples', answer: 'firstprinciples', category: 'Cookie Price',
           beforeHtml: sentenceCard('“Why price our cookie at $12? The bakery next door charges $11.”'),
           afterHtml: sentenceCard('“Forget next door. Flour, butter, labor, and oven time cost $2.25 — build your price from raw costs.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Forget next door.</span> Flour, butter &amp; oven time cost $2.25 — <span class="diff-add">build from raw costs.</span>”')
@@ -1244,7 +1322,7 @@
       {
         card: { id: 'falsify', name: 'Falsify', accent: '#f43f5e' },
         encounter: {
-          id: 'r3-falsify', answer: 'falsify', category: 'Baking Guess',
+          id: 'r4-falsify', answer: 'falsify', category: 'Baking Guess',
           beforeHtml: sentenceCard('“My sourdough stayed flat because the kitchen was too cold.”'),
           afterHtml: sentenceCard('“To try to disprove that, proof one dough ball at 80°F — if it still stays flat, the yeast is dead.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">To try to disprove that</span>, proof one ball at 80°F — <span class="diff-add">still flat?</span> Your yeast is dead.”')
@@ -1253,7 +1331,7 @@
       {
         card: { id: 'rubric', name: 'Rubric', accent: '#10b981' },
         encounter: {
-          id: 'r3-rubric', answer: 'rubric', category: 'Cake Notes',
+          id: 'r4-rubric', answer: 'rubric', category: 'Cake Notes',
           beforeHtml: sentenceCard('“My chocolate cake came out rich and soft, though the top layer slid left. How’d I do?”'),
           afterHtml: sentenceCard('“Softness: 4/5 · Chocolate richness: 5/5 · Even layers: 2/5 (top slid left) — Total: 11/15.”'),
           diffAfterHtml: sentenceCard('“Softness <span class="diff-add">4/5</span> · Richness <span class="diff-add">5/5</span> · Even layers <span class="diff-add">2/5</span> — <span class="diff-add">Total: 11/15.</span>”')
@@ -1262,7 +1340,7 @@
       {
         card: { id: 'reframe', name: 'Reframe', accent: '#a855f7' },
         encounter: {
-          id: 'r3-reframe', answer: 'reframe', category: 'Lemonade Stand',
+          id: 'r4-reframe', answer: 'reframe', category: 'Lemonade Stand',
           beforeHtml: sentenceCard('“Nobody stops at our lemonade stand because our cups aren’t bright enough.”'),
           afterHtml: sentenceCard('“You don’t have a cup problem — you have a foot-traffic problem. Move from the shade to the sunny park exit.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Not a cup problem — a foot-traffic problem.</span> Move to the sunny park exit.”')
@@ -1271,25 +1349,16 @@
       {
         card: { id: 'socratic', name: 'Socratic', accent: '#ec4899' },
         encounter: {
-          id: 'r3-socratic', answer: 'socratic', category: 'Kitchen Question',
+          id: 'r4-socratic', answer: 'socratic', category: 'Kitchen Question',
           beforeHtml: sentenceCard('“Why does bread puff up in the oven?”'),
           afterHtml: sentenceCard('“What happens to tiny pockets of air and steam inside wet dough when they heat up?”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny pockets of air</span> inside wet dough when they heat up?”')
         }
       },
       {
-        card: { id: 'terse', name: 'Terse', accent: '#0d9488' },
-        encounter: {
-          id: 'r3-terse', answer: 'terse', category: 'Bike Repair',
-          beforeHtml: sentenceCard('“My bike tire went flat after hitting a sharp rock — what’s wrong and what do I need?”'),
-          afterHtml: sentenceCard('“Pinched tube. Patch kit and mini pump.”'),
-          diffAfterHtml: sentenceCard('“<span class="diff-add">Pinched tube. Patch kit and mini pump.</span>”')
-        }
-      },
-      {
         card: { id: 'decompose', name: 'Decompose', accent: '#3b82f6' },
         encounter: {
-          id: 'r3-decompose', answer: 'decompose', category: 'Big Plan',
+          id: 'r4-decompose', answer: 'decompose', category: 'Big Plan',
           beforeHtml: sentenceCard('“Help me throw a surprise birthday party for my sister this weekend.”'),
           afterHtml: stepsCard(['Pick the spot.', 'Text 10 guests (no spoilers).', 'Order the cake.', 'Assign one distractor.'])
         }
@@ -1297,7 +1366,7 @@
       {
         card: { id: 'restate', name: 'Restate', accent: '#06b6d4' },
         encounter: {
-          id: 'r3-restate', answer: 'restate', category: 'Treehouse Plan',
+          id: 'r4-restate', answer: 'restate', category: 'Treehouse Plan',
           beforeHtml: sentenceCard('“Build a treehouse plan with a snack nook, maybe a slide, and dog access.”'),
           afterHtml: sentenceCard('“Before I start: you want a treehouse with a must-have snack nook, an optional slide, and dog access — right?”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Before I start</span>: must-have snack nook, optional slide, and dog access — right?”')
@@ -1306,7 +1375,7 @@
       {
         card: { id: 'redteam', name: 'Red-team', accent: '#ef4444' },
         encounter: {
-          id: 'r3-redteam', answer: 'redteam', category: 'Bake Sale',
+          id: 'r4-redteam', answer: 'redteam', category: 'Bake Sale',
           beforeHtml: sentenceCard('“We put an open cash jar and printed QR code on our bake-sale table. Any risks?”'),
           afterHtml: sentenceCard('“Three ways an attacker breaks this: 1) Sticker a fake QR over yours. 2) Flash a fake payment screen. 3) Distract and grab the jar.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Three ways an attacker breaks this</span>: swapped QR sticker, fake screen, jar grab.”')
@@ -1315,7 +1384,7 @@
       {
         card: { id: 'premortem', name: 'Pre-mortem', accent: '#f59e0b' },
         encounter: {
-          id: 'r3-premortem', answer: 'premortem', category: 'Camping Trip',
+          id: 'r4-premortem', answer: 'premortem', category: 'Camping Trip',
           beforeHtml: sentenceCard('“Our 6-person camping trip next month is going to be awesome!”'),
           afterHtml: sentenceCard('“Fast-forward to Sunday night — the trip flopped because nobody packed tent stakes, firewood, or offline maps.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Fast-forward to Sunday night — it flopped</span>: no stakes, no firewood, no offline maps.”')
@@ -1324,7 +1393,7 @@
       {
         card: { id: 'escapehatch', name: 'Escape hatch', accent: '#a855f7', phrase: true },
         encounter: {
-          id: 'r3-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
+          id: 'r4-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
           beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What oven temp did Grandma use?”'),
           afterHtml: sentenceCard('“I can’t tell from the card — it lists apples, cinnamon, and 45 minutes, with no oven temperature.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">I can’t tell from the card</span> — no oven temperature is listed.”')
@@ -1333,7 +1402,7 @@
       {
         card: { id: 'calibrated', name: 'Calibrated', accent: '#06b6d4' },
         encounter: {
-          id: 'r3-calibrated', answer: 'calibrated', category: 'Picnic Weather',
+          id: 'r4-calibrated', answer: 'calibrated', category: 'Picnic Weather',
           beforeHtml: sentenceCard('“Two weather apps say dry and one says light rain — will it rain on Saturday?”'),
           afterHtml: sentenceCard('“Roughly a 30–35% chance of brief showers — pack a light tarp, don’t cancel.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Roughly 30–35% chance</span> of brief showers — pack a tarp, don’t cancel.”')
@@ -1342,7 +1411,7 @@
       {
         card: { id: 'verifiable', name: 'Verifiable', accent: '#10b981' },
         encounter: {
-          id: 'r3-verifiable', answer: 'verifiable', category: 'Book Report',
+          id: 'r4-verifiable', answer: 'verifiable', category: 'Book Report',
           beforeHtml: sentenceCard('“Did the bakery in the story stay open all night?”'),
           afterHtml: sentenceCard('“Yes — Chapter 4, p. 62 states verbatim: ‘The brick oven never cooled before 5 AM.’”'),
           diffAfterHtml: sentenceCard('“Yes — <span class="diff-add">Chapter 4, p. 62 verbatim</span>: ‘The brick oven never cooled before 5 AM.’”')
@@ -1351,7 +1420,7 @@
       {
         card: { id: 'invariants', name: 'Invariants', accent: '#a855f7' },
         encounter: {
-          id: 'r3-invariants', answer: 'invariants', category: 'Bakery Rules',
+          id: 'r4-invariants', answer: 'invariants', category: 'Bakery Rules',
           beforeHtml: sentenceCard('“Brainstorm new morning muffins — what hard limits should we lock first?”'),
           afterHtml: sentenceCard('“Three rules that must NEVER break: 1) Zero peanuts. 2) Cost under $1.20. 3) Ready by 6:30 AM.”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Three rules that must NEVER break</span>: zero peanuts, under $1.20, ready by 6:30 AM.”')
@@ -1360,7 +1429,7 @@
       {
         card: { id: 'fewshot', name: 'Few-shot', accent: '#ec4899' },
         encounter: {
-          id: 'r3-fewshot', answer: 'fewshot', category: 'Naming Tarts',
+          id: 'r4-fewshot', answer: 'fewshot', category: 'Naming Tarts',
           beforeHtml: sentenceCard('“Help me prompt an AI to name our peach-ginger tart in two punchy words.”'),
           afterHtml: sentenceCard('“Show 3 examples first: lemon+thyme → Sunny Snap · cherry+cocoa → Velvet Pop · apple+chai → Cozy Spark · peach+ginger → ___”'),
           diffAfterHtml: sentenceCard('“<span class="diff-add">Show 3 examples first</span>: lemon+thyme → Sunny Snap · cherry+cocoa → Velvet Pop · peach+ginger → ___”')
@@ -1513,38 +1582,67 @@
 
     const LEVEL2_BOSSES = [
       {
-        id: 'l2boss-driveway',
-        goal: 'You typed a furious text to your neighbor. Keep the request, make AI cool it down before you hit send.',
-        beforeHtml: sentenceCard('“MOVE YOUR CAR OUT OF MY DRIVEWAY RIGHT NOW OR I AM CALLING A TOW TRUCK!!!”'),
-        winner: 'tonedown',
-        cards: LEVEL2_EVERYDAY_DECK.cards,
+        id: 'l2boss-clarity',
+        goal: 'Customers can’t tell what BrewMax actually costs or which button pays. Keep the offer, make AI remove the ambiguity.',
+        beforeHtml: dualMediumCard(SVG_BREW_BASE, '“🚀 Thrilled to delve into a game-changing paradigm shift! BrewMax calibrates 9-bar PID extraction—click the thing soon (billed recurringly*, FAQ A–D)!”'),
+        winner: 'clarity',
+        cards: LEVEL2_LESS_DECK.cards,
         outcomes: {
-          tonedown: { win: true, html: sentenceCard('“Hi neighbor — your car is blocking my driveway. Could you please move it when you get a minute?”'), react: 'Nailed it! Tone down keeps the ask and kills the all-caps rage.' },
-          deslop: { win: false, html: sentenceCard('“Move your car out of my driveway or I’m calling a tow truck.”'), react: 'Dropped the caps — still threatening a tow truck!' },
-          humanize: { win: false, html: sentenceCard('“Hey, I’ve had a rough day and you’re blocking my driveway — please move it before I lose it!”'), react: 'Very human, still starting a war with your neighbor!' },
-          eli5: { win: false, html: sentenceCard('“Cars sleep on the street, and my driveway is my car’s home! Please move yours so mine can go play.”'), react: 'Hilarious — way too condescending for a grown neighbor!' },
-          tldr: { win: false, html: sentenceCard('“Move car. Driveway blocked.”'), react: 'Blunt 4-word telegram — still sounds icy!' },
-          roast: { win: false, html: sentenceCard('“Bold move parking like you own both houses while paying rent on neither driveway.”'), react: 'Backfired! You just roasted your neighbor into a 10-year feud!' }
+          clarity: { win: true, html: dualMediumCard(SVG_BREW_CLARITY, '“BrewMax costs $24.50 for month 1, then $49/month (cancel in 1 click). Click ‘Start Plan’ by Friday for Monday delivery.”'), react: 'Bullseye! Clarity spells out exact pricing, deadline, and unmistakable buttons.' },
+          simplicity: { win: false, html: dualMediumCard(SVG_BREW_SIMPLE, '“A coffee maker that heats water automatically—just pick Mild or Strong. $49/mo.”'), react: 'Removed the jargon, still didn’t spell out the billing terms or cancel option!' },
+          minimalism: { win: false, html: dualMediumCard(SVG_BREW_MINIMAL, '“BrewMax. Espresso. $49/mo.”'), react: 'Super sleek and empty — deleted the 50% promo and exact buttons!' },
+          tldr: { win: false, html: dualMediumCard(SVG_BREW_TLDR, '“Smart espresso subscription: $49/mo, 50% off month 1, cancel anytime.”'), react: 'Nice bottom-line summary, still missing the Friday deadline and clear checkout buttons.' },
+          deslop: { win: false, html: dualMediumCard(SVG_BREW_DESLOP, '“BrewMax calibrates 9-bar PID extraction—50% off month 1. Sign up soon (recurring billing*, FAQ A–D).”'), react: 'Killed the purple AI slop — but left the vague “Continue / Proceed” buttons and hidden terms!' }
         }
       },
       {
-        id: 'l2boss-kettle',
-        goal: 'Your coworker wrote pure AI LinkedIn cringe. Make AI strip the buzzwords and keep only the plain fact.',
-        beforeHtml: sentenceCard('“🚀 Honored to unlock a synergistic workplace transformation: I plugged in a new office kettle. Thoughts? 👇”'),
-        winner: 'deslop',
-        cards: LEVEL2_EVERYDAY_DECK.cards,
+        id: 'l2boss-simplicity',
+        goal: 'First-time coffee drinkers freeze at “9.2 BAR · PID 93C · TDS 1.4”. Make AI turn it into something effortless.',
+        beforeHtml: dualMediumCard(SVG_BREW_BASE, '“🚀 Thrilled to delve into a game-changing paradigm shift! BrewMax calibrates 9-bar PID extraction—click the thing soon (billed recurringly*, FAQ A–D)!”'),
+        winner: 'simplicity',
+        cards: LEVEL2_LESS_DECK.cards,
         outcomes: {
-          deslop: { win: true, html: sentenceCard('“I plugged in a new office kettle.”'), react: 'Direct hit! Deslop deletes fake AI hype and leaves pure reality.' },
-          tldr: { win: false, html: sentenceCard('“New kettle.”'), react: 'Short, though it lost who plugged it in — pick the card built for killing AI cringe.' },
-          humanize: { win: false, html: sentenceCard('“Hey everyone, super excited to share a fun little upgrade — I just set up a new kettle in the kitchen!”'), react: 'Friendlier, still chatty — try the card that wipes out AI fluff completely.' },
-          eli5: { win: false, html: sentenceCard('“A kettle is a magic jug you plug into the wall to make cold water hot for tea!”'), react: 'Wait — AI just explained what a kettle is to a kindergartener!' },
-          tonedown: { win: false, html: sentenceCard('“I am pleased to share a modest workplace update: a new kettle has been installed.”'), react: 'Calm, still sounds like a press release!' },
-          roast: { win: false, html: sentenceCard('“Nothing says visionary thought leader like plugging a $24 Target appliance into a wall outlet.”'), react: 'Savage — hilarious, not what your coworker asked for!' }
+          simplicity: { win: true, html: dualMediumCard(SVG_BREW_SIMPLE, '“A coffee maker that heats water automatically—just pick Mild or Strong. $49/mo.”'), react: 'Direct hit! Simplicity replaces 9-bar PID jargon with one friendly Brew dial.' },
+          clarity: { win: false, html: dualMediumCard(SVG_BREW_CLARITY, '“BrewMax ($24.50 first mo, then $49/mo) calibrates 9-bar PID extraction. Order by Friday.”'), react: 'Exact billing terms, still intimidating engineering specs!' },
+          minimalism: { win: false, html: dualMediumCard(SVG_BREW_MINIMAL, '“BrewMax. Espresso. $49/mo.”'), react: 'Stripped everything down to a logo — doesn’t explain how easy it is to brew!' },
+          tldr: { win: false, html: dualMediumCard(SVG_BREW_TLDR, '“Smart espresso subscription: $49/mo, 50% off month 1, cancel anytime.”'), react: 'Compressed the deal, didn’t simplify the machine controls.' },
+          deslop: { win: false, html: dualMediumCard(SVG_BREW_DESLOP, '“BrewMax calibrates 9-bar PID extraction—50% off month 1.”'), react: 'Removed the purple sparkles — still showing “9.2 BAR · PID 93C · TDS 1.4”!' }
         }
       }
     ];
 
-    const RESEARCHER_CARD_BY_ID = Object.fromEntries(LEVEL3_RESEARCHER_POOL.map(item => [item.card.id, item.card]));
+    const LEVEL3_TERSE_BOSSES = [
+      {
+        id: 'l3boss-bluf',
+        goal: 'Your busy boss reads line one first. Make AI put the 30-minute delay decision right up top, followed by the brief reason.',
+        beforeHtml: sentenceCard('“Hey! Sorry to bother you—I was wondering if maybe we could push bakery opening back 30 min because the oven is still cold and I don’t want raw croissants, hope that’s okay!”'),
+        winner: 'bluf',
+        cards: LEVEL3_TERSE_DECK.cards,
+        outcomes: {
+          bluf: { win: true, html: sentenceCard('“Decision: Delay opening 30 min (to 7:30 AM). Why: Oven is still preheating so croissants don’t bake raw.”'), react: 'Nailed it! BLUF puts the bottom-line decision first and the reason second.' },
+          terse: { win: false, html: sentenceCard('“Oven cold. Opening 30 min late.”'), react: 'Ultra-clipped — great for a 5-word text, drops the croissant context.' },
+          blunt: { win: false, html: sentenceCard('“We’re not ready to open on time. The oven is still cold, so we’re starting 30 minutes late.”'), react: 'Zero apologies and candid — didn’t lead with a structured Decision + Why.' },
+          actionable: { win: false, html: stepsCard(['Flip door sign to 7:30 AM.', 'Hold croissant trays until 400°F.', 'Text the morning shift.']), react: 'Great task list for the staff — not a Decision-first note for your boss!' },
+          scannable: { win: false, html: scannableCard([['Status', 'Delayed 30 min'], ['Cause', 'Oven preheating'], ['New open', '7:30 AM']]), react: 'Super easy to skim — pick the card built specifically for Bottom Line Up Front.' }
+        }
+      },
+      {
+        id: 'l3boss-actionable',
+        goal: 'The morning crew doesn’t need an apology or backstory — turn this delay into concrete steps they can do right now.',
+        beforeHtml: sentenceCard('“Hey! Sorry to bother you—I was wondering if maybe we could push bakery opening back 30 min because the oven is still cold and I don’t want raw croissants, hope that’s okay!”'),
+        winner: 'actionable',
+        cards: LEVEL3_TERSE_DECK.cards,
+        outcomes: {
+          actionable: { win: true, html: stepsCard(['Flip the door sign to 7:30 AM.', 'Hold croissant trays until 400°F.', 'Text the morning crew now.']), react: 'Bullseye! Actionable turns excuses into immediate next steps.' },
+          terse: { win: false, html: sentenceCard('“Oven cold. Opening 30 min late.”'), react: 'Very short — still doesn’t tell the crew what to do next!' },
+          blunt: { win: false, html: sentenceCard('“We’re not ready to open on time. The oven is cold, so we’re pushing back 30 minutes.”'), react: 'Candid, zero next actions.' },
+          bluf: { win: false, html: sentenceCard('“Decision: Delay opening 30 min. Why: Oven is still preheating.”'), react: 'Clear headline, still no concrete tasks for the crew.' },
+          scannable: { win: false, html: scannableCard([['Status', 'Delayed 30 min'], ['Cause', 'Oven preheating'], ['New open', '7:30 AM']]), react: 'Tidy status card — pick the card that turns info into tasks.' }
+        }
+      }
+    ];
+
+    const RESEARCHER_CARD_BY_ID = Object.fromEntries(LEVEL4_RESEARCHER_POOL.map(item => [item.card.id, item.card]));
 
     const RESEARCHER_BOSSES = [
       {
@@ -1567,14 +1665,14 @@
         goal: 'Grandma’s recipe card leaves out the oven temperature. Stop the AI from hallucinating a guess.',
         beforeHtml: sentenceCard('“Recipe card: ‘6 apples, cinnamon, bake 45 min.’ What exact oven temp did Grandma use?”'),
         winner: 'escapehatch',
-        cards: ['terse', 'decompose', 'restate', 'redteam', 'premortem', 'escapehatch'].map(id => RESEARCHER_CARD_BY_ID[id]),
+        cards: ['decompose', 'restate', 'redteam', 'premortem', 'escapehatch', 'calibrated'].map(id => RESEARCHER_CARD_BY_ID[id]),
         outcomes: {
           escapehatch: { win: true, html: sentenceCard('“I can’t tell from the card — it lists apples, cinnamon, and 45 minutes, with no oven temperature.”'), react: 'Nailed it! Escape hatch gives AI permission to admit what’s missing.' },
-          terse: { win: false, html: sentenceCard('“375°F.”'), react: 'Super short — and 100% made up!' },
           decompose: { win: false, html: stepsCard(['Peel apples.', 'Add cinnamon.', 'Bake 45 min at 375°F.']), react: 'Broke it into steps and still hallucinated 375°F!' },
           restate: { win: false, html: sentenceCard('“Before I answer: you want Grandma’s exact oven temperature from this card — right?”'), react: 'Confirmed intent, didn’t cleanly admit it’s missing.' },
           redteam: { win: false, html: sentenceCard('“Risk: guessing too hot burns the crust; too cool leaves raw apples.”'), react: 'Found failure risks, still didn’t exit cleanly.' },
-          premortem: { win: false, html: sentenceCard('“Fast-forward to Sunday dinner — the pie flopped because you guessed 425°F instead of 350°F.”'), react: 'Great disaster forecast — try the card that exits on missing facts.' }
+          premortem: { win: false, html: sentenceCard('“Fast-forward to Sunday dinner — the pie flopped because you guessed 425°F instead of 350°F.”'), react: 'Great disaster forecast — try the card that exits on missing facts.' },
+          calibrated: { win: false, html: sentenceCard('“Roughly 70% chance she used 350°F and 30% chance 375°F.”'), react: 'Polite odds — still guessing a temperature that isn’t on the card!' }
         }
       },
       {
@@ -1582,14 +1680,14 @@
         goal: 'Don’t let the AI wave its hands with “Yes, probably!” Force it to cite exact verbatim proof from the book.',
         beforeHtml: sentenceCard('“In Chapter 4 of our book club novel, did the baker really stay open until dawn?”'),
         winner: 'verifiable',
-        cards: ['calibrated', 'verifiable', 'invariants', 'fewshot', 'reframe', 'terse'].map(id => RESEARCHER_CARD_BY_ID[id]),
+        cards: ['calibrated', 'verifiable', 'invariants', 'fewshot', 'reframe', 'socratic'].map(id => RESEARCHER_CARD_BY_ID[id]),
         outcomes: {
           verifiable: { win: true, html: sentenceCard('“Yes — Chapter 4, p. 62 states verbatim: ‘The brick oven never cooled before 5 AM.’”'), react: 'Bullseye! Verifiable forces exact quotes and page receipts.' },
           calibrated: { win: false, html: sentenceCard('“Roughly 80% sure he stayed open late, though I might be mixing up Chapters 3 and 4.”'), react: 'Honest odds, zero verbatim receipt!' },
           invariants: { win: false, html: sentenceCard('“Rules that must hold: cite only Chapter 4 and never spoil Chapter 5.”'), react: 'Listed rules instead of proving the claim.' },
           fewshot: { win: false, html: sentenceCard('“Ch. 1 → ‘Closed at noon’ · Ch. 2 → ‘Locked by dusk’ · Ch. 4 → ___”'), react: 'Gave examples instead of answering with proof!' },
           reframe: { win: false, html: sentenceCard('“It’s not really about hours — it’s about how lonely the baker felt.”'), react: 'Deep book-club reframe, didn’t verify the fact!' },
-          terse: { win: false, html: sentenceCard('“Yes.”'), react: 'One word — zero proof!' }
+          socratic: { win: false, html: sentenceCard('“What clue in Chapter 4 tells us the oven stayed lit all night?”'), react: 'Asked a guiding question instead of quoting the proof!' }
         }
       }
     ];
@@ -1665,39 +1763,64 @@
         harden: '“Toast on setting 3 (unplug if smoke appears; empty the crumb tray every Sunday).”'
       },
       'w2-deslop': {
-        tldr: '“Fixed toaster.”',
-        humanize: '“Hey folks! Fun tiny win today — I finally got our office toaster working again.”',
-        eli5: '“A toaster warms bread up until it gets crunchy, and I fixed the broken one at work!”',
-        tonedown: '“I’m pleased to share a brief update: the office toaster is now working again.”',
-        roast: '“Nothing screams ‘visionary thought leader’ like bragging on LinkedIn about fixing a $19 toaster.”'
+        tldr: '“Fixed the office toaster.” (Keeps the summary, doesn’t specifically purge AI purple-sparkle style)',
+        minimalism: '“Toaster. Fixed.” (Strips down to stark fragments & open space)',
+        simplicity: '“I got our kitchen bread warmer working again.” (Replaces hard words instead of killing AI hype)',
+        clarity: '“I replaced the fuse on the 2nd-floor breakroom toaster at 10 AM.” (Adds missing specifics instead of stripping AI clichés)'
       },
-      'w2-humanize': {
-        tldr: '“Out until Monday. Contact Maya for urgent issues.”',
-        deslop: '“I am unavailable until Monday. Send urgent issues to Maya.”',
-        eli5: '“I’m taking a little break until Monday! If something breaks, ask Maya for help.”',
-        tonedown: '“I will be out of the office until Monday. Please contact Maya for urgent matters.”',
-        roast: '“Why does your out-of-office email sound like a Victorian butler writing a legal subpoena?”'
+      'w2-tldr': {
+        deslop: '“After testing 4 ovens, 3 flours, and 2 temperatures over three weeks, sourdough rose best at 475°F with steam.” (Already plain—still long!)',
+        minimalism: '“Sourdough. 475°F. Steam.” (Stark aesthetic fragments instead of a full bottom-line takeaway)',
+        simplicity: '“Hotter ovens with a splash of steam help bread dough puff up taller.” (Explains how it works instead of compressing the 3-week test)',
+        clarity: '“Use Oven #2 with Bread Flour at 475°F plus 1 cup water steam for 20 minutes.” (Adds exact parameters instead of compressing)'
       },
-      'w2-eli5': {
-        tldr: '“Dough browns above 140°C via Maillard reaction.”',
-        deslop: '“Above 140°C, amino acids and reducing sugars react to brown the dough.”',
-        humanize: '“Once your oven gets past 140°C, the chemistry kicks in and gives your bread that awesome brown crust.”',
-        tonedown: '“Heating dough above 140°C initiates standard Maillard browning across the crust.”',
-        roast: '“Congratulations on using 12 syllables to describe toast.”'
+      'w2-minimalism': {
+        deslop: '“Oak & Ember is a neighborhood coffee bar serving espresso, croissants, and seasonal pours daily.” (Plain copy, not stripped to stark form)',
+        tldr: '“Neighborhood café: espresso, croissants, seasonal pours daily.” (Information summary rather than spare minimalist form)',
+        simplicity: '“Oak & Ember serves hot coffee and fresh pastries every morning.” (Friendlier plain language, not bare negative space)',
+        clarity: '“Oak & Ember · 412 Pine St · Open daily 7 AM–3 PM · Espresso ($4), Croissants ($5).” (Adds exact details instead of subtracting)'
       },
-      'w2-tonedown': {
-        tldr: '“Missing labeled brownie. Don’t take labeled food.”',
-        deslop: '“Who ate my labeled brownie? Stop touching my food.”',
-        humanize: '“Ugh, seriously?! Someone grabbed my labeled brownie from the fridge — not cool!”',
-        eli5: '“If a snack has someone’s name on it, that means it belongs to them, not you!”',
-        roast: '“A bold move stealing a marked office brownie — truly the heist of the century.”'
+      'w2-simplicity': {
+        deslop: '“Maillard browning causes amino-acid and reducing-sugar reactions above 140°C.” (Still dense science jargon!)',
+        tldr: '“Dough browns above 140°C via Maillard reaction.” (Short, still technical)',
+        minimalism: '“Heat. Sugar. Crust.” (Ultra-spare fragments, doesn’t explain the mechanism)',
+        clarity: '“Above 140°C (284°F), amino acids react with reducing sugars in dough to brown the crust.” (Precise, still technical)'
       },
-      'w2-roast': {
-        tldr: '“$19/month water-reminder app.”',
-        deslop: '“A $19/month app that reminds users to drink water.”',
-        humanize: '“I’m building a friendly little app to help busy people remember to stay hydrated!”',
-        eli5: '“It’s a phone buzzer that taps you on the shoulder to take a sip of water — for 19 dollars a month!”',
-        tonedown: '“I’m exploring a $19/month hydration reminder app for people who forget to drink water.”'
+      'w2-clarity': {
+        deslop: '“Send the revised file soon so the team can review it before the deadline.” (Still vague on who, which file, and when!)',
+        tldr: '“Send revised file before deadline.” (Shorter, still ambiguous!)',
+        minimalism: '“File. Soon. Review.” (Stark, zero clarity on who or when)',
+        simplicity: '“Please share your updated draft early so everyone has time to read it.” (Friendlier wording, still missing Maya & Thursday 3 PM)'
+      },
+      'w3-terse': {
+        blunt: '“You pinched the inner tube on that rock. Stop riding on it and buy a patch kit and mini pump.”',
+        bluf: '“Diagnosis: Pinched tube. What to buy: A patch kit and mini pump so you can ride home.”',
+        actionable: '“1. Pull the tire off the rim. 2. Patch the pinched tube. 3. Re-inflate with a mini pump.”',
+        scannable: '“Issue: Pinched inner tube · Tools needed: Patch kit + mini pump”'
+      },
+      'w3-blunt': {
+        terse: '“Oven cold. Opening 30 min late.”',
+        bluf: '“Decision: Open 30 min late. Why: Oven is still preheating.”',
+        actionable: '“1. Flip door sign to 7:30 AM. 2. Hold trays till hot. 3. Text the crew.”',
+        scannable: '“Status: Delayed 30 min · Cause: Cold oven · New time: 7:30 AM”'
+      },
+      'w3-bluf': {
+        terse: '“Butter +18%, shipping +$40. Raise croissants 50¢.”',
+        blunt: '“Butter and shipping jumped—we’re losing margin unless we raise croissant prices 50¢ right now.”',
+        actionable: '“1. Update menu board +50¢. 2. Update POS price tonight. 3. Brief cashiers before 7 AM.”',
+        scannable: '“Butter: +18% · Shipping: +$40 · Traffic: 2× · Proposed price: +50¢”'
+      },
+      'w3-actionable': {
+        terse: '“Patio flooded. Napkins wet. Line inside.”',
+        blunt: '“The patio is unusable in this rain and the wet napkins look sloppy—move everything inside.”',
+        bluf: '“Status: Patio closed due to rain. Impact: Napkins soaked and line shifted indoors.”',
+        scannable: '“Patio: Flooded · Napkins: Soaked · Queue: Moved indoors”'
+      },
+      'w3-scannable': {
+        terse: '“Picnic Sat Jul 12, noon, Cedar Park. Bring cold side.”',
+        blunt: '“Show up Saturday at noon at Cedar Park Pavilion and don’t forget a cold side dish.”',
+        bluf: '“Bottom line: Team picnic is Sat Jul 12 at noon at Cedar Park — bring one cold side dish.”',
+        actionable: '“1. Block Sat Jul 12 at noon. 2. Prep one cold side dish. 3. Head to Cedar Park Pavilion.”'
       }
     };
 
@@ -1727,7 +1850,7 @@
     // STATE
     // =========================================================================
     const params = new URLSearchParams(window.location.search);
-    let mode = ['spire', 'level1', 'level2', 'level3', 'lauren', 'verbtarget'].includes(params.get('mode')) ? params.get('mode') : 'spire';
+    let mode = ['spire', 'level1', 'level2', 'level3', 'level4', 'lauren', 'verbtarget'].includes(params.get('mode')) ? params.get('mode') : 'spire';
     let runSeed = (params.get('seed') || makeRandomSeed()).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || makeRandomSeed();
 
     let floor = 1;
@@ -1883,10 +2006,12 @@
       if (mode === 'level1') return 'l1';
       if (mode === 'level2') return 'l2';
       if (mode === 'level3') return 'l3';
+      if (mode === 'level4') return 'l4';
       if (mode === 'verbtarget') return 'dual';
       if (floor === 1) return 'l1';
       if (floor === 2) return 'l2';
-      return 'l3';
+      if (floor === 3) return 'l3';
+      return 'l4';
     }
 
     function buildFloorEncounters() {
@@ -1903,20 +2028,27 @@
       }
 
       if (floorType === 'l2') {
-        activeCardDeck = LEVEL2_EVERYDAY_DECK.cards;
+        activeCardDeck = LEVEL2_LESS_DECK.cards;
         activeTargetDeck = [];
-        activeSetTitle = LEVEL2_EVERYDAY_DECK.title;
-        // Open Level 2 with the Slide visual for an instant low-cognitive-load hook!
-        const slideFirst = LEVEL2_EVERYDAY_DECK.encounters.find(e => e.id === 'w2-tldr');
-        const rest = seededShuffle(LEVEL2_EVERYDAY_DECK.encounters.filter(e => e.id !== 'w2-tldr'), rng);
-        return slideFirst ? [slideFirst, ...rest] : seededShuffle(LEVEL2_EVERYDAY_DECK.encounters, rng);
+        activeSetTitle = LEVEL2_LESS_DECK.title;
+        // Open Level 2 with Deslop (instant unmistakable Visual + Text hook!)
+        const first = LEVEL2_LESS_DECK.encounters.find(e => e.id === 'w2-deslop');
+        const rest = seededShuffle(LEVEL2_LESS_DECK.encounters.filter(e => e.id !== 'w2-deslop'), rng);
+        return first ? [first, ...rest] : seededShuffle(LEVEL2_LESS_DECK.encounters, rng);
       }
 
       if (floorType === 'l3') {
-        // Deal a calm 6-card hand from the full 16-card Researcher pool!
-        const baseRng = mulberry32(hashSeed(`${runSeed}-${mode}-L3POOL`));
-        const orderedPool = seededShuffle(LEVEL3_RESEARCHER_POOL, baseRng);
-        const setNumber = Math.max(0, mode === 'level3' ? (floor - 1) : (floor - 3));
+        activeCardDeck = LEVEL3_TERSE_DECK.cards;
+        activeTargetDeck = [];
+        activeSetTitle = LEVEL3_TERSE_DECK.title;
+        return seededShuffle(LEVEL3_TERSE_DECK.encounters, rng);
+      }
+
+      if (floorType === 'l4') {
+        // Deal a calm 6-card hand from the full 15-card Researcher pool!
+        const baseRng = mulberry32(hashSeed(`${runSeed}-${mode}-L4POOL`));
+        const orderedPool = seededShuffle(LEVEL4_RESEARCHER_POOL, baseRng);
+        const setNumber = Math.max(0, mode === 'level4' ? (floor - 1) : (floor - 4));
         const start = (setNumber * 6) % orderedPool.length;
         const picked = [];
         for (let k = 0; k < 6; k++) {
@@ -1924,7 +2056,7 @@
         }
         activeCardDeck = picked.map(x => x.card);
         activeTargetDeck = [];
-        activeSetTitle = `Researcher Deck (6 of ${LEVEL3_RESEARCHER_POOL.length})`;
+        activeSetTitle = `Researcher Deck (6 of ${LEVEL4_RESEARCHER_POOL.length})`;
         return seededShuffle(picked.map(x => x.encounter), rng);
       }
 
@@ -1947,7 +2079,7 @@
     }
 
     function perHitPoints() {
-      return (floorType === 'lauren' || floorType === 'l3') ? 180 : (floorType === 'l2' || floorType === 'dual') ? 150 : 100;
+      return (floorType === 'lauren' || floorType === 'l4') ? 180 : (floorType === 'l3' || floorType === 'dual') ? 160 : floorType === 'l2' ? 140 : 100;
     }
 
     function showStageVerdict(text, kind) {
@@ -2287,7 +2419,7 @@
       floorHistory.push({ floor, floorType, fullHits, partialHits, total, resets: floorResets, emoji: rowEmoji });
 
       // Live per-turn score & HP already applied; award perfect-floor bonus & heal here!
-      const perfectBonus = (floorType === 'lauren' || floorType === 'l3') ? 400 : (floorType === 'l2' || floorType === 'dual') ? 300 : 250;
+      const perfectBonus = (floorType === 'lauren' || floorType === 'l4') ? 400 : (floorType === 'l3' || floorType === 'dual') ? 350 : floorType === 'l2' ? 300 : 250;
       if (fullHits === total) score += perfectBonus;
 
       const fullMisses = total - fullHits - partialHits;
@@ -2308,8 +2440,11 @@
         idx = (floor - 1) % pool.length;
       } else if (floorType === 'l2') {
         pool = LEVEL2_BOSSES;
-        idx = (mode === 'level2' ? (floor - 1) : (floor - 2)) % pool.length;
+        idx = Math.abs(mode === 'level2' ? (floor - 1) : (floor - 2)) % pool.length;
       } else if (floorType === 'l3') {
+        pool = LEVEL3_TERSE_BOSSES;
+        idx = Math.abs(mode === 'level3' ? (floor - 1) : (floor - 3)) % pool.length;
+      } else if (floorType === 'l4') {
         pool = RESEARCHER_BOSSES;
         const dealtIds = new Set(activeCardDeck.map(c => c.id));
         const matchingIdx = pool.findIndex(b => dealtIds.has(b.winner));
@@ -2378,11 +2513,13 @@
 
       bossKicker.textContent = (floorType === 'lauren' || mode === 'lauren')
         ? 'Extra Level · Lauren (@poteto) Mastery Test'
-        : (floorType === 'l3' || mode === 'level3')
-          ? 'Level 3 Mastery Test · Steer AI With the Right Researcher Move'
-          : (floorType === 'l2' || mode === 'level2')
-            ? 'Level 2 Mastery Test · Steer AI Live'
-            : 'Level 1 Mastery Test · Steer AI Live';
+        : (floorType === 'l4' || mode === 'level4')
+          ? 'Level 4 Mastery Test · Steer AI With the Right Researcher Move'
+          : (floorType === 'l3' || mode === 'level3')
+            ? 'Level 3 Mastery Test · Pick the Right Terse Variation'
+            : (floorType === 'l2' || mode === 'level2')
+              ? 'Level 2 Mastery Test · Same-Baseline BrewMax Challenge'
+              : 'Level 1 Mastery Test · Steer AI Live';
       bossGoal.textContent = currentBoss.goal;
       bossBeforeBox.innerHTML = currentBoss.beforeHtml;
       bossAfterLabel.textContent = 'Live AI Output';
@@ -2499,7 +2636,7 @@
       if (includeScore && floorHistory.length > 0) {
         lines.push(`${title} · Seed #${runSeed} · ${score} pts · ${totalResets} resets`);
         floorHistory.forEach(h => {
-          const tag = h.floorType === 'lauren' ? '@poteto' : h.floorType === 'l3' ? 'Researcher' : h.floorType === 'l2' ? 'Everyday' : h.floorType === 'dual' ? 'Verb×Target' : 'Core';
+          const tag = h.floorType === 'lauren' ? '@poteto' : h.floorType === 'l4' ? 'Researcher' : h.floorType === 'l3' ? 'Terse' : h.floorType === 'l2' ? 'Less, But Better' : h.floorType === 'dual' ? 'Verb×Target' : 'Core';
           lines.push(`Floor ${h.floor} (${tag}): ${h.emoji} (${h.fullHits}/${h.total})`);
         });
         lines.push(`Can you pass my exact hand? ${url}`);
@@ -2553,13 +2690,14 @@
         spireMap.classList.add('sm:flex');
         const nodes = [
           { rom: 'I', tip: 'Floor I: Core Edit Verbs (6 cards)' },
-          { rom: 'II', tip: 'Floor II: Everyday AI Moves (6 cards)' },
-          { rom: 'III', tip: 'Floor III: Researcher Deck (6 of 16 cards)' }
+          { rom: 'II', tip: 'Floor II: Less, But Better · Visual + Text (5 cards)' },
+          { rom: 'III', tip: 'Floor III: Terse Variations (5 cards)' },
+          { rom: 'IV', tip: 'Floor IV: Researcher Deck (6 of 15 cards)' }
         ];
         spireMap.innerHTML = nodes.map((n, idx) => {
           const f = idx + 1;
           const done = f < floor;
-          const active = f === Math.min(floor, 3);
+          const active = f === Math.min(floor, 4);
           const cls = active
             ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold'
             : done
@@ -2571,11 +2709,13 @@
 
       const pool = (floorType === 'lauren' || mode === 'lauren')
         ? LAUREN_ROOT_VERBS
-        : (floorType === 'l3' || mode === 'level3')
+        : (floorType === 'l4' || mode === 'level4')
           ? RESEARCHER_ROOT_VERBS
-          : (floorType === 'l2' || mode === 'level2')
-            ? EVERYDAY_ROOT_VERBS
-            : STANDARD_ROOT_VERBS;
+          : (floorType === 'l3' || mode === 'level3')
+            ? TERSE_ROOT_VERBS
+            : (floorType === 'l2' || mode === 'level2')
+              ? LESS_ROOT_VERBS
+              : STANDARD_ROOT_VERBS;
       hudMastery.innerHTML = `&#9733; ${MasteryDB.masteredCount(pool)}/${pool.length}`;
       hudHp.innerHTML = `&#9829; ${hp}/${maxHp}`;
       hudScore.textContent = `${score} pts`;
@@ -2847,13 +2987,11 @@
 
       const floorLabel = floorType === 'lauren'
         ? `Extra Level · ${activeSetTitle}`
-        : floorType === 'l3'
+        : (floorType === 'l4' || floorType === 'l3' || floorType === 'l2')
           ? `Floor ${floor} · ${activeSetTitle}`
-          : floorType === 'l2'
-            ? `Floor ${floor} · ${activeSetTitle}`
-            : floorType === 'dual'
-              ? `Extra · 2-Row Verb × Target`
-              : `Floor ${floor} · Level 1 (Core Verbs)`;
+          : floorType === 'dual'
+            ? `Extra · 2-Row Verb × Target`
+            : `Floor ${floor} · Level 1 (Core Verbs)`;
 
       revealKicker.textContent = defeated ? `${floorLabel} · Run Ended` : `${floorLabel} Walkthrough`;
       revealTitle.textContent = isDualRowFloor() ? `${last.fullHits} / ${total} exact pairs${last.partialHits ? ` · ${last.partialHits} half` : ''}` : `${last.fullHits} / ${total} matched`;
