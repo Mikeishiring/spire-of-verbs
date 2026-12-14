@@ -2781,7 +2781,7 @@ body.lesson-trip {overflow:hidden;}
               <option value="level1">Level 1: Core Verbs</option>
               <option value="level2">Level 2 &amp; 3: Less &amp; Terse</option>
               <option value="houses">Houses only</option>
-              <optgroup label="Bonus decks · unranked">
+              <optgroup label="Bonus decks · Spire Run">
                 <option value="level4">Researcher</option>
                 <option value="lauren">@poteto</option>
                 <option value="verbtarget">Verb × target</option>
@@ -3670,6 +3670,7 @@ const WORD_BOOK = [
       verbtarget: {name:'Verb × target', hands:LEVEL2_SETS.length, next:'spire'}
     };
     const rankedMode = () => BONUS[mode] ? 'spire' : mode;
+    const spireHands = 3 + Object.values(BONUS).reduce((sum, deck) => sum + deck.hands, 0);
     const params = new URLSearchParams(window.location.search);
     let mode = ['spire', 'level2', 'level1', 'houses', ...Object.keys(BONUS)].includes(params.get('mode')) ? params.get('mode') : 'spire';
     let runSeed = (params.get('seed') || makeRandomSeed()).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || makeRandomSeed();
@@ -4459,10 +4460,10 @@ const WORD_BOOK = [
         : course ? course.name + ' · ' + floor + '/' + course.hands
         : climbing ? currentRoom().name + ' cleared' : 'Hand ' + floor + ' cleared';
       lessonScore.innerHTML = `<span aria-label="${hp} hearts">♥ ${hp}</span> ${score} pts`;
-      document.getElementById('lesson-trophies').hidden = !(score > 0 && climbing && mode === 'spire' &&
+      document.getElementById('lesson-trophies').hidden = !(score > 0 && climbing && rankedMode() === 'spire' &&
         !document.getElementById('visit-trophies').hidden);
       lessonCount.textContent = last.fullHits + '/' + last.total + ' correct';
-      openScore.hidden = climbing || !!course;
+      openScore.hidden = climbing;
       startBonus.hidden = !clearedSpire;
       continueBtn.textContent = defeated ? 'Try again' : clearedSpire ? 'New climb'
         : complete ? BONUS[course.next]?.name || 'New climb' : climbing ? 'Next floor' : 'Next hand';
@@ -4644,6 +4645,7 @@ const WORD_BOOK = [
     const lbTabs = [...document.querySelectorAll('.lb-tab')];
 
     let currentRunUid = '';
+    const submittedClimbs = new Set();
     let runSubmitState = {
       key: null,
       status: 'idle', // 'idle' | 'submitting' | 'saved' | 'error'
@@ -5042,7 +5044,8 @@ const WORD_BOOK = [
       return {
         player_id: playerProfile.playerId,
         player_name: cleanName,
-        mode,
+        mode: rankedMode(),
+        run_id: rankedMode() === 'spire' ? currentRunUid : null,
         score: Math.max(0, Math.floor(score)),
         floors_cleared: Math.max(0, Math.floor(floorsCleared)),
         outcome,
@@ -5062,14 +5065,17 @@ const WORD_BOOK = [
     const entryForm = document.getElementById('entry-form');
     const entryError = document.getElementById('entry-error');
     function scoreOutcome() {
-      return hp <= 0 ? 'defeat' : mode === 'spire' && floorHistory.length === floors.length ? 'victory' : 'banked';
+      if (hp <= 0) return 'defeat';
+      const completed = mode === 'spire' && floorHistory.length === floors.length
+        || mode === 'verbtarget' && floor === BONUS.verbtarget.hands && inReveal;
+      return completed ? 'victory' : 'banked';
     }
     function scoreKey(outcome) {
       return [currentRunUid, mode, floorHistory.length, outcome].join(':');
     }
     function syncTrophyEntry() {
       const eligible = score > 0 && floorHistory.length > 0 && params.get('exhibit') !== '1'
-        && ['spire', 'houses', 'level1', 'level2'].includes(mode);
+        && Object.hasOwn(MODE_LABELS, rankedMode());
       trophyEntry.hidden = !eligible;
       if (!eligible) return;
       const state = runSubmitState.key === scoreKey(scoreOutcome()) ? runSubmitState.status : 'idle';
@@ -5085,7 +5091,7 @@ const WORD_BOOK = [
       if (trophyEntry.disabled || trophyEntry.hidden || riding || entryDialog.open ||
           document.body.classList.contains('bowing')) return;
       const outcome = scoreOutcome(), key = scoreKey(outcome);
-      document.getElementById('entry-mode').textContent = MODE_LABELS[mode];
+      document.getElementById('entry-mode').textContent = MODE_LABELS[rankedMode()];
       document.getElementById('entry-points').textContent = score.toLocaleString('en-US') + ' pts';
       entryError.textContent = '';
       let photo = playerProfile.avatarUrl || '', uploading = false;
@@ -5158,7 +5164,7 @@ const WORD_BOOK = [
         syncTrophyEntry();
         if (inReveal) renderRevealScoreLedger(ctx);
       }
-      if (BONUS[mode]) return;
+      const board = rankedMode();
       const cleanTwitter = sanitizeTwitterHandle(opts.twitterHandle !== undefined ? opts.twitterHandle : playerProfile.twitterHandle);
       const cleanAvatar = sanitizeAvatarUrl(opts.avatarUrl !== undefined ? opts.avatarUrl : playerProfile.avatarUrl);
       const resolvedAvatar = cleanAvatar || (cleanTwitter ? `https://unavatar.io/x/${encodeURIComponent(cleanTwitter)}` : '');
@@ -5171,9 +5177,7 @@ const WORD_BOOK = [
         return false;
       }
 
-      const previousBest = typeof playerProfile.bestByMode[mode] === 'number'
-        ? playerProfile.bestByMode[mode]
-        : (playerRemoteByMode[mode] ? playerRemoteByMode[mode].score : null);
+      const previousBest = playerProfile.bestByMode[board] ?? playerRemoteByMode[board]?.score ?? null;
 
       const wasFirstTime = !playerProfile.playerName;
       playerProfile.playerName = cleanName;
@@ -5214,8 +5218,11 @@ const WORD_BOOK = [
       state.status = 'saved';
       state.lastSubmittedPayload = payload;
       const which = payload.mode;
-      if (previousBest === null || payload.score > previousBest) playerProfile.bestByMode[which] = payload.score;
-      playerProfile.runsByMode[which] = (playerProfile.runsByMode[which] || 0) + 1;
+      playerProfile.bestByMode[which] = Math.max(playerProfile.bestByMode[which] ?? 0, payload.score);
+      if (!payload.run_id || !submittedClimbs.has(payload.run_id)) {
+        if (payload.run_id) submittedClimbs.add(payload.run_id);
+        playerProfile.runsByMode[which] = (playerProfile.runsByMode[which] || 0) + 1;
+      }
       savePlayerProfile(playerProfile);
 
       // A failed read must never turn a completed write into a second run.
@@ -5401,40 +5408,37 @@ const WORD_BOOK = [
     }
 
     function renderRevealScoreLedger(ctx) {
-      if (BONUS[mode]) {
-        scoreLedgerMount.replaceChildren();
-        scoreLedgerMount.classList.add('hidden');
-        return;
-      }
       const { defeated, clearedSpire } = ctx;
-      const runOver = defeated || clearedSpire;
+      const board = rankedMode();
+      // A saved player banks each bonus hand against the same cumulative climb.
+      const checkpoint = defeated || clearedSpire || !!BONUS[mode];
       openScore.textContent = runSubmitState.status === 'error' ? 'Retry score'
         : runSubmitState.status === 'saved' ? 'Score saved'
         : runSubmitState.status === 'submitting' ? 'Saving…' : 'Save score';
-      const isEndlessMidRun = !runOver && mode !== 'spire';
+      const isEndlessMidRun = !checkpoint && board !== 'spire';
 
-      if (!runOver && !isEndlessMidRun) {
+      if (!checkpoint && !isEndlessMidRun) {
         scoreLedgerMount.classList.add('hidden');
         scoreLedgerMount.innerHTML = '';
         return;
       }
 
       scoreLedgerMount.classList.remove('hidden');
-      const outcome = defeated ? 'defeat' : (clearedSpire ? 'victory' : 'banked');
+      const outcome = scoreOutcome();
       const runKey = scoreKey(outcome);
       const hasSavedIdentity = !!(playerProfile.playerName || playerProfile.avatarUrl || playerProfile.twitterHandle);
-      const modeName = MODE_LABELS[mode] || mode;
+      const modeName = MODE_LABELS[board];
       const floorsCleared = defeated ? Math.max(0, floorHistory.length - 1) : floorHistory.length;
       const exactHits = floorHistory.reduce((acc, h) => acc + (h.fullHits || 0), 0);
       const totalRounds = floorHistory.reduce((acc, h) => acc + (h.total || 0), 0);
 
-      if (!leaderboardCache[mode] && !document.body.classList.contains('vista') && runSubmitState.status !== 'saved') {
-        fetchLeaderboard(mode, 50).then(() => {
-          if (inReveal) renderRevealScoreLedger(ctx);
+      if (!leaderboardCache[board] && !document.body.classList.contains('vista') && runSubmitState.status !== 'saved') {
+        fetchLeaderboard(board, 50).then(() => {
+          if (inReveal && scoreKey(scoreOutcome()) === runKey) renderRevealScoreLedger(ctx);
         }).catch(() => {});
       }
 
-      if (runOver && hasSavedIdentity && runSubmitState.key !== runKey && runSubmitState.status === 'idle') {
+      if (checkpoint && hasSavedIdentity && runSubmitState.key !== runKey && runSubmitState.status === 'idle') {
         submitRunScore(outcome, playerProfile.playerName, {
           context: ctx,
           avatarUrl: playerProfile.avatarUrl,
@@ -5467,7 +5471,7 @@ const WORD_BOOK = [
         return;
       }
 
-      const myRemote = playerRemoteByMode[mode];
+      const myRemote = playerRemoteByMode[board];
       const rankText = myRemote ? `#${myRemote.rank}` : 'Ranked';
       let leftBodyHtml = '';
 
@@ -5481,7 +5485,7 @@ const WORD_BOOK = [
           </div>
         `;
       } else if (runSubmitState.status === 'saved' && runSubmitState.key === runKey && !runSubmitState.editingName) {
-        const bestScore = myRemote ? myRemote.score : (playerProfile.bestByMode[mode] ?? score);
+        const bestScore = myRemote ? myRemote.score : (playerProfile.bestByMode[board] ?? score);
         const pbDelta = (runSubmitState.previousBest !== null && score > runSubmitState.previousBest)
           ? ` (+${(score - runSubmitState.previousBest).toLocaleString()} pts)`
           : '';
@@ -5540,14 +5544,14 @@ const WORD_BOOK = [
               </div>
             </div>
             <div class="score-stats-strip">
-              <span class="score-stat-chip">Floors <strong>${mode === 'spire' ? `${floorsCleared}/3` : floorsCleared}</strong></span>
+              <span class="score-stat-chip">Floors <strong>${board === 'spire' ? floorsCleared + '/' + spireHands : floorsCleared}</strong></span>
               <span class="score-stat-chip">Exact <strong>${exactHits}/${totalRounds}</strong></span>
               <span class="score-stat-chip">Hearts <strong>♥ ${hp}</strong></span>
               <span class="score-stat-chip">Seed <strong>#${escapeHtml(runSeed)}</strong></span>
             </div>
             ${leftBodyHtml}
           </div>
-          ${renderMiniPodiumHtml(mode)}
+          ${renderMiniPodiumHtml(board)}
         </div>
       `;
       wireScoreLedgerHandlers(ctx, outcome);
@@ -5785,8 +5789,8 @@ const WORD_BOOK = [
       }
       const isMe = row.player_id === playerProfile.playerId;
       const progressText = row.mode === 'spire'
-        ? (row.outcome === 'victory' ? `3/3 · ♥ ${row.hp_remaining}` : `Floor ${row.floors_cleared}/3`)
-        : `${row.floors_cleared} ${row.floors_cleared === 1 ? 'hand' : 'hands'} · ♥ ${row.hp_remaining}`;
+        ? row.floors_cleared + '/' + spireHands + ' · ♥ ' + row.hp_remaining
+        : row.floors_cleared + (row.floors_cleared === 1 ? ' hand' : ' hands') + ' · ♥ ' + row.hp_remaining;
       const handleLine = row.twitter_handle
         ? `@${escapeHtml(row.twitter_handle)}`
         : (row.runs_submitted > 1 ? `${row.runs_submitted} runs` : '1 run');
@@ -14685,7 +14689,7 @@ function tailorHand(T,root,shop,side){
 }
 
 // Movement in metres. Each gesture is referenced to the real surface it touches.
-// The clock pauses very briefly just before the call switch so it can also be pressed by the player.
+// The call switch accepts input during the approach and responds on the same reach.
 function makeFirstPerson(T,root,common,fade,bell){
   const {sin,cos,PI,exp,max,min}=Math;
   const V=(x,y,z)=>new T.Vector3(x,y,z),Q=(x,y,z)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ'));
@@ -14777,27 +14781,29 @@ function makeFirstPerson(T,root,common,fade,bell){
     if(to!==3&&t>9.958)brace(left,-1,(t-9.958)*1.245,true);
     const depth=f(3.957,4.058)-f(4.145,4.273);
     const on=f(2.98,3.35)-f(5.948,6.32);
-    const glow=on*min(1,.34+.095*sin(6.3*t+trip.hold*5.9)+.81*f(3.967,4.043));
+    const glow=on*min(1,.34+.095*sin(6.3*t)+.81*f(3.967,4.043));
     const target=panel.travel(to,glow,depth);
-    if(t>=3.402&&t<=3.711&&!touched)placeButton(cam,target,to);else closeSwitch();
+    if(t>=3.13&&t<3.92&&!touched)placeButton(cam,target,to);else closeSwitch();
     // The end of the index finger defines the wrist when the button travels.
     if(t>2.989&&t<4.817){
-      const ready=f(2.997,3.669),withdraw=f(4.207,4.803);
+      const ready=f(2.997,3.765),withdraw=f(4.185,4.803);
       const wind=1-ready+withdraw;
-      const extend=f(3.158,3.641)*(1-f(4.257,4.683));
-      const push=f(3.71,3.959)-f(4.154,4.432);
-      const drift=.0024*sin(trip.hold*4.6+t*5.1)*(1-push);
+      const extend=f(3.092,3.792)*(1-f(4.205,4.677));
+      const push=f(3.49,3.965)-f(4.147,4.455);
       const reach=target.clone().addScaledVector(panel.normal,.0015+.074*(1-push)+.227*wind);
       const across=V(panel.normal.z,0,-panel.normal.x);
       reach.addScaledVector(across,.228*wind+.046*(1-push)+.033*sin(PI*withdraw));
-      reach.y-=.464*wind+.017*(1-push)+drift-.036*sin(PI*ready);
-      // The wrist advances after the fingertip. A few degrees of knuckle
-      // flex absorb the spring travel while the fingertip stays on the cap.
-      const compress=f(3.963,4.073)-f(4.134,4.311);
-      const rx=.366+.099*(to-1.5)+.073*push+.082*compress;
-      const pose=Q(rx+.192*wind,-.338-.054*push+.116*wind,-.423-.207*wind+.119*push);
-      right.shape(.104,[.48*(1-extend)+.039*compress,
-        .479+.189*extend+.048*compress,.565+.188*extend,.652+.155*extend],.599+.198*extend,0);
+      reach.y-=.464*wind+.017*(1-push)-.036*sin(PI*ready);
+      // Lead with the pad. Keep the knuckles soft at full extension, take up
+      // the spring through the wrist, then fold the index back on release.
+      const compress=f(3.952,4.069)-f(4.132,4.328);
+      const relax=f(4.092,4.38)-f(4.42,4.72);
+      const rx=.409+.099*(to-1.5)+.083*push+.065*compress;
+      const pose=Q(rx+.149*wind,-.338-.054*push+.116*wind,-.44-.19*wind+.093*push-.065*relax);
+      const index=.48-.32*extend-.046*push+.059*compress+.096*relax;
+      right.shape(.125,[index,
+        .47+.142*extend+.047*compress,.548+.16*extend+.026*compress,
+        .641+.145*extend],.573+.18*extend+.032*compress,0);
       right.anchored(reach,pose,eye);
       common.nearGlove.value.set(reach.x,reach.y,reach.z,.56);
     }
@@ -15104,7 +15110,7 @@ async function makeLift(T,scene,assets,decode,geometry,texture,common){
     if(trip)return;
     const add=.49*Math.max(0,abs(to-from)-1);
     player.reset();
-    trip={from,to,swap,done,add,switched:false,t:0,hold:0,dir:Math.sign(to-from)};
+    trip={from,to,swap,done,add,switched:false,t:0,dir:Math.sign(to-from)};
     landing(from);
     root.visible=true;shut.value=0;announce(from,trip.dir);
     noise(.4,740,.145);
@@ -15128,12 +15134,12 @@ async function makeLift(T,scene,assets,decode,geometry,texture,common){
     if(!trip)return;
     const {dir,from,to,add}=trip;
     const last=trip.t;
-    // A short, interruptible hover keeps uninterrupted rides and direct button
-    // interaction on the same animation and sound timeline.
-    if(last>=3.71&&last<3.711&&!player.touched&&trip.hold<1.115){
-      trip.hold+=dt;dt=0;
-    }
-    const tripTime=trip.t=last<3.71?Math.min(last+dt,3.71):last+dt;
+    // Keep the camera, doors, sound cues and hands on one clock. Ease out of
+    // the faster walking pace for the reach, without stopping above the cap.
+    const reaching=fade(last,2.64,3.28)-fade(last,4.14,4.67);
+    const tapped=player.touched ? 1-fade(last,3.70,3.94) : 0;
+    const pace=1.56-.46*reaching+.48*tapped;
+    const tripTime=trip.t=last+dt*pace;
     const t=tripTime-Math.min(add,Math.max(0,tripTime-5.77));
     const crossed=at=>last<at&&tripTime>=at;
     const arrival=to===3,departure=from===3;
@@ -18145,7 +18151,7 @@ function startLandscape(T) {
   });
   document.getElementById('lesson-trophies').addEventListener('click',()=>{
     if (riding && lessonRide) finishLift();
-    visitTrophies(mode);
+    visitTrophies(rankedMode());
   });
   visit.addEventListener('click',()=>visitTrophies(rankedMode()));
   tour.addEventListener('click',()=>visitTrophies(lbActiveMode));
