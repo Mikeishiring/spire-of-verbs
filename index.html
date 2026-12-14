@@ -1065,8 +1065,8 @@
         id: 'w1-sharpen', answer: 'sharpen', category: 'Sneaker Pitch',
         beforeHtml: sentenceCard('“Our new running shoe is pretty comfortable and might help you run a little bit faster.”'),
         diffBeforeHtml: sentenceCard('“Our new running shoe is <del class="diff-cut">pretty</del> comfortable and <del class="diff-cut">might</del> help you run <del class="diff-cut">a little bit</del> faster.”'),
-        afterHtml: sentenceCard('“Built for race day. Half the weight, twice the snap.”'),
-        diffAfterHtml: sentenceCard('“<span class="diff-add">Built for race day.</span> <span class="diff-add">Half the weight, twice the snap.</span>”')
+        afterHtml: sentenceCard('“Built for race day. Soft on your feet, quick off the line.”'),
+        diffAfterHtml: sentenceCard('“<span class="diff-add">Built for race day.</span> <span class="diff-add">Soft on your feet, quick off the line.</span>”')
       },
       {
         id: 'w1-streamline', answer: 'streamline', category: 'Morning Toast',
@@ -1098,9 +1098,9 @@
         encounters: [
           {
             id: 'r1-steelman', answer: 'steelman', category: 'Everyday Debate',
-            beforeHtml: sentenceCard('“Homework is useless and kids shouldn’t have any. Prove me right.”'),
-            afterHtml: sentenceCard('“Before agreeing, here’s the strongest case FOR homework: short daily practice locks in memory, shows parents where kids get stuck, and builds independent habits.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Here’s the strongest case FOR homework</span>: daily practice locks in memory and builds independent habits.”')
+            beforeHtml: sentenceCard('“Homework is useless — kids hate it and schools should ban it.”'),
+            afterHtml: sentenceCard('“Strongest case FOR keeping homework: short daily recall locks facts into long-term memory, shows parents where kids struggle early, and builds independent study habits.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Strongest case FOR keeping homework</span>: daily recall locks in memory and builds independent study habits.”')
           },
           {
             id: 'r1-firstprinciples', answer: 'firstprinciples', category: 'Cookie Pricing',
@@ -1116,15 +1116,15 @@
           },
           {
             id: 'r1-rubric', answer: 'rubric', category: 'Cake Feedback',
-            beforeHtml: sentenceCard('“Is my chocolate cake good? Give me some feedback.”'),
-            afterHtml: sentenceCard('“Scored 1–5: Crumb softness (4/5), Chocolate depth (5/5), Even layers (2/5 — tilted left), Sweetness balance (4/5). Total: 15/20.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Scored 1–5</span>: Softness (4/5), Chocolate (5/5), Even layers (2/5), Sweetness (4/5). <span class="diff-add">Total: 15/20.</span>”')
+            beforeHtml: sentenceCard('“My chocolate cake came out rich and soft, though the top layer slid slightly left. Is it good?”'),
+            afterHtml: sentenceCard('“Scored 1–5: Crumb softness (4/5), Chocolate depth (5/5), Even layers (2/5 — top slid left), Presentation (3/5). Total: 14/20.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Scored 1–5</span>: Softness (4/5), Chocolate (5/5), Even layers (2/5), Presentation (3/5). <span class="diff-add">Total: 14/20.</span>”')
           },
           {
             id: 'r1-terse', answer: 'terse', category: 'Quick Reply',
-            beforeHtml: sentenceCard('“Hey! Thanks so much for reaching out — I took a look at your bike tire and noticed the inner tube has a tiny pinhole, so we’ll need a patch kit before Saturday’s ride.”'),
-            diffBeforeHtml: sentenceCard('“<del class="diff-cut">Hey! Thanks so much for reaching out — I took a look at your bike tire and noticed the inner tube has a tiny pinhole, so we’ll</del> need a patch kit before Saturday.”'),
-            afterHtml: sentenceCard('“Flat tube. Need a patch kit before Saturday.”')
+            beforeHtml: sentenceCard('“My bike tire went completely flat after I rode over a sharp rock — what’s likely wrong and what should I grab before Saturday’s ride?”'),
+            afterHtml: sentenceCard('“Pinched tube. Grab a patch kit and mini pump.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Pinched tube. Grab a patch kit and mini pump.</span>”')
           },
           {
             id: 'r1-decompose', answer: 'decompose', category: 'Big Plan',
@@ -1139,13 +1139,13 @@
           },
           {
             id: 'r1-restate', answer: 'restate', category: 'Treehouse Idea',
-            beforeHtml: sentenceCard('“I want a backyard treehouse with a rope ladder, maybe a slide, definitely a snack nook, oh and my dog has to climb up too — can we start?”'),
-            afterHtml: sentenceCard('“Before we buy wood, let me check I got your goal right: a safe backyard fort with a snack nook and a dog-friendly ramp instead of just a ladder. Right?”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Before we buy wood, let me check I got your goal right</span>: safe fort, snack nook, dog ramp. <span class="diff-add">Right?</span>”')
+            beforeHtml: sentenceCard('“I want a backyard treehouse with a rope ladder, maybe a slide, definitely a snack nook, oh and my dog has to get up there too — can we start?”'),
+            afterHtml: sentenceCard('“Before we start, let me check I got your goal right: a backyard treehouse with a must-have snack nook, a rope ladder, an optional slide, and a way for your dog to climb up too. Did I capture everything?”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Before we start, let me check I got your goal right</span>: treehouse, must-have snack nook, optional slide, dog access. <span class="diff-add">Did I capture everything?</span>”')
           },
           {
             id: 'r1-socratic', answer: 'socratic', category: 'Kitchen Question',
-            beforeHtml: sentenceCard('“Why does bread puff up in the oven? Just tell me the answer.”'),
+            beforeHtml: sentenceCard('“Why does bread puff up in the oven?”'),
             afterHtml: sentenceCard('“What happens to tiny air bubbles inside wet dough when they heat up — and what made those bubbles before the dough ever touched the oven?”'),
             diffAfterHtml: sentenceCard('“<span class="diff-add">What happens to tiny air bubbles when they heat up</span> — and what made them first?”')
           }
@@ -1166,8 +1166,8 @@
         encounters: [
           {
             id: 'r2-redteam', answer: 'redteam', category: 'Bake Sale Plan',
-            beforeHtml: sentenceCard('“We’re putting our brownie table right outside the library with a cash jar and an honor-system QR code. Anything wrong?”'),
-            afterHtml: sentenceCard('“Three ways this breaks fast: 1) Wind blows away paper signs. 2) An open cash jar invites theft when you turn around. 3) No cell signal by the library door breaks your QR code.”')
+            beforeHtml: sentenceCard('“We’re setting up our brownie table outside the library with an open cash jar and a printed QR code. Anything wrong?”'),
+            afterHtml: sentenceCard('“Three ways someone could exploit this: 1) Stick their own payment QR over yours. 2) Flash a fake payment screenshot while you’re busy. 3) Distract you while a friend grabs the open cash jar.”')
           },
           {
             id: 'r2-premortem', answer: 'premortem', category: 'Road Trip',
@@ -1176,13 +1176,13 @@
           },
           {
             id: 'r2-escape', answer: 'escapehatch', category: 'Grandma’s Recipe',
-            beforeHtml: sentenceCard('“What exact oven temperature did Grandma use for her apple pie in my notebook?” (Notebook doesn’t say.)'),
-            afterHtml: sentenceCard('“NOT FOUND in your notebook — the page lists apples, cinnamon, and 45 minutes, but never writes down the oven temperature.”')
+            beforeHtml: sentenceCard('“Notebook excerpt: ‘Peel 6 apples, toss with cinnamon and butter, bake 45 minutes.’ Question: What oven temperature did Grandma use?”'),
+            afterHtml: sentenceCard('“NOT FOUND in your notebook — the excerpt lists apples, cinnamon, butter, and 45 minutes, but never states an oven temperature.”')
           },
           {
             id: 'r2-calibrated', answer: 'calibrated', category: 'Weekend Weather',
-            beforeHtml: sentenceCard('“Will it rain during our picnic Saturday afternoon?”'),
-            afterHtml: sentenceCard('“About a 35% chance of light showers between 2–4 PM based on today’s models — uncertain enough to pack a tarp, not likely enough to cancel.”')
+            beforeHtml: sentenceCard('“Two weather models say dry and one says light Saturday afternoon showers — will it rain on our picnic?”'),
+            afterHtml: sentenceCard('“Roughly a 30–35% chance of brief showers between 2–4 PM — uncertain enough to pack a tarp, not likely enough to cancel.”')
           },
           {
             id: 'r2-verifiable', answer: 'verifiable', category: 'Book Report',
@@ -1192,17 +1192,18 @@
           {
             id: 'r2-unslop', answer: 'unslop', category: 'LinkedIn Post',
             beforeHtml: sentenceCard('“🚀 In today’s fast-paced world, I’m humbled to delve into a game-changing paradigm shift: I fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'),
-            afterHtml: sentenceCard('“I fixed the office toaster. A crumb was just stuck under the lever.”')
+            diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 In today’s fast-paced world, I’m humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">It’s not just toast — it’s resilience. Agree? 👇</del>”'),
+            afterHtml: sentenceCard('“I fixed the office toaster.”')
           },
           {
             id: 'r2-invariants', answer: 'invariants', category: 'Bakery Rules',
-            beforeHtml: sentenceCard('“Feel free to invent fun new muffins for the morning menu!”'),
-            afterHtml: sentenceCard('“Change any flavor or topping you want, but 3 rules NEVER break: 1) Zero peanuts in the kitchen. 2) Total cost under $1.20/muffin. 3) Ready by 6:30 AM.”')
+            beforeHtml: sentenceCard('“Invent three fun new morning muffins for our bakery — what rules should we lock in first?”'),
+            afterHtml: sentenceCard('“Before we invent flavors, 3 rules NEVER break: 1) Zero peanuts in the kitchen. 2) Ingredient cost under $1.20/muffin. 3) Baked and cooled by 6:30 AM.”')
           },
           {
             id: 'r2-fewshot', answer: 'fewshot', category: 'Naming Pastries',
-            beforeHtml: sentenceCard('“Write playful, punchy, cozy-yet-modern two-word names for our new tarts.”'),
-            afterHtml: sentenceCard('“Match this exact pattern — Input: lemon + thyme → Output: Sunny Snap. Input: cherry + dark cocoa → Output: Velvet Pop. Now name: peach + ginger →”')
+            beforeHtml: sentenceCard('“Name our new peach-ginger tart. Make it playful, punchy, and two words.”'),
+            afterHtml: sentenceCard('“Using 3 examples as the guide (lemon+thyme → Sunny Snap; cherry+cocoa → Velvet Pop; apple+chai → Cozy Spark), the exact match for peach+ginger is: Golden Zing.”')
           }
         ]
       }
@@ -1248,8 +1249,8 @@
           {
             id: 'd2a-6', verb: 'deslop', target: 'buzzwords', category: 'LinkedIn Post',
             beforeHtml: sentenceCard('“🚀 In today’s fast-paced digital landscape, I’m humbled to delve into a game-changing paradigm shift: I fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'),
-            diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 In today’s fast-paced digital landscape, I’m humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">It’s not just toast — it’s resilience.</del>”'),
-            afterHtml: sentenceCard('“I fixed the office toaster. A crumb was just stuck under the lever.”')
+            diffBeforeHtml: sentenceCard('“<del class="diff-cut">🚀 In today’s fast-paced digital landscape, I’m humbled to delve into a game-changing paradigm shift:</del> I fixed the office toaster. <del class="diff-cut">It’s not just toast — it’s resilience. Agree? 👇</del>”'),
+            afterHtml: sentenceCard('“I fixed the office toaster.”')
           }
         ]
       }
@@ -1294,8 +1295,8 @@
           {
             id: 'lp2-linear', answer: 'linearizable', category: 'Concert Tickets',
             beforeHtml: sentenceCard('“You buy Seat 4B on your phone, your friend refreshes 1 second later and still sees Seat 4B open, then refreshes again and it vanishes.”'),
-            afterHtml: sentenceCard('“The instant Seat 4B sells, every screen and phone worldwide sees the exact same seat map in one single agreed timeline.”'),
-            diffAfterHtml: sentenceCard('“The instant a seat sells, <span class="diff-add">every screen sees one single agreed timeline</span>.”')
+            afterHtml: sentenceCard('“The moment Seat 4B sells, any screen that refreshes afterward is guaranteed to see it as sold — never flipping back to an older seat map.”'),
+            diffAfterHtml: sentenceCard('“The moment Seat 4B sells, <span class="diff-add">any refresh afterward is guaranteed to see it sold</span> — never flipping back.”')
           },
           {
             id: 'lp2-vacuous', answer: 'vacuous', category: 'Bakery Safety Check',
@@ -1323,9 +1324,9 @@
           },
           {
             id: 'lp2-hicks', answer: 'hicks', category: 'Café Menu Board',
-            beforeHtml: sentenceCard('“Menu board lists 27 slightly different oat-milk vanilla latte combinations — customers stare blankly for 4 minutes and hold up the line.”'),
-            afterHtml: sentenceCard('“Cut the board down to 3 unmistakable house favorites (Espresso, House Latte, Cold Brew) — ordering speed doubles.”'),
-            diffAfterHtml: sentenceCard('“<span class="diff-add">Cut from 27 options down to 3 favorites</span> — ordering time drops in half.”')
+            beforeHtml: sentenceCard('“Menu board lists 27 slightly different oat-milk latte combinations — customers stare blankly for 4 minutes and hold up the line.”'),
+            afterHtml: sentenceCard('“Cut the board down to 3 clear house lattes (Classic Oat, Vanilla Bean, Iced Cinnamon) — ordering speed doubles.”'),
+            diffAfterHtml: sentenceCard('“<span class="diff-add">Cut from 27 oat lattes down to 3 house options</span> — ordering time drops in half.”')
           }
         ]
       }
