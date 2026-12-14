@@ -80,32 +80,44 @@
       box-shadow: 0 0 26px -2px var(--stamp-color, var(--primary));
     }
 
+    /* 3D Holographic Yu-Gi-Oh-inspired Collectible Cards */
     .hand-fan {
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      min-height: 256px;
-      padding-top: 44px;
-      padding-bottom: 10px;
+      min-height: 268px;
+      padding-top: 48px;
+      padding-bottom: 14px;
       position: relative;
+      perspective: 1100px;
     }
 
     .spire-card {
-      width: 152px;
-      height: 212px;
-      border-radius: 15px;
-      background: var(--card);
-      border: 2px solid color-mix(in srgb, var(--card-accent, var(--border)) 48%, var(--border));
+      width: 156px;
+      height: 222px;
+      border-radius: 13px;
+      padding: 5px;
+      background:
+        linear-gradient(145deg,
+          color-mix(in srgb, #f5d078 62%, var(--card-accent, var(--border))) 0%,
+          color-mix(in srgb, var(--card-accent, var(--border)) 48%, #26221c) 48%,
+          color-mix(in srgb, #f5d078 58%, var(--card-accent, var(--border))) 100%);
+      border: 1.5px solid color-mix(in srgb, #fde68a 55%, var(--card-accent, var(--border)));
       box-shadow:
-        0 16px 30px -10px color-mix(in srgb, var(--foreground) 38%, transparent),
-        0 4px 10px -4px color-mix(in srgb, var(--foreground) 16%, transparent),
-        inset 0 1px 0 0 color-mix(in srgb, #ffffff 35%, transparent);
+        0 2px 0 0 color-mix(in srgb, #1c1917 55%, transparent),
+        0 4px 0 0 color-mix(in srgb, var(--card-accent, #000) 28%, #1c1917),
+        0 20px 34px -10px color-mix(in srgb, var(--foreground) 48%, transparent),
+        0 6px 12px -4px color-mix(in srgb, var(--foreground) 22%, transparent),
+        inset 0 1px 1px 0 rgba(255, 250, 220, 0.65);
+      transform-style: preserve-3d;
       transform-origin: bottom center;
-      transform: translateX(var(--tx, 0px)) translateY(var(--ty, 0px)) rotate(var(--rot, 0deg));
+      transform:
+        translateX(var(--tx, 0px))
+        translateY(var(--ty, 0px))
+        rotate(var(--rot, 0deg));
       transition:
-        transform 220ms cubic-bezier(0.2, 0.95, 0.25, 1),
-        box-shadow 210ms ease,
-        border-color 180ms ease,
+        transform 200ms cubic-bezier(0.2, 0.95, 0.25, 1),
+        box-shadow 220ms ease,
         opacity 180ms ease;
       position: relative;
       flex-shrink: 0;
@@ -117,13 +129,26 @@
 
     .spire-card:hover,
     .spire-card:focus-visible {
-      transform: translateX(0px) translateY(-50px) rotate(0deg) scale(1.16);
-      border-color: var(--card-accent, var(--primary));
+      transform:
+        translateX(0px)
+        translateY(-54px)
+        rotate(0deg)
+        rotateX(var(--rx, 0deg))
+        rotateY(var(--ry, 0deg))
+        scale(1.18);
       box-shadow:
-        0 30px 48px -12px color-mix(in srgb, var(--card-accent, var(--primary)) 55%, transparent),
-        0 8px 18px -4px color-mix(in srgb, var(--foreground) 24%, transparent);
+        0 3px 0 0 color-mix(in srgb, #1c1917 65%, transparent),
+        0 6px 0 0 color-mix(in srgb, var(--card-accent, #000) 40%, #1c1917),
+        0 34px 56px -12px color-mix(in srgb, var(--card-accent, var(--primary)) 60%, transparent),
+        0 12px 24px -6px color-mix(in srgb, var(--foreground) 34%, transparent),
+        inset 0 1px 2px 0 rgba(255, 250, 225, 0.85);
       z-index: 40 !important;
       outline: none;
+    }
+    .spire-card.tilting {
+      transition:
+        transform 60ms linear,
+        box-shadow 180ms ease;
     }
 
     @keyframes fanDeal {
@@ -143,39 +168,141 @@
     @keyframes oraclePulse {
       0%, 100% {
         box-shadow:
-          0 0 0 2px color-mix(in srgb, var(--warning) 65%, transparent),
-          0 16px 32px -8px color-mix(in srgb, var(--warning) 48%, transparent);
+          0 0 0 2.5px color-mix(in srgb, var(--warning) 75%, transparent),
+          0 18px 34px -8px color-mix(in srgb, var(--warning) 55%, transparent);
       }
       50% {
         box-shadow:
-          0 0 0 5px color-mix(in srgb, var(--warning) 85%, transparent),
-          0 22px 42px -6px color-mix(in srgb, var(--warning) 65%, transparent);
+          0 0 0 5px color-mix(in srgb, var(--warning) 95%, transparent),
+          0 24px 44px -6px color-mix(in srgb, var(--warning) 72%, transparent);
       }
     }
     .spire-card.oracle-glow {
-      border-color: var(--warning);
       animation: oraclePulse 1.3s ease-in-out infinite;
     }
-    .spire-card.oracle-dim { opacity: 0.4; }
+    .spire-card.oracle-dim { opacity: 0.38; }
 
+    /* Inner Yu-Gi-Oh-inspired embossed plate */
     .card-inner-frame {
-      border: 1px solid color-mix(in srgb, var(--card-accent, var(--border)) 30%, var(--card-border));
+      border-radius: 9px;
+      border: 1px solid color-mix(in srgb, #fde68a 42%, var(--card-accent, var(--border)));
       background:
-        linear-gradient(180deg,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 12%, var(--card)) 0%,
-          var(--card) 50%,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 7%, var(--card)) 100%);
+        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--card-accent, var(--primary)) 26%, transparent), transparent 65%),
+        linear-gradient(165deg,
+          color-mix(in srgb, var(--card-accent, var(--primary)) 22%, var(--card)) 0%,
+          color-mix(in srgb, var(--card) 92%, #1a1612) 52%,
+          color-mix(in srgb, var(--card-accent, var(--primary)) 18%, var(--card)) 100%);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -2px 6px 0 rgba(0, 0, 0, 0.22);
+      position: relative;
+      overflow: hidden;
     }
+
+    /* Interactive holographic foil sheen layer */
+    .card-holo {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 35%),
+          rgba(255, 255, 255, 0.42) 0%,
+          rgba(255, 232, 163, 0.18) 26%,
+          transparent 62%),
+        linear-gradient(120deg,
+          transparent 18%,
+          rgba(255, 190, 245, 0.22) 34%,
+          rgba(130, 238, 255, 0.26) 48%,
+          rgba(255, 235, 140, 0.24) 62%,
+          transparent 78%);
+      background-size: 220% 220%;
+      background-position: var(--hx, 30%) var(--hy, 30%);
+      mix-blend-mode: overlay;
+      opacity: 0.48;
+      transition: opacity 180ms ease;
+    }
+    .spire-card:hover .card-holo {
+      opacity: 0.95;
+    }
+
+    /* Beveled metallic nameplate header */
+    .card-nameplate {
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--card) 92%, #fffbeb),
+        color-mix(in srgb, var(--card-accent, var(--primary)) 14%, var(--card)));
+      border: 1px solid color-mix(in srgb, #f5d078 52%, var(--border));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 2px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Deeply recessed 3D artwork window with foil glint */
     .card-art-well {
-      background: radial-gradient(circle at 50% 45%,
-        color-mix(in srgb, var(--card-accent, var(--primary)) 22%, var(--background)),
-        color-mix(in srgb, var(--card-accent, var(--primary)) 5%, var(--background)));
-      border: 1px solid color-mix(in srgb, var(--card-accent, var(--border)) 32%, var(--card-border));
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%,
+          color-mix(in srgb, var(--card-accent, var(--primary)) 34%, var(--background)),
+          color-mix(in srgb, var(--card-accent, var(--primary)) 12%, #0e1018) 92%);
+      border: 2px solid color-mix(in srgb, #f5d078 48%, var(--card-accent, var(--border)));
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.18);
     }
+    .card-art-well::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.32) 48%,
+        rgba(253, 224, 71, 0.2) 52%,
+        transparent 62%);
+      transform: translateX(-65%) rotate(12deg);
+      transition: transform 520ms cubic-bezier(0.2, 0.85, 0.25, 1);
+      pointer-events: none;
+    }
+    .spire-card:hover .card-art-well::after {
+      transform: translateX(65%) rotate(12deg);
+    }
+    .card-art-icon {
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 14px color-mix(in srgb, var(--card-accent, var(--primary)) 55%, transparent));
+      transform: translateZ(18px);
+      transition: transform 200ms ease;
+    }
+    .spire-card:hover .card-art-icon {
+      transform: translateZ(26px) scale(1.1);
+    }
+
     .card-orb {
-      background: var(--card-accent, var(--primary));
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--card-accent, var(--primary)) 42%, color-mix(in srgb, var(--card-accent, var(--primary)) 65%, #000) 100%);
       color: #ffffff;
-      box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--card-accent, var(--primary)) 60%, transparent);
+      border: 1px solid rgba(255, 245, 200, 0.7);
+      box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--card-accent, var(--primary)) 70%, transparent);
+    }
+
+    /* Ornamental bottom gem strip (no text!) */
+    .card-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 14px;
+    }
+    .card-crest-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, #f5d078 60%, var(--card-accent)), transparent);
+      opacity: 0.7;
+    }
+    .card-crest-gem {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #fef08a, var(--card-accent, var(--primary)));
+      box-shadow: 0 0 8px color-mix(in srgb, var(--card-accent, var(--primary)) 65%, transparent);
     }
 
     .flying-card {
@@ -993,18 +1120,21 @@
         const delayStyle = shouldAnimateDeal ? `animation-delay: ${i * 55}ms;` : '';
         return `
           <button type="button" data-card="${card.id}"
-            class="spire-card p-1.5 text-left ${oracleCls} ${dealCls}"
+            class="spire-card text-left ${oracleCls} ${dealCls}"
             style="--card-accent: ${card.accent}; --rot: ${rot.toFixed(1)}deg; --ty: ${ty.toFixed(1)}px; z-index: ${i + 1}; ${delayStyle}">
-            <div class="card-inner-frame w-full h-full rounded-[10px] p-2.5 flex flex-col justify-between relative">
-              <div class="flex items-center gap-1.5">
+            <div class="card-inner-frame w-full h-full p-2 flex flex-col justify-between gap-2">
+              <div class="card-holo" aria-hidden="true"></div>
+              <div class="card-nameplate rounded-md px-2 py-1 flex items-center gap-1.5 relative z-10">
                 <span class="card-orb w-5 h-5 rounded-full text-xs font-mono font-bold inline-flex items-center justify-center shrink-0">${hotkey}</span>
                 <span class="text-xs font-extrabold tracking-tight text-[var(--foreground)] truncate">${card.name}</span>
               </div>
-              <div class="card-art-well rounded-lg flex-1 my-2 flex items-center justify-center" style="color: ${card.accent};">
-                ${card.icon}
+              <div class="card-art-well rounded-md flex-1 flex items-center justify-center relative z-10" style="color: ${card.accent};">
+                <span class="card-art-icon">${card.icon}</span>
               </div>
-              <div class="flex items-center justify-center">
-                <span class="text-xs font-mono tracking-widest text-[var(--muted-foreground)]">${card.suit}</span>
+              <div class="card-crest relative z-10" aria-hidden="true">
+                <span class="card-crest-line"></span>
+                <span class="card-crest-gem"></span>
+                <span class="card-crest-line"></span>
               </div>
             </div>
           </button>
@@ -1018,12 +1148,31 @@
         btn.addEventListener('mouseenter', () => {
           sfx.hover();
           fanBtns.forEach((other, j) => {
-            if (j < idx) other.style.setProperty('--tx', '-16px');
-            else if (j > idx) other.style.setProperty('--tx', '16px');
+            if (j < idx) other.style.setProperty('--tx', '-18px');
+            else if (j > idx) other.style.setProperty('--tx', '18px');
             else other.style.setProperty('--tx', '0px');
           });
         });
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;   // 0..1
+          const py = (e.clientY - r.top) / r.height;   // 0..1
+          const rx = (0.5 - py) * 20;                  // -10deg..+10deg
+          const ry = (px - 0.5) * 24;                  // -12deg..+12deg
+          btn.classList.add('tilting');
+          btn.style.setProperty('--rx', `${rx.toFixed(1)}deg`);
+          btn.style.setProperty('--ry', `${ry.toFixed(1)}deg`);
+          btn.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+          btn.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+          btn.style.setProperty('--hx', `${(px * 100).toFixed(1)}%`);
+          btn.style.setProperty('--hy', `${(py * 100).toFixed(1)}%`);
+        });
         btn.addEventListener('mouseleave', () => {
+          btn.classList.remove('tilting');
+          btn.style.setProperty('--rx', '0deg');
+          btn.style.setProperty('--ry', '0deg');
+          btn.style.setProperty('--mx', '50%');
+          btn.style.setProperty('--my', '35%');
           fanBtns.forEach(other => other.style.setProperty('--tx', '0px'));
         });
         btn.addEventListener('click', () => playCard(btn.dataset.card, btn));
