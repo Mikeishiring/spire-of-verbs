@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spire of Verbs — Reverse Prompt Card Game</title>
-  <meta name="description" content="A Slay-the-Spire &amp; Yu-Gi-Oh-inspired deduction card game: deduce AI prompts in reverse across writing, illustrations, slides, plans, and Verb x Target fusion." />
+  <meta name="description" content="Deduce AI prompts in reverse: 6 core verbs on Level 1, 10 everyday prompts (+ Deslop, Humanize, ELI5, Tone down) on Level 2, and Verb x Target Fusion on Level 3." />
   <meta property="og:title" content="Spire of Verbs — Reverse Prompt Card Game" />
-  <meta property="og:description" content="Can you read AI prompts in reverse? Climb 3 floors — from 6 core verbs, to 8 cards with Deslop &amp; Humanize, to Verb x Target Fusion." />
+  <meta property="og:description" content="Can you read AI prompts in reverse? Play 3D prompt word cards, track resets, and climb the scoreboard." />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -84,219 +84,165 @@
       box-shadow: 0 0 24px -2px var(--stamp-color, var(--primary));
     }
 
-    /* 3D Holographic Yu-Gi-Oh-inspired Collectible Cards (Bigger text & frame!) */
-    .hand-fan {
+    /* =========================================================
+       PURE 3D TYPOGRAPHIC WORD CARDS (No icons, pure 3D style!)
+       ========================================================= */
+    .word-hand {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      align-items: flex-end;
-      min-height: 280px;
-      padding-top: 52px;
-      padding-bottom: 14px;
-      position: relative;
+      align-items: center;
+      gap: 14px 12px;
+      padding: 28px 6px 14px;
       perspective: 1100px;
     }
 
-    .spire-card {
-      width: 166px;
-      height: 232px;
+    .word-card-3d {
+      position: relative;
+      min-width: 146px;
+      height: 82px;
+      padding: 4px;
       border-radius: 14px;
-      padding: 5px;
       background:
         linear-gradient(145deg,
-          color-mix(in srgb, #f5d078 62%, var(--card-accent, var(--border))) 0%,
-          color-mix(in srgb, var(--card-accent, var(--border)) 48%, #26221c) 48%,
-          color-mix(in srgb, #f5d078 58%, var(--card-accent, var(--border))) 100%);
-      border: 1.5px solid color-mix(in srgb, #fde68a 55%, var(--card-accent, var(--border)));
+          color-mix(in srgb, #f5d078 65%, var(--card-accent, var(--border))) 0%,
+          color-mix(in srgb, var(--card-accent, var(--border)) 48%, #221d17) 50%,
+          color-mix(in srgb, #f5d078 60%, var(--card-accent, var(--border))) 100%);
+      border: 1.5px solid color-mix(in srgb, #fde68a 58%, var(--card-accent, var(--border)));
       box-shadow:
-        0 2px 0 0 color-mix(in srgb, #1c1917 55%, transparent),
-        0 4px 0 0 color-mix(in srgb, var(--card-accent, #000) 28%, #1c1917),
-        0 20px 34px -10px color-mix(in srgb, var(--foreground) 48%, transparent),
-        0 6px 12px -4px color-mix(in srgb, var(--foreground) 22%, transparent),
-        inset 0 1px 1px 0 rgba(255, 250, 220, 0.65);
+        0 3px 0 0 color-mix(in srgb, var(--card-accent, #1c1917) 40%, #171411),
+        0 6px 0 0 color-mix(in srgb, #000000 45%, transparent),
+        0 18px 28px -10px color-mix(in srgb, var(--foreground) 44%, transparent),
+        inset 0 1px 1px 0 rgba(255, 250, 224, 0.7);
       transform-style: preserve-3d;
-      transform-origin: bottom center;
+      transform-origin: center bottom;
       transform:
-        translateX(var(--tx, 0px))
         translateY(var(--ty, 0px))
         rotate(var(--rot, 0deg));
       transition:
-        transform 200ms cubic-bezier(0.2, 0.95, 0.25, 1),
-        box-shadow 220ms ease,
+        transform 190ms cubic-bezier(0.2, 0.95, 0.25, 1),
+        box-shadow 200ms ease,
         opacity 180ms ease;
-      position: relative;
-      flex-shrink: 0;
-      margin-left: var(--overlap, -26px);
       cursor: pointer;
       user-select: none;
     }
-    .spire-card.rare-foil {
+    .word-card-3d.rare-foil {
       background:
         linear-gradient(145deg,
           #fde047 0%,
-          color-mix(in srgb, var(--card-accent, #f43f5e) 68%, #1e1b4b) 48%,
+          color-mix(in srgb, var(--card-accent, #f43f5e) 70%, #1e1b4b) 50%,
           #f9a8d4 100%);
       border-color: #fef08a;
     }
-    .spire-card.target-foil {
+    .word-card-3d.target-foil {
       background:
         linear-gradient(145deg,
-          color-mix(in srgb, #bae6fd 65%, var(--card-accent, var(--primary))) 0%,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 45%, #131c2e) 48%,
-          color-mix(in srgb, #e0f2fe 60%, var(--card-accent, var(--primary))) 100%);
-      border-color: color-mix(in srgb, #bae6fd 62%, var(--card-accent, var(--primary)));
+          color-mix(in srgb, #bae6fd 68%, var(--card-accent, var(--primary))) 0%,
+          color-mix(in srgb, var(--card-accent, var(--primary)) 48%, #0f172a) 50%,
+          color-mix(in srgb, #e0f2fe 65%, var(--card-accent, var(--primary))) 100%);
+      border-color: color-mix(in srgb, #bae6fd 65%, var(--card-accent, var(--primary)));
     }
-    .spire-card:first-child { margin-left: 0; }
 
-    .spire-card:hover,
-    .spire-card:focus-visible {
+    .word-card-3d:hover,
+    .word-card-3d:focus-visible {
       transform:
-        translateX(0px)
-        translateY(-56px)
+        translateY(-16px)
         rotate(0deg)
         rotateX(var(--rx, 0deg))
         rotateY(var(--ry, 0deg))
-        scale(1.17);
+        scale(1.1);
       box-shadow:
-        0 3px 0 0 color-mix(in srgb, #1c1917 65%, transparent),
-        0 6px 0 0 color-mix(in srgb, var(--card-accent, #000) 40%, #1c1917),
-        0 34px 56px -12px color-mix(in srgb, var(--card-accent, var(--primary)) 60%, transparent),
-        0 12px 24px -6px color-mix(in srgb, var(--foreground) 34%, transparent),
-        inset 0 1px 2px 0 rgba(255, 250, 225, 0.85);
-      z-index: 40 !important;
+        0 4px 0 0 color-mix(in srgb, var(--card-accent, #1c1917) 52%, #171411),
+        0 9px 0 0 color-mix(in srgb, #000000 50%, transparent),
+        0 26px 40px -10px color-mix(in srgb, var(--card-accent, var(--primary)) 58%, transparent),
+        inset 0 1px 2px 0 rgba(255, 250, 228, 0.9);
+      z-index: 30 !important;
       outline: none;
     }
-    .spire-card.tilting { transition: transform 60ms linear, box-shadow 180ms ease; }
-
-    @keyframes fanDeal {
-      0% { opacity: 0; transform: translateX(-90px) translateY(80px) rotate(-18deg) scale(0.8); }
-      100% { opacity: 1; transform: translateX(var(--tx, 0px)) translateY(var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(1); }
+    .word-card-3d:active {
+      transform: translateY(-4px) scale(0.98);
     }
-    .spire-card.dealing { animation: fanDeal 340ms cubic-bezier(0.18, 0.98, 0.28, 1) backwards; }
-
-    @keyframes oraclePulse {
-      0%, 100% { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--warning) 75%, transparent), 0 18px 34px -8px color-mix(in srgb, var(--warning) 55%, transparent); }
-      50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--warning) 95%, transparent), 0 24px 44px -6px color-mix(in srgb, var(--warning) 72%, transparent); }
+    .word-card-3d.tilting {
+      transition: transform 55ms linear, box-shadow 180ms ease;
     }
-    .spire-card.oracle-glow { animation: oraclePulse 1.3s ease-in-out infinite; }
-    .spire-card.oracle-dim { opacity: 0.36; }
 
-    .card-inner-frame {
+    .word-card-face {
+      width: 100%;
+      height: 100%;
       border-radius: 10px;
-      border: 1px solid color-mix(in srgb, #fde68a 42%, var(--card-accent, var(--border)));
-      background:
-        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--card-accent, var(--primary)) 26%, transparent), transparent 65%),
-        linear-gradient(165deg,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 22%, var(--card)) 0%,
-          color-mix(in srgb, var(--card) 92%, #1a1612) 52%,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 18%, var(--card)) 100%);
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 -2px 6px 0 rgba(0, 0, 0, 0.22);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
       overflow: hidden;
-    }
-    .spire-card.target-foil .card-inner-frame {
-      border-color: color-mix(in srgb, #bae6fd 45%, var(--card-accent, var(--primary)));
       background:
-        radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--card-accent, var(--primary)) 28%, transparent), transparent 65%),
-        linear-gradient(165deg,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 20%, var(--card)) 0%,
-          color-mix(in srgb, var(--card) 92%, #0f172a) 52%,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 22%, var(--card)) 100%);
+        radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--card-accent, var(--primary)) 24%, transparent), transparent 72%),
+        linear-gradient(175deg,
+          color-mix(in srgb, var(--card) 96%, #fffbeb) 0%,
+          color-mix(in srgb, var(--card-accent, var(--primary)) 12%, var(--card)) 100%);
+      border: 1px solid color-mix(in srgb, #fde68a 42%, var(--card-border));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.14);
+    }
+    .word-card-3d.target-foil .word-card-face {
+      border-color: color-mix(in srgb, #bae6fd 50%, var(--card-border));
+      background:
+        radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--card-accent, var(--primary)) 26%, transparent), transparent 72%),
+        linear-gradient(175deg,
+          color-mix(in srgb, var(--card) 94%, #f0f9ff) 0%,
+          color-mix(in srgb, var(--card-accent, var(--primary)) 15%, var(--card)) 100%);
     }
 
-    .card-holo {
+    .word-card-holo {
       position: absolute;
       inset: 0;
       border-radius: 10px;
       pointer-events: none;
       background:
         radial-gradient(circle at var(--mx, 50%) var(--my, 35%),
-          rgba(255, 255, 255, 0.44) 0%,
-          rgba(255, 232, 163, 0.2) 26%,
-          transparent 62%),
-        linear-gradient(120deg,
-          transparent 18%,
-          rgba(255, 190, 245, 0.24) 34%,
-          rgba(130, 238, 255, 0.28) 48%,
-          rgba(255, 235, 140, 0.26) 62%,
-          transparent 78%);
+          rgba(255, 255, 255, 0.48) 0%,
+          rgba(255, 234, 165, 0.18) 28%,
+          transparent 65%),
+        linear-gradient(118deg,
+          transparent 20%,
+          rgba(255, 190, 245, 0.24) 36%,
+          rgba(130, 238, 255, 0.28) 50%,
+          rgba(255, 235, 140, 0.25) 64%,
+          transparent 80%);
       background-size: 220% 220%;
       background-position: var(--hx, 30%) var(--hy, 30%);
       mix-blend-mode: overlay;
-      opacity: 0.5;
-      transition: opacity 180ms ease;
+      opacity: 0.45;
+      transition: opacity 160ms ease;
     }
-    .spire-card:hover .card-holo { opacity: 0.96; }
+    .word-card-3d:hover .word-card-holo { opacity: 0.96; }
 
-    .card-nameplate {
-      background: linear-gradient(180deg,
-        color-mix(in srgb, var(--card) 94%, #fffbeb),
-        color-mix(in srgb, var(--card-accent, var(--primary)) 14%, var(--card)));
-      border: 1px solid color-mix(in srgb, #f5d078 52%, var(--border));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.16);
-    }
-    .spire-card.target-foil .card-nameplate { border-color: color-mix(in srgb, #bae6fd 58%, var(--border)); }
-
-    .card-art-well {
+    .word-card-label {
       position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 42%,
-          color-mix(in srgb, var(--card-accent, var(--primary)) 34%, var(--background)),
-          color-mix(in srgb, var(--card-accent, var(--primary)) 12%, #0e1018) 92%);
-      border: 2px solid color-mix(in srgb, #f5d078 48%, var(--card-accent, var(--border)));
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.18);
-    }
-    .spire-card.target-foil .card-art-well { border-color: color-mix(in srgb, #bae6fd 52%, var(--card-accent, var(--border))); }
-    .card-art-well::after {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.32) 48%, rgba(253, 224, 71, 0.2) 52%, transparent 62%);
-      transform: translateX(-65%) rotate(12deg);
-      transition: transform 520ms cubic-bezier(0.2, 0.85, 0.25, 1);
-      pointer-events: none;
-    }
-    .spire-card:hover .card-art-well::after { transform: translateX(65%) rotate(12deg); }
-    .card-art-icon {
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 14px color-mix(in srgb, var(--card-accent, var(--primary)) 55%, transparent));
+      z-index: 2;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--foreground);
       transform: translateZ(18px);
-      transition: transform 200ms ease;
-    }
-    .spire-card:hover .card-art-icon { transform: translateZ(26px) scale(1.1); }
-
-    .card-orb {
-      background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--card-accent, var(--primary)) 42%, color-mix(in srgb, var(--card-accent, var(--primary)) 65%, #000) 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 245, 200, 0.7);
-      box-shadow: 0 2px 8px -1px color-mix(in srgb, var(--card-accent, var(--primary)) 70%, transparent);
+      text-shadow: 0 1px 0 color-mix(in srgb, var(--card) 60%, transparent);
+      white-space: nowrap;
     }
 
-    .card-crest {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 14px;
+    @keyframes fanDeal {
+      0% { opacity: 0; transform: translateY(34px) scale(0.84); }
+      100% { opacity: 1; transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(1); }
     }
-    .card-crest-line {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, color-mix(in srgb, #f5d078 60%, var(--card-accent)), transparent);
-      opacity: 0.7;
+    .word-card-3d.dealing { animation: fanDeal 310ms cubic-bezier(0.18, 0.98, 0.28, 1) backwards; }
+
+    @keyframes oraclePulse {
+      0%, 100% { box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--warning) 80%, transparent), 0 16px 30px -8px color-mix(in srgb, var(--warning) 55%, transparent); }
+      50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--warning) 95%, transparent), 0 22px 40px -6px color-mix(in srgb, var(--warning) 75%, transparent); }
     }
-    .spire-card.target-foil .card-crest-line {
-      background: linear-gradient(90deg, transparent, color-mix(in srgb, #bae6fd 70%, var(--card-accent)), transparent);
-    }
-    .card-crest-gem {
-      width: 7px;
-      height: 7px;
-      transform: rotate(45deg);
-      background: linear-gradient(135deg, #fef08a, var(--card-accent, var(--primary)));
-      box-shadow: 0 0 8px color-mix(in srgb, var(--card-accent, var(--primary)) 65%, transparent);
-    }
-    .spire-card.target-foil .card-crest-gem {
-      background: linear-gradient(135deg, #e0f2fe, var(--card-accent, var(--primary)));
-    }
+    .word-card-3d.oracle-glow { animation: oraclePulse 1.3s ease-in-out infinite; }
+    .word-card-3d.oracle-dim { opacity: 0.34; }
 
     .flying-card {
       position: fixed;
@@ -304,9 +250,9 @@
       pointer-events: none;
       margin: 0 !important;
       transition:
-        left 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        top 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        left 290ms cubic-bezier(0.22, 1, 0.36, 1),
+        top 290ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 290ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 170ms ease;
     }
 
@@ -316,7 +262,7 @@
       box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--foreground) 20%, transparent);
       transition: transform 160ms cubic-bezier(0.2, 1.2, 0.35, 1), border-color 150ms ease, opacity 150ms ease;
     }
-    .relic-btn:not(:disabled):hover { transform: translateY(-3px) scale(1.03); border-color: var(--primary); }
+    .relic-btn:not(:disabled):hover { transform: translateY(-2px); border-color: var(--primary); }
     .relic-btn:disabled { opacity: 0.36; cursor: not-allowed; }
 
     @keyframes slideOutLeft { 0% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(-34px) scale(0.97); } }
@@ -326,18 +272,15 @@
     .stage-in-right { animation: slideInRight 300ms cubic-bezier(0.2, 0.95, 0.25, 1); }
     .stage-in-left { animation: slideInLeft 300ms cubic-bezier(0.2, 0.95, 0.25, 1); }
 
-    .reveal-perspective { perspective: 1000px; }
-    @keyframes cardFlip3D {
-      0% { opacity: 0; transform: rotateY(-78deg) translateY(14px) scale(0.94); }
-      65% { opacity: 1; transform: rotateY(8deg) translateY(-2px) scale(1.01); }
-      100% { opacity: 1; transform: rotateY(0deg) translateY(0) scale(1); }
+    @keyframes rowReveal {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-    .flip-3d { opacity: 0; transform-style: preserve-3d; animation: cardFlip3D 460ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
+    .row-reveal { opacity: 0; animation: rowReveal 360ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
 
-    @media (max-width: 760px) {
-      .hand-fan { flex-wrap: wrap; gap: 10px; min-height: 0; padding-top: 12px; }
-      .spire-card { width: 126px; height: 172px; margin-left: 0 !important; transform: none !important; }
-      .spire-card:hover { transform: translateY(-6px) scale(1.04) !important; }
+    @media (max-width: 640px) {
+      .word-card-3d { min-width: 124px; height: 68px; transform: none !important; }
+      .word-card-label { font-size: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -350,7 +293,7 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-8 py-4 space-y-5">
 
-    <!-- Minimal Clean Spire HUD -->
+    <!-- Minimal Clean Top Bar -->
     <header class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
       <div class="flex items-center gap-3 min-w-0">
         <span class="text-sm font-extrabold tracking-tight text-[var(--foreground)]">Spire of Verbs</span>
@@ -368,7 +311,7 @@
         <select id="mode-select" aria-label="Choose game level"
           class="font-sans text-xs rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] px-2 py-1 focus:outline-none focus:border-[var(--primary)] cursor-pointer">
           <option value="spire">Spire Run (I &rarr; II &rarr; III)</option>
-          <option value="level2">Level 2: 8 Cards (+ Deslop)</option>
+          <option value="level2">Level 2: 10 Prompts</option>
           <option value="level3">Level 3: Verb &times; Target</option>
           <option value="level1">Level 1: 6 Core Verbs</option>
         </select>
@@ -408,11 +351,11 @@
           </div>
 
           <div id="fusion-sigil-wrap" class="hidden flex-row md:flex-col items-center justify-center gap-1.5">
-            <div id="fusion-verb-orb" class="sigil-orb min-w-[74px] h-10 px-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold text-[var(--foreground)] shadow-sm">
+            <div id="fusion-verb-orb" class="sigil-orb min-w-[78px] h-10 px-2.5 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold text-[var(--foreground)] shadow-sm">
               Verb
             </div>
             <span class="text-xs font-mono font-bold text-[var(--warning)]">&times;</span>
-            <div id="fusion-target-orb" class="sigil-orb min-w-[74px] h-10 px-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold text-[var(--muted-foreground)] shadow-sm">
+            <div id="fusion-target-orb" class="sigil-orb min-w-[78px] h-10 px-2.5 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold text-[var(--muted-foreground)] shadow-sm">
               Target
             </div>
           </div>
@@ -427,41 +370,50 @@
         </div>
       </div>
 
-      <!-- BOTTOM: FANNED 3D HOLOGRAPHIC HAND + RELICS -->
-      <div class="relative pt-1">
-        <div id="hand-fan" class="hand-fan" aria-label="Your fanned playing cards"></div>
+      <!-- BOTTOM: PURE 3D WORD CARDS + RELICS (LEFT) + RESET TRACKER (BOTTOM RIGHT) -->
+      <div class="space-y-3 pt-1">
+        <div id="hand-fan" class="word-hand" aria-label="Your 3D prompt word cards"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1 px-1">
+          <!-- Bottom Left: Relics -->
           <div class="flex items-center gap-2">
-            <button id="relic-oracle" type="button" class="relic-btn rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] inline-flex items-center gap-1.5" title="Highlights 2 candidate cards in your active hand (Shortcut: O)">
+            <button id="relic-oracle" type="button" class="relic-btn rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] inline-flex items-center gap-1.5" title="Highlights 2 candidate words (Shortcut: O)">
               <span>&#128302;</span>
               <span>Oracle</span>
               <span id="oracle-charges" class="font-mono text-[var(--warning)]">1</span>
             </button>
-            <button id="relic-rewind" type="button" class="relic-btn rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] inline-flex items-center gap-1.5" title="Undo your last played card (Shortcut: Z)">
+            <button id="relic-rewind" type="button" class="relic-btn rounded-full px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] inline-flex items-center gap-1.5" title="Undo your last played word (Shortcut: Z)">
               <span>&#8634;</span>
               <span>Rewind</span>
               <span id="rewind-charges" class="font-mono text-[var(--primary)]">1</span>
             </button>
+            <span id="hand-phase-badge" class="hidden sm:inline text-xs font-medium text-[var(--muted-foreground)] ml-1"></span>
           </div>
 
-          <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)] font-mono">
-            <span id="hand-phase-badge" class="font-sans font-semibold text-[var(--foreground)]"></span>
-            <span>&#183;</span>
-            <span id="seed-label"></span>
+          <!-- Bottom Right: Reset Floor + Tracked Reset Counter -->
+          <div class="flex items-center gap-2.5 text-xs font-mono">
+            <span id="seed-label" class="hidden md:inline text-[var(--muted-foreground)]"></span>
+            <span id="reset-counter" class="text-[var(--muted-foreground)]">Resets: 0</span>
+            <button id="reset-floor-btn" type="button" class="relic-btn rounded-full px-3.5 py-1.5 text-xs font-sans font-semibold text-[var(--foreground)] hover:border-[var(--error)]" title="Restart this floor from card 1 (tracked on scoreboard)">
+              &#8635; Reset Floor
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FLOOR REVEAL / VICTORY / SHARE SCREEN -->
-    <section id="reveal-view" class="hidden space-y-6 pb-10">
+    <!-- =========================================================
+         END-OF-FLOOR ROW WALKTHROUGH + SCOREBOARD DATABASE
+         ========================================================= -->
+    <section id="reveal-view" class="hidden space-y-6 pb-12">
+      <!-- Summary Header -->
       <div class="arena-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div id="reveal-kicker" class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]"></div>
           <div class="flex flex-wrap items-baseline gap-3">
             <h2 id="reveal-title" class="text-2xl font-extrabold tracking-tight text-[var(--foreground)]"></h2>
             <span id="reveal-badge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]"></span>
+            <span id="reveal-resets" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
           </div>
           <p id="reveal-sub" class="text-xs text-[var(--muted-foreground)]"></p>
         </div>
@@ -474,12 +426,114 @@
         </div>
       </div>
 
-      <div id="reveal-grid" class="reveal-perspective grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <!-- Walkthrough Rows (Before -> Actual -> If you said [wrong guess], minimal text!) -->
+      <div id="reveal-rows" class="space-y-4"></div>
+
+      <!-- Scoreboard Database Panel -->
+      <section class="arena-panel rounded-2xl p-5 sm:p-6 space-y-4" aria-labelledby="scoreboard-title">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h3 id="scoreboard-title" class="text-sm font-bold text-[var(--foreground)]">Scoreboard</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Saved runs ranked by score and fewest resets.</p>
+          </div>
+          <form id="save-score-form" class="flex items-center gap-2">
+            <input id="player-name-input" type="text" maxlength="16" placeholder="Your name or tag" aria-label="Player name for scoreboard"
+              class="h-8 w-36 px-2.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="save-score-btn" type="submit" class="h-8 px-3 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95">
+              Save Run
+            </button>
+          </form>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">#</th>
+                <th class="py-2 pr-3 font-medium">Player</th>
+                <th class="py-2 pr-3 font-medium">Score</th>
+                <th class="py-2 pr-3 font-medium">Floor</th>
+                <th class="py-2 pr-3 font-medium">Accuracy</th>
+                <th class="py-2 pr-3 font-medium">Resets</th>
+                <th class="py-2 font-medium">Seed</th>
+              </tr>
+            </thead>
+            <tbody id="scoreboard-body" class="divide-y divide-[var(--card-border)] font-mono"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
 
   </main>
 
   <script>
+    // =========================================================================
+    // SCOREBOARD DATABASE LAYER (Local persistence + remote Supabase/Worker hook)
+    // Set window.SPIRE_SCOREBOARD_API = { url, anonKey } to sync globally.
+    // =========================================================================
+    const ScoreboardDB = {
+      STORAGE_KEY: 'spire_of_verbs_scores_v1',
+      NAME_KEY: 'spire_of_verbs_player_name',
+
+      getPlayerName() {
+        try { return localStorage.getItem(this.NAME_KEY) || ''; } catch (_) { return ''; }
+      },
+      setPlayerName(name) {
+        try { localStorage.setItem(this.NAME_KEY, name); } catch (_) {}
+      },
+      async list() {
+        const remote = window.SPIRE_SCOREBOARD_API;
+        if (remote && remote.url) {
+          try {
+            const res = await fetch(`${remote.url}?select=*&order=score.desc,resets.asc&limit=15`, {
+              headers: remote.anonKey ? { apikey: remote.anonKey, Authorization: `Bearer ${remote.anonKey}` } : {}
+            });
+            if (res.ok) return await res.json();
+          } catch (_) {}
+        }
+        try {
+          const rows = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '[]');
+          return rows.sort((a, b) => (b.score - a.score) || (a.resets - b.resets) || (b.createdAt - a.createdAt)).slice(0, 15);
+        } catch (_) {
+          return [];
+        }
+      },
+      async save(entry) {
+        const record = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          player: (entry.player || 'Anonymous').trim().slice(0, 16) || 'Anonymous',
+          score: entry.score,
+          floor: entry.floor,
+          hits: entry.hits,
+          total: entry.total,
+          resets: entry.resets,
+          seed: entry.seed,
+          mode: entry.mode,
+          createdAt: Date.now()
+        };
+        try {
+          const existing = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '[]');
+          existing.push(record);
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(existing.slice(-60)));
+        } catch (_) {}
+
+        const remote = window.SPIRE_SCOREBOARD_API;
+        if (remote && remote.url) {
+          try {
+            await fetch(remote.url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(remote.anonKey ? { apikey: remote.anonKey, Authorization: `Bearer ${remote.anonKey}` } : {})
+              },
+              body: JSON.stringify(record)
+            });
+          } catch (_) {}
+        }
+        return record;
+      }
+    };
+
     // =========================================================================
     // PARTICLES & CONFETTI CANVAS
     // =========================================================================
@@ -502,16 +556,9 @@
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
         const speed = 2.6 + Math.random() * 4.4;
         particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
-          size: 3 + Math.random() * 4,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.28,
-          life: 1,
-          decay: 0.024 + Math.random() * 0.018,
-          gravity: 0.14,
-          color,
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.2,
+          size: 3 + Math.random() * 4, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.28,
+          life: 1, decay: 0.024 + Math.random() * 0.018, gravity: 0.14, color,
           shape: i % 2 === 0 ? 'diamond' : 'circle'
         });
       }
@@ -520,71 +567,44 @@
 
     function spawnConfetti() {
       const colors = ['#a855f7', '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#0d9488', '#ec4899'];
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const w = window.innerWidth, h = window.innerHeight;
       for (let i = 0; i < 85; i++) {
         const fromLeft = i % 2 === 0;
         particles.push({
-          x: fromLeft ? w * 0.15 : w * 0.85,
-          y: h * 0.42,
+          x: fromLeft ? w * 0.15 : w * 0.85, y: h * 0.42,
           vx: (fromLeft ? 1 : -1) * (2.5 + Math.random() * 7.5) + (Math.random() - 0.5) * 3,
-          vy: -(6 + Math.random() * 7),
-          size: 5 + Math.random() * 5,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.25,
-          life: 1,
-          decay: 0.008 + Math.random() * 0.007,
-          gravity: 0.19,
-          color: colors[i % colors.length],
-          shape: 'rect'
+          vy: -(6 + Math.random() * 7), size: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.25,
+          life: 1, decay: 0.008 + Math.random() * 0.007, gravity: 0.19,
+          color: colors[i % colors.length], shape: 'rect'
         });
       }
       kickFxLoop();
     }
 
-    function kickFxLoop() {
-      if (fxRunning) return;
-      fxRunning = true;
-      requestAnimationFrame(stepFx);
-    }
-
+    function kickFxLoop() { if (!fxRunning) { fxRunning = true; requestAnimationFrame(stepFx); } }
     function stepFx() {
       fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       particles = particles.filter(p => p.life > 0);
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.gravity;
-        p.vx *= 0.985;
-        p.rot += p.vrot;
-        p.life -= p.decay;
-
+        p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.985; p.rot += p.vrot; p.life -= p.decay;
         fxCtx.save();
         fxCtx.globalAlpha = Math.max(0, p.life);
-        fxCtx.translate(p.x, p.y);
-        fxCtx.rotate(p.rot);
-        fxCtx.fillStyle = p.color;
-        if (p.shape === 'circle') {
-          fxCtx.beginPath(); fxCtx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2); fxCtx.fill();
-        } else if (p.shape === 'diamond') {
-          fxCtx.beginPath(); fxCtx.moveTo(0, -p.size * 0.7); fxCtx.lineTo(p.size * 0.55, 0); fxCtx.lineTo(0, p.size * 0.7); fxCtx.lineTo(-p.size * 0.55, 0); fxCtx.closePath(); fxCtx.fill();
-        } else {
-          fxCtx.fillRect(-p.size * 0.6, -p.size * 0.35, p.size * 1.2, p.size * 0.7);
-        }
+        fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle = p.color;
+        if (p.shape === 'circle') { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2); fxCtx.fill(); }
+        else if (p.shape === 'diamond') { fxCtx.beginPath(); fxCtx.moveTo(0, -p.size * 0.7); fxCtx.lineTo(p.size * 0.55, 0); fxCtx.lineTo(0, p.size * 0.7); fxCtx.lineTo(-p.size * 0.55, 0); fxCtx.closePath(); fxCtx.fill(); }
+        else { fxCtx.fillRect(-p.size * 0.6, -p.size * 0.35, p.size * 1.2, p.size * 0.7); }
         fxCtx.restore();
       }
-      if (particles.length > 0) requestAnimationFrame(stepFx);
-      else fxRunning = false;
+      if (particles.length > 0) requestAnimationFrame(stepFx); else fxRunning = false;
     }
 
     // =========================================================================
-    // SEEDED PRNG & WEB AUDIO
+    // SEEDED PRNG & AUDIO
     // =========================================================================
     function makeRandomSeed() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = '';
-      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
+      let out = ''; for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)]; return out;
     }
     function hashSeed(str) {
       let h = 2166136261 >>> 0;
@@ -607,79 +627,73 @@
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
         if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
         g.gain.setValueAtTime(gainVal, audioCtx.currentTime);
         g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (_) {}
     }
     const sfx = {
       hover: () => tone(540, 0.032, 'triangle', 0.018, 650),
-      deal: (i) => setTimeout(() => tone(310 + i * 28, 0.05, 'triangle', 0.025, 420 + i * 28), i * 45),
+      deal: (i) => setTimeout(() => tone(310 + i * 24, 0.05, 'triangle', 0.022, 420 + i * 24), i * 38),
       play: () => { tone(280, 0.14, 'triangle', 0.065, 620); setTimeout(() => tone(680, 0.09, 'sine', 0.045, 880), 140); },
       fuse: () => { tone(360, 0.12, 'triangle', 0.06, 720); setTimeout(() => tone(880, 0.16, 'sine', 0.055, 1170), 110); },
       relic: () => { tone(460, 0.12, 'sine', 0.055, 690); setTimeout(() => tone(690, 0.16, 'sine', 0.05, 920), 75); },
       rewind: () => tone(540, 0.16, 'triangle', 0.055, 250),
-      hit: (i) => tone(440 * Math.pow(1.08, i), 0.15, 'triangle', 0.06),
+      hit: (i) => tone(440 * Math.pow(1.07, i), 0.14, 'triangle', 0.055),
       partial: () => tone(350, 0.14, 'triangle', 0.05, 410),
       miss: () => tone(190, 0.18, 'sawtooth', 0.038, 120),
       fanfare: () => [523, 659, 784, 987, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.24, 'triangle', 0.06), i * 75))
     };
 
     // =========================================================================
-    // 6 CORE VERBS + 2 RARE LEVEL-2 VERBS (DESLOP & HUMANIZE!) + 6 TARGETS
+    // WORD DECKS: 6 CORE + 4 LEVEL-2 EVERYDAY PROMPTS (= 10!) + 6 TARGETS
     // =========================================================================
     const CORE_VERBS = [
-      { id: 'polish', name: 'Polish', accent: '#a855f7', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><path d="M22 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z" fill="currentColor" opacity="0.2" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M34 7l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5L34 7z" fill="currentColor"/></svg>` },
-      { id: 'cleanup', name: 'Clean up', accent: '#3b82f6', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><rect x="8" y="8" width="28" height="28" rx="5" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="2.2"/><line x1="14" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="14" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="14" y1="28" x2="23" y2="28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>` },
-      { id: 'tighten', name: 'Tighten', accent: '#10b981', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><path d="M6 22h10m0 0l-4.5-4.5M16 22l-4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 22H28m0 0l4.5-4.5M28 22l4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="22" y1="8" x2="22" y2="36" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3.5 3.5" stroke-linecap="round"/></svg>` },
-      { id: 'sharpen', name: 'Sharpen', accent: '#ef4444', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><polygon points="22,4 36,22 22,40 8,22" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/><polygon points="22,13 29,22 22,31 15,22" fill="currentColor"/></svg>` },
-      { id: 'streamline', name: 'Streamline', accent: '#0d9488', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><path d="M6 30C14 30 16 14 30 14h8" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M32 9l6 5-6 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 35C16 35 21 24 32 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.45"/></svg>` },
-      { id: 'harden', name: 'Harden', accent: '#f59e0b', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><path d="M22 5l13 5.5v11c0 8.4-5.5 14.8-13 17.5C14.5 36.3 9 29.9 9 21.5v-11L22 5z" fill="currentColor" opacity="0.17" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M16.5 22.5l3.6 3.6 7.4-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>` }
+      { id: 'polish', name: 'Polish', accent: '#a855f7' },
+      { id: 'cleanup', name: 'Clean up', accent: '#3b82f6' },
+      { id: 'tighten', name: 'Tighten', accent: '#10b981' },
+      { id: 'sharpen', name: 'Sharpen', accent: '#ef4444' },
+      { id: 'streamline', name: 'Streamline', accent: '#0d9488' },
+      { id: 'harden', name: 'Harden', accent: '#f59e0b' }
     ];
 
-    const RARE_VERBS = [
-      { id: 'deslop', name: 'Deslop', rare: true, accent: '#f43f5e', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><circle cx="22" cy="22" r="14" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2.4"/><path d="M22 12l2.3 6.3L30.5 21l-6.2 2.3L22 29.5l-2.3-6.2L13.5 21l6.2-2.7L22 12z" fill="currentColor" opacity="0.5"/><line x1="11" y1="33" x2="33" y2="11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>` },
-      { id: 'humanize', name: 'Humanize', rare: true, accent: '#ec4899', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><circle cx="22" cy="22" r="14" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2.3"/><circle cx="17" cy="19" r="2" fill="currentColor"/><circle cx="27" cy="19" r="2" fill="currentColor"/><path d="M16 26.5c1.8 2.4 4 3.5 6 3.5s4.2-1.1 6-3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>` }
+    const LEVEL2_EXTRA_VERBS = [
+      { id: 'deslop', name: 'Deslop', rare: true, accent: '#f43f5e' },
+      { id: 'humanize', name: 'Humanize', rare: true, accent: '#ec4899' },
+      { id: 'eli5', name: 'ELI5', rare: true, accent: '#06b6d4' },
+      { id: 'tonedown', name: 'Tone down', rare: true, accent: '#8b5cf6' }
     ];
 
-    const ALL_VERBS = [...CORE_VERBS, ...RARE_VERBS];
+    const ALL_VERBS = [...CORE_VERBS, ...LEVEL2_EXTRA_VERBS];
 
     const TARGET_CARDS = [
-      { id: 'proportions', name: 'Proportions', accent: '#60a5fa', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><rect x="7" y="9" width="30" height="26" rx="2" stroke="currentColor" stroke-width="2.2" fill="currentColor" opacity="0.12"/><line x1="22" y1="6" x2="22" y2="38" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"/><line x1="5" y1="22" x2="39" y2="22" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="22" cy="22" r="3.5" fill="currentColor"/></svg>` },
-      { id: 'materials', name: 'Materials', accent: '#f97316', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><polygon points="22,6 38,15 22,24 6,15" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><polyline points="6,23 22,32 38,23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="6,30 22,39 38,30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/></svg>` },
-      { id: 'atmosphere', name: 'Atmosphere', accent: '#c084fc', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><path d="M29 10a12 12 0 1 0 6 22A10 10 0 0 1 29 10z" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="13" r="2.2" fill="currentColor"/><circle cx="36" cy="20" r="1.5" fill="currentColor" opacity="0.7"/></svg>` },
-      { id: 'voice', name: 'Voice', accent: '#ec4899', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><path d="M8 12a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H18l-7 6v-6h-1a2 2 0 0 1-2-2V12z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="15" y1="16" x2="29" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="15" y1="22" x2="24" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>` },
-      { id: 'steps', name: 'Steps', accent: '#14b8a6', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><circle cx="11" cy="12" r="3" fill="currentColor"/><line x1="18" y1="12" x2="35" y2="12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="22" r="3" fill="currentColor"/><line x1="18" y1="22" x2="35" y2="22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="32" r="3" fill="currentColor"/><line x1="18" y1="32" x2="30" y2="32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>` },
-      { id: 'guarantee', name: 'Guarantee', accent: '#eab308', icon: `<svg viewBox="0 0 44 44" class="w-12 h-12" fill="none"><circle cx="22" cy="19" r="11" fill="currentColor" opacity="0.18" stroke="currentColor" stroke-width="2.2"/><path d="M17.5 19l3 3 6-6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 29l-2 10 8-4 8 4-2-10" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>` }
+      { id: 'proportions', name: 'Proportions', accent: '#60a5fa' },
+      { id: 'materials', name: 'Materials', accent: '#f97316' },
+      { id: 'atmosphere', name: 'Atmosphere', accent: '#c084fc' },
+      { id: 'voice', name: 'Voice', accent: '#ec4899' },
+      { id: 'steps', name: 'Steps', accent: '#14b8a6' },
+      { id: 'guarantee', name: 'Guarantee', accent: '#eab308' }
     ];
 
     // =========================================================================
-    // VISUAL MEDIUMS: HOUSES + CAFE CHALKBOARD SIGN + PRESENTATION SLIDE!
+    // VISUAL SVGs (Removed confusing Sharpen House; kept Streamline + Artisanal fun!)
     // =========================================================================
     const SVG_HOUSE_ROUGH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f7f5f0"/><path d="M 18 156 Q 90 151, 162 157 T 302 154" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/><path d="M 48 154 l -3 -8 m 5 8 l 2 -9 m 210 9 l -2 -7 m 5 7 l 3 -6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/><polygon points="208,42 224,45 219,82 203,80" fill="#d6b4a1" stroke="#4b5563" stroke-width="2" stroke-linejoin="round"/><path d="M 218 36 C 213 28, 229 25, 224 18 C 220 13, 234 11, 231 6" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><polygon points="88,88 230,93 226,155 92,154" fill="#fffdf9" stroke="#374151" stroke-width="2.2" stroke-linejoin="round"/><polygon points="64,92 158,38 242,95" fill="#e08b6f" stroke="#374151" stroke-width="2.2" stroke-linejoin="round"/><polygon points="145,114 173,116 171,155 143,154" fill="#b08968" stroke="#374151" stroke-width="2" stroke-linejoin="round"/><circle cx="165" cy="137" r="2.2" fill="#374151"/><polygon points="103,104 128,106 127,128 102,126" fill="#dbeafe" stroke="#374151" stroke-width="2"/><line x1="115" y1="105" x2="114" y2="127" stroke="#374151" stroke-width="1.4"/><polygon points="189,112 215,110 216,136 190,137" fill="#dbeafe" stroke="#374151" stroke-width="2"/><line x1="202" y1="111" x2="203" y2="136" stroke="#374151" stroke-width="1.4"/></svg>`;
-    const SVG_HOUSE_POLISH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l3PolSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#fde68a" stop-opacity="0.45"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="l3PolRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient><linearGradient id="l3Gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#ca8a04"/></linearGradient></defs><rect width="320" height="185" fill="url(#l3PolSky)"/><circle cx="160" cy="86" r="78" fill="#ffffff" opacity="0.55"/><rect x="0" y="154" width="320" height="31" fill="#e9d5ff" opacity="0.45"/><rect x="44" y="138" width="12" height="16" rx="2" fill="#d97706"/><circle cx="50" cy="128" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/><rect x="264" y="138" width="12" height="16" rx="2" fill="#d97706"/><circle cx="270" cy="128" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/><rect x="76" y="88" width="168" height="66" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="2"/><polygon points="56,90 160,34 264,90" fill="url(#l3PolRoof)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="30" r="6" fill="url(#l3Gold)" stroke="#a16207" stroke-width="1.5"/><rect x="122" y="96" width="9" height="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/><rect x="189" y="96" width="9" height="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/><path d="M 142 154 V 118 A 18 18 0 0 1 178 118 V 154 Z" fill="url(#l3Gold)" stroke="#92400e" stroke-width="1.8"/><path d="M 88 134 V 114 A 11 11 0 0 1 110 114 V 134 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/><path d="M 210 134 V 114 A 11 11 0 0 1 232 114 V 134 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/><path d="M 72 44 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#f59e0b"/><path d="M 252 38 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#a855f7"/></svg>`;
+    const SVG_HOUSE_POLISH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="v4PolSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#fde68a" stop-opacity="0.45"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="v4PolRoof" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient><linearGradient id="v4Gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#ca8a04"/></linearGradient></defs><rect width="320" height="185" fill="url(#v4PolSky)"/><circle cx="160" cy="86" r="78" fill="#ffffff" opacity="0.55"/><rect x="0" y="154" width="320" height="31" fill="#e9d5ff" opacity="0.45"/><rect x="44" y="138" width="12" height="16" rx="2" fill="#d97706"/><circle cx="50" cy="128" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/><rect x="264" y="138" width="12" height="16" rx="2" fill="#d97706"/><circle cx="270" cy="128" r="14" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/><rect x="76" y="88" width="168" height="66" rx="3" fill="#ffffff" stroke="#d97706" stroke-width="2"/><polygon points="56,90 160,34 264,90" fill="url(#v4PolRoof)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="30" r="6" fill="url(#v4Gold)" stroke="#a16207" stroke-width="1.5"/><rect x="122" y="96" width="9" height="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/><rect x="189" y="96" width="9" height="58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4"/><path d="M 142 154 V 118 A 18 18 0 0 1 178 118 V 154 Z" fill="url(#v4Gold)" stroke="#92400e" stroke-width="1.8"/><path d="M 88 134 V 114 A 11 11 0 0 1 110 114 V 134 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/><path d="M 210 134 V 114 A 11 11 0 0 1 232 114 V 134 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6"/><path d="M 72 44 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="#f59e0b"/><path d="M 252 38 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#a855f7"/></svg>`;
     const SVG_HOUSE_CLEANUP = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f7f5f0"/><line x1="24" y1="154" x2="296" y2="154" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/><rect x="204" y="44" width="16" height="40" fill="#d6b4a1" stroke="#374151" stroke-width="2"/><rect x="90" y="90" width="140" height="64" fill="#fffdf9" stroke="#374151" stroke-width="2"/><polygon points="74,90 160,40 246,90" fill="#e08b6f" stroke="#374151" stroke-width="2" stroke-linejoin="round"/><rect x="146" y="114" width="28" height="40" fill="#b08968" stroke="#374151" stroke-width="2"/><circle cx="168" cy="135" r="2" fill="#374151"/><rect x="104" y="108" width="26" height="26" fill="#dbeafe" stroke="#374151" stroke-width="2"/><line x1="117" y1="108" x2="117" y2="134" stroke="#374151" stroke-width="1.4"/><line x1="104" y1="121" x2="130" y2="121" stroke="#374151" stroke-width="1.4"/><rect x="190" y="108" width="26" height="26" fill="#dbeafe" stroke="#374151" stroke-width="2"/><line x1="203" y1="108" x2="203" y2="134" stroke="#374151" stroke-width="1.4"/><line x1="190" y1="121" x2="216" y2="121" stroke="#374151" stroke-width="1.4"/></svg>`;
     const SVG_HOUSE_TIGHTEN = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f7f5f0"/><line x1="94" y1="154" x2="226" y2="154" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round"/><path d="M 110 154 V 96 L 160 56 L 210 96 V 154 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/><polyline points="110,96 160,56 210,96" fill="none" stroke="#e08b6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="114" width="24" height="40" fill="#1f2937"/><rect x="162" y="114" width="32" height="22" fill="#dbeafe" stroke="#1f2937" stroke-width="1.8"/></svg>`;
-    const SVG_HOUSE_SHARPEN = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f3f4f6"/><line x1="28" y1="154" x2="292" y2="154" stroke="#111827" stroke-width="2.5"/><polygon points="154,154 154,54 248,96 248,154" fill="#111827"/><polygon points="74,154 74,94 166,26 166,154" fill="#ffffff" stroke="#111827" stroke-width="2.5" stroke-linejoin="miter"/><polygon points="62,99 166,22 260,96 248,101 166,34 74,102" fill="#111827"/><rect x="114" y="106" width="30" height="48" fill="#111827"/><rect x="190" y="96" width="34" height="32" fill="#ffffff"/><line x1="207" y1="96" x2="207" y2="128" stroke="#111827" stroke-width="2.5"/></svg>`;
     const SVG_HOUSE_STREAMLINE = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f2f6f8"/><rect x="20" y="154" width="280" height="5" rx="2.5" fill="#cbd5e1"/><rect x="64" y="102" width="192" height="52" fill="#ffffff" stroke="#334155" stroke-width="1.8"/><rect x="84" y="108" width="144" height="46" fill="#dbeafe" stroke="#334155" stroke-width="1.5"/><line x1="132" y1="108" x2="132" y2="154" stroke="#334155" stroke-width="1.3"/><line x1="180" y1="108" x2="180" y2="154" stroke="#334155" stroke-width="1.3"/><line x1="94" y1="146" x2="116" y2="116" stroke="#ffffff" stroke-width="2" opacity="0.7"/><line x1="146" y1="146" x2="168" y2="116" stroke="#ffffff" stroke-width="2" opacity="0.7"/><path d="M 38 104 C 95 80, 215 78, 286 96 L 282 104 C 214 90, 98 92, 42 108 Z" fill="#0f766e" stroke="#134e4a" stroke-width="1.6" stroke-linejoin="round"/><rect x="256" y="148" width="32" height="6" rx="2" fill="#94a3b8"/></svg>`;
     const SVG_HOUSE_HARDEN = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#e5e9f0"/><g stroke="#64748b" stroke-width="1.3" stroke-linecap="round" opacity="0.45"><line x1="42" y1="18" x2="32" y2="38"/><line x1="78" y1="12" x2="68" y2="32"/><line x1="258" y1="20" x2="248" y2="40"/><line x1="292" y1="34" x2="282" y2="54"/></g><line x1="22" y1="162" x2="298" y2="162" stroke="#475569" stroke-width="2"/><rect x="82" y="144" width="156" height="18" fill="#64748b" stroke="#1e293b" stroke-width="2"/><line x1="112" y1="144" x2="112" y2="162" stroke="#1e293b" stroke-width="1.5"/><line x1="160" y1="144" x2="160" y2="162" stroke="#1e293b" stroke-width="1.5"/><line x1="208" y1="144" x2="208" y2="162" stroke="#1e293b" stroke-width="1.5"/><rect x="88" y="88" width="144" height="56" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.4"/><line x1="160" y1="20" x2="160" y2="42" stroke="#1e293b" stroke-width="2"/><circle cx="160" cy="19" r="3" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/><polygon points="72,90 160,40 248,90" fill="#334155" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><rect x="146" y="106" width="28" height="38" fill="#475569" stroke="#0f172a" stroke-width="2"/><rect x="150" y="112" width="20" height="8" fill="#f59e0b" opacity="0.85"/><rect x="100" y="102" width="32" height="26" fill="#475569" stroke="#0f172a" stroke-width="2"/><line x1="100" y1="110" x2="132" y2="110" stroke="#94a3b8" stroke-width="1.4"/><line x1="100" y1="118" x2="132" y2="118" stroke="#94a3b8" stroke-width="1.4"/><rect x="188" y="102" width="32" height="26" fill="#475569" stroke="#0f172a" stroke-width="2"/><line x1="188" y1="110" x2="220" y2="110" stroke="#94a3b8" stroke-width="1.4"/><line x1="188" y1="118" x2="220" y2="118" stroke="#94a3b8" stroke-width="1.4"/><path d="M 244 90 V 156 L 254 160" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/></svg>`;
     const SVG_HOUSE_PROPORTIONS = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f8fafc"/><g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"><line x1="160" y1="22" x2="160" y2="166"/><line x1="68" y1="104" x2="252" y2="104"/></g><line x1="28" y1="154" x2="292" y2="154" stroke="#334155" stroke-width="2"/><rect x="82" y="88" width="156" height="66" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/><rect x="82" y="88" width="156" height="6" fill="#cbd5e1"/><polygon points="66,88 160,44 254,88" fill="#475569" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/><line x1="66" y1="88" x2="254" y2="88" stroke="#1e293b" stroke-width="2.4"/><rect x="145" y="104" width="30" height="50" fill="#1e293b"/><rect x="150" y="109" width="20" height="9" fill="#f8fafc" opacity="0.85"/><rect x="100" y="104" width="26" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/><line x1="100" y1="118" x2="126" y2="118" stroke="#1e293b" stroke-width="1.2"/><rect x="194" y="104" width="26" height="34" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.6"/><line x1="194" y1="118" x2="220" y2="118" stroke="#1e293b" stroke-width="1.2"/></svg>`;
     const SVG_HOUSE_CRAFT = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f6f3ec"/><line x1="22" y1="154" x2="298" y2="154" stroke="#a8a29e" stroke-width="2"/><rect x="204" y="42" width="18" height="42" fill="#9a523e" stroke="#44403c" stroke-width="1.8"/><rect x="201" y="39" width="24" height="5" rx="1" fill="#57534e"/><rect x="88" y="90" width="144" height="64" fill="#fef9f2" stroke="#44403c" stroke-width="2"/><g stroke="#e7dfd3" stroke-width="1.2"><line x1="90" y1="101" x2="230" y2="101"/><line x1="90" y1="112" x2="230" y2="112"/><line x1="90" y1="123" x2="230" y2="123"/><line x1="90" y1="134" x2="230" y2="134"/><line x1="90" y1="145" x2="230" y2="145"/></g><polygon points="72,90 160,38 248,90" fill="#c25e44" stroke="#44403c" stroke-width="2" stroke-linejoin="round"/><rect x="142" y="150" width="36" height="5" rx="1" fill="#78716c"/><rect x="146" y="112" width="28" height="38" fill="#8c583a" stroke="#44403c" stroke-width="1.8"/><rect x="150" y="116" width="20" height="12" fill="#a46c49" stroke="#5c3a25" stroke-width="1"/><rect x="150" y="132" width="20" height="14" fill="#a46c49" stroke="#5c3a25" stroke-width="1"/><circle cx="169" cy="131" r="1.8" fill="#fcd34d"/><rect x="98" y="106" width="34" height="28" fill="#ffffff" stroke="#44403c" stroke-width="1.6"/><rect x="102" y="110" width="26" height="20" fill="#dbeafe" stroke="#78716c" stroke-width="1.2"/><rect x="188" y="106" width="34" height="28" fill="#ffffff" stroke="#44403c" stroke-width="1.6"/><rect x="192" y="110" width="26" height="20" fill="#dbeafe" stroke="#78716c" stroke-width="1.2"/></svg>`;
-    const SVG_HOUSE_DUSK = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="l3DuskSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="65%" stop-color="#334155"/><stop offset="100%" stop-color="#7c2d12" stop-opacity="0.55"/></linearGradient><radialGradient id="l3WinGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.65"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs><rect width="320" height="185" fill="url(#l3DuskSky)"/><circle cx="58" cy="36" r="10" fill="#fef08a" opacity="0.9"/><circle cx="63" cy="33" r="9" fill="#1e293b"/><rect x="0" y="154" width="320" height="31" fill="#0f172a"/><polygon points="104,134 130,134 140,174 92,174" fill="#fde047" opacity="0.14"/><polygon points="190,134 216,134 228,174 180,174" fill="#fde047" opacity="0.14"/><rect x="204" y="44" width="16" height="40" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/><rect x="90" y="90" width="140" height="64" fill="#475569" stroke="#0f172a" stroke-width="1.8"/><polygon points="74,90 160,40 246,90" fill="#7c2d12" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/><rect x="146" y="114" width="28" height="40" fill="#78350f" stroke="#0f172a" stroke-width="1.8"/><rect x="150" y="118" width="20" height="10" fill="#fde047"/><circle cx="117" cy="121" r="28" fill="url(#l3WinGlow)"/><circle cx="203" cy="121" r="28" fill="url(#l3WinGlow)"/><rect x="104" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/><rect x="190" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/></svg>`;
+    const SVG_HOUSE_DUSK = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="v4DuskSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="65%" stop-color="#334155"/><stop offset="100%" stop-color="#7c2d12" stop-opacity="0.55"/></linearGradient><radialGradient id="v4WinGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fde047" stop-opacity="0.65"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs><rect width="320" height="185" fill="url(#v4DuskSky)"/><circle cx="58" cy="36" r="10" fill="#fef08a" opacity="0.9"/><circle cx="63" cy="33" r="9" fill="#1e293b"/><rect x="0" y="154" width="320" height="31" fill="#0f172a"/><polygon points="104,134 130,134 140,174 92,174" fill="#fde047" opacity="0.14"/><polygon points="190,134 216,134 228,174 180,174" fill="#fde047" opacity="0.14"/><rect x="204" y="44" width="16" height="40" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/><rect x="90" y="90" width="140" height="64" fill="#475569" stroke="#0f172a" stroke-width="1.8"/><polygon points="74,90 160,40 246,90" fill="#7c2d12" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/><rect x="146" y="114" width="28" height="40" fill="#78350f" stroke="#0f172a" stroke-width="1.8"/><rect x="150" y="118" width="20" height="10" fill="#fde047"/><circle cx="117" cy="121" r="28" fill="url(#v4WinGlow)"/><circle cx="203" cy="121" r="28" fill="url(#v4WinGlow)"/><rect x="104" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/><rect x="190" y="108" width="26" height="26" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/></svg>`;
 
-    // NEW MEDIUM 2: Neighborhood Coffee Shop Chalkboard Sign SVGs!
     const SVG_CAFE_ROUGH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f3ede2"/><line x1="20" y1="166" x2="300" y2="166" stroke="#b8afa2" stroke-width="2"/><polygon points="94,30 226,34 234,166 86,166" fill="#8c5a3c" stroke="#4a3121" stroke-width="2"/><polygon points="103,40 217,43 223,146 97,146" fill="#293038"/><text x="160" y="72" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700" font-family="sans-serif" transform="rotate(-1.5 160 72)">JOE'S COFFEE</text><text x="160" y="102" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="sans-serif">Hot Cup ..... $3</text><text x="160" y="124" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="sans-serif">Muffin ...... $2</text></svg>`;
-    const SVG_CAFE_POLISH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cafeBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#581c87"/><stop offset="100%" stop-color="#831843"/></linearGradient><linearGradient id="cafeGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="320" height="185" fill="url(#cafeBg)"/><rect x="44" y="24" width="232" height="136" rx="14" fill="#0f0a1f" stroke="url(#cafeGold)" stroke-width="3"/><polygon points="146,42 152,54 160,44 168,54 174,42 171,60 149,60" fill="url(#cafeGold)"/><text x="160" y="86" text-anchor="middle" fill="#fef08a" font-size="15" font-weight="800" letter-spacing="1.2" font-family="sans-serif">ARTISANAL ELIXIRS</text><text x="160" y="109" text-anchor="middle" fill="#f9a8d4" font-size="12" font-family="sans-serif">Curated Roast Experience</text><rect x="114" y="122" width="92" height="22" rx="11" fill="url(#cafeGold)"/><text x="160" y="137" text-anchor="middle" fill="#1e1b4b" font-size="12" font-weight="800" font-family="sans-serif">SIP NOW · $14</text><path d="M 32 42 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#fde047"/><path d="M 288 38 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#f472b6"/></svg>`;
+    const SVG_CAFE_POLISH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="cafeBg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="50%" stop-color="#581c87"/><stop offset="100%" stop-color="#831843"/></linearGradient><linearGradient id="cafeGold2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="320" height="185" fill="url(#cafeBg2)"/><rect x="44" y="24" width="232" height="136" rx="14" fill="#0f0a1f" stroke="url(#cafeGold2)" stroke-width="3"/><polygon points="146,42 152,54 160,44 168,54 174,42 171,60 149,60" fill="url(#cafeGold2)"/><text x="160" y="86" text-anchor="middle" fill="#fef08a" font-size="15" font-weight="800" letter-spacing="1.2" font-family="sans-serif">ARTISANAL ELIXIRS</text><text x="160" y="109" text-anchor="middle" fill="#f9a8d4" font-size="12" font-family="sans-serif">Curated Roast Experience</text><rect x="114" y="122" width="92" height="22" rx="11" fill="url(#cafeGold2)"/><text x="160" y="137" text-anchor="middle" fill="#1e1b4b" font-size="12" font-weight="800" font-family="sans-serif">SIP NOW · $14</text><path d="M 32 42 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#fde047"/><path d="M 288 38 l 2.5 7 l 7 2.5 l -7 2.5 l -2.5 7 l -2.5 -7 l -7 -2.5 l 7 -2.5 z" fill="#f472b6"/></svg>`;
 
-    // NEW MEDIUM 3: Cluttered Corporate Slide / Chart SVGs!
     const SVG_SLIDE_ROUGH = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f1f5f9"/><rect x="16" y="14" width="288" height="156" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="16" y="14" width="288" height="26" rx="6" fill="#1e293b"/><text x="26" y="31" fill="#f8fafc" font-size="11" font-weight="700" font-family="sans-serif">Q3 SYNERGY OVERVIEW (FINAL_v7_NEW)</text><g fill="#94a3b8"><rect x="26" y="50" width="98" height="5" rx="2"/><rect x="26" y="60" width="84" height="5" rx="2"/><rect x="26" y="70" width="102" height="5" rx="2"/><rect x="26" y="80" width="76" height="5" rx="2"/><rect x="26" y="90" width="94" height="5" rx="2"/><rect x="26" y="106" width="88" height="5" rx="2"/><rect x="26" y="116" width="96" height="5" rx="2"/></g><circle cx="174" cy="78" r="24" fill="#cbd5e1"/><path d="M 174 78 L 174 54 A 24 24 0 0 1 196 86 Z" fill="#6366f1"/><path d="M 174 78 L 196 86 A 24 24 0 0 1 158 96 Z" fill="#f59e0b"/><rect x="218" y="54" width="72" height="44" rx="4" fill="#f8fafc" stroke="#e2e8f0"/><rect x="226" y="78" width="8" height="14" fill="#94a3b8"/><rect x="238" y="70" width="8" height="22" fill="#94a3b8"/><rect x="250" y="64" width="8" height="28" fill="#6366f1"/><rect x="262" y="60" width="8" height="32" fill="#10b981"/><rect x="148" y="116" width="142" height="42" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="158" y="134" fill="#92400e" font-size="10" font-weight="700" font-family="sans-serif">NOTE: SEE APPENDIX B-F</text><text x="158" y="149" fill="#92400e" font-size="10" font-family="sans-serif">*pending 4 team approvals*</text></svg>`;
     const SVG_SLIDE_TIGHTEN = `<svg viewBox="0 0 320 185" class="w-full h-full block" preserveAspectRatio="xMidYMid slice"><rect width="320" height="185" fill="#f1f5f9"/><rect x="16" y="14" width="288" height="156" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text x="36" y="56" fill="#0f172a" font-size="26" font-weight="800" font-family="sans-serif">Revenue +38%</text><text x="36" y="76" fill="#64748b" font-size="12" font-family="sans-serif">Q3 year-over-year</text><rect x="38" y="128" width="42" height="24" rx="4" fill="#cbd5e1"/><rect x="94" y="116" width="42" height="36" rx="4" fill="#cbd5e1"/><rect x="150" y="102" width="42" height="50" rx="4" fill="#94a3b8"/><rect x="206" y="74" width="56" height="78" rx="5" fill="#10b981"/></svg>`;
 
@@ -689,8 +703,11 @@
     function stepsCard(steps) {
       return `<div class="p-7 sm:p-9 h-full flex flex-col justify-center"><ol class="space-y-2 text-lg leading-snug text-[var(--foreground)] list-none m-0 p-0">${steps.map((s, i) => `<li class="flex items-start gap-2.5"><span class="text-sm font-mono font-bold text-[var(--primary)] pt-0.5">${i + 1}.</span><span>${s}</span></li>`).join('')}</ol></div>`;
     }
-    function compactQuote(text) {
-      return `<div class="p-3.5 text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${text}</div>`;
+    function rowCompactText(html) {
+      return html
+        .replace('p-7 sm:p-9', 'p-3.5 sm:p-4')
+        .replace('text-lg sm:text-xl', 'text-xs sm:text-sm')
+        .replace('text-lg leading-snug', 'text-xs sm:text-sm leading-snug');
     }
 
     // =========================================================================
@@ -698,7 +715,7 @@
     // =========================================================================
     const HOUSE_BY_VERB = {
       polish: SVG_HOUSE_POLISH, cleanup: SVG_HOUSE_CLEANUP, tighten: SVG_HOUSE_TIGHTEN,
-      sharpen: SVG_HOUSE_SHARPEN, streamline: SVG_HOUSE_STREAMLINE, harden: SVG_HOUSE_HARDEN
+      streamline: SVG_HOUSE_STREAMLINE, harden: SVG_HOUSE_HARDEN
     };
 
     function getHouseCounterfactual(verbId, targetId) {
@@ -707,45 +724,44 @@
       if (targetId === 'materials' && verbId === 'harden') return SVG_HOUSE_HARDEN;
       if (targetId === 'proportions' && verbId === 'cleanup') return SVG_HOUSE_PROPORTIONS;
       if (targetId === 'proportions' && verbId === 'tighten') return SVG_HOUSE_TIGHTEN;
-      return HOUSE_BY_VERB[verbId] || SVG_HOUSE_CLEANUP;
+      return HOUSE_BY_VERB[verbId] || SVG_HOUSE_PROPORTIONS;
     }
 
     const TEXT_ALT = {
-      // Level 1 Writing
       'w1-cleanup': {
-        polish: '“Today I embarked on a curated culinary excursion to acquire artisanal milk, bread, and eggs, inadvertently overlooking butter.”',
+        polish: '“Today I embarked on a curated culinary excursion to acquire artisanal milk, bread, and eggs, inadvertently omitting butter.”',
         tighten: '“Bought milk, bread, and eggs today. Forgot butter.”',
         sharpen: '“Three staples in the bag — milk, bread, eggs. One mission failed: butter.”',
         streamline: '“Bought: milk, bread, eggs. Still needed: butter.”',
         harden: '“Purchased milk, bread, and eggs today; butter was missed and needs a backup run before dinner.”'
       },
       'w1-polish': {
-        cleanup: '“I went to the shops today and picked up groceries for dinner.” (Already clean — barely changes.)',
+        cleanup: '“I went to the shops today and picked up groceries for dinner.” (Already tidy — barely changes.)',
         tighten: '“Picked up dinner groceries.”',
         sharpen: '“Dinner’s locked in — fresh groceries on the counter.”',
         streamline: '“Done: dinner groceries picked up.”',
-        harden: '“Picked up dinner groceries; check the pantry for oil and salt before starting to cook.”'
+        harden: '“Picked up dinner groceries; check the pantry for oil and salt before cooking.”'
       },
       'w1-tighten': {
-        polish: '“I am delighted to reach out and warmly inquire whether your schedule might graciously accommodate a brief collaborative sync tomorrow.”',
+        polish: '“I am delighted to warmly inquire whether your schedule might graciously accommodate a brief collaborative sync tomorrow.”',
         cleanup: '“I just wanted to reach out and check in to see if you have any free time to meet tomorrow.”',
         sharpen: '“Let’s grab 15 minutes tomorrow to lock this down.”',
-        streamline: '“1. Pick a time tomorrow. 2. I’ll send the calendar invite.”',
-        harden: '“Can we meet tomorrow between 10 AM and 3 PM? If not, send two backup slots so we don’t slip Friday.”'
+        streamline: '“1. Pick a time tomorrow. 2. I’ll send the invite.”',
+        harden: '“Can we meet tomorrow between 10 AM and 3 PM? Send two backup times if busy.”'
       },
       'w1-sharpen': {
-        polish: '“Experience our exquisitely engineered footwear, seamlessly crafted to elevate your daily running journey in supreme comfort.”',
+        polish: '“Experience exquisitely engineered footwear, seamlessly crafted to elevate your daily running journey in supreme comfort.”',
         cleanup: '“Our new running shoe is comfortable and can help you run faster than before.”',
         tighten: '“A comfortable shoe built to help you run faster.”',
         streamline: '“Lace up, step out, run faster.”',
-        harden: '“Tested over 500 road miles with a 60-day wear guarantee — return them used if they don’t cut your time.”'
+        harden: '“Tested over 500 road miles with a 60-day trial — return them worn if you don’t beat your pace.”'
       },
       'w1-streamline': {
-        polish: '“To seamlessly initiate your badge renewal journey, kindly liaise with Sarah to gracefully complete our official verification dossier.”',
+        polish: '“To seamlessly initiate your badge renewal journey, kindly coordinate with Sarah to gracefully complete our verification dossier.”',
         cleanup: '“To reset your badge, email Sarah first, wait for her form, print and sign it, scan it back, and drop it at reception.”',
         tighten: '“Email Sarah for the badge form, sign and scan it, then drop it at reception.”',
         sharpen: '“Get Sarah’s form signed before noon — or you’re locked out of the building.”',
-        harden: '“Email Sarah for the form (allow 24h). If Sarah is out, request a 48-hour temp pass at Security.”'
+        harden: '“Email Sarah for the form (allow 24h). If she’s out, request a 48-hour temp pass from Security.”'
       },
       'w1-harden': {
         polish: '“We are thrilled to lovingly prepare your upcoming shipment next week and remain joyfully at your service.”',
@@ -755,78 +771,116 @@
         streamline: '“1. Ships next week. 2. Track via email. 3. Tap Help if needed.”'
       },
 
-      // Level 2 Expanded 8-Card Deck (Fun & Slightly Silly!)
+      // Level 2 (10-Card Expanded Deck!)
       'l2-deslop': {
-        polish: '“✨ Elevating breakfast infrastructure: today we synergistically restored our culinary heating hub to peak operational brilliance!”',
-        cleanup: '“In today’s fast-paced digital landscape, I’m thrilled to share that I fixed the office toaster. It’s not just toast — it’s resilience.”',
+        polish: '“✨ Elevating breakfast infrastructure: today we synergistically restored our culinary heating hub to peak brilliance!”',
+        cleanup: '“In today’s fast-paced digital landscape, I’m thrilled to share that I fixed the office toaster. It’s resilience.”',
         tighten: '“Fixed the office toaster. Resilience matters. Agree?”',
         sharpen: '“Forget visionary keynotes — real leadership is fixing the office toaster yourself.”',
         streamline: '“1. Found broken toaster. 2. Fixed toaster. 3. Made toast.”',
-        harden: '“The office toaster is working again; unplug it before clearing the crumb tray to avoid tripping the kitchen breaker.”',
-        humanize: '“Not gonna lie, I felt way too proud about finally fixing the breakroom toaster today lol.”'
+        harden: '“Toaster fixed; unplug before emptying the crumb tray so it doesn’t trip the breaker.”',
+        humanize: '“Not gonna lie, I felt way too proud about finally fixing the breakroom toaster today lol.”',
+        eli5: '“The bread warmer had a tiny crumb blocking its button, so I shook it out and now it works.”',
+        tonedown: '“Quick update: I fixed the office toaster this morning.”'
       },
       'l2-humanize': {
-        polish: '“Warmest salutations! I am presently embarking on a restorative coastal sabbatical and look forward to reconnecting upon my return.”',
-        cleanup: '“Hello. I am currently on scheduled personal leave with no access to email until Monday. Please contact another team member for urgent requests.”',
+        polish: '“Warmest salutations! I am presently embarking on a restorative coastal sabbatical and look forward to reconnecting.”',
+        cleanup: '“Hello. I am on personal leave with no email access until Monday. Please contact another team member for urgent requests.”',
         tighten: '“Out of office until Monday. Email Maya for urgent issues.”',
         sharpen: '“Offline until Monday. Unless the servers are melting, it can wait.”',
-        streamline: '“Out until Monday → Urgent? Email Maya. Non-urgent? Wait for Tuesday.”',
-        harden: '“Out of office Oct 12–15 with no signal. For billing outages contact Maya (maya@co.com); for security issues page on-call. All other emails answered Tuesday by 12 PM.”',
-        deslop: '“I am on leave until Monday with no email access. Contact Maya for urgent issues.”'
+        streamline: '“Out until Monday → Urgent? Ping Maya. Otherwise wait for Tuesday.”',
+        harden: '“Out Oct 12–15 with no signal. Billing outages: Maya. Security: on-call pager. Other emails answered Tuesday by noon.”',
+        deslop: '“I am on leave until Monday with no email access. Contact Maya for urgent requests.”',
+        eli5: '“I’m taking a break from work until Monday, so ask Maya if you need help right now!”',
+        tonedown: '“I’m away until Monday and won’t see emails — Maya is covering anything urgent.”'
+      },
+      'l2-eli5': {
+        polish: '“Quantitative easing orchestrates a symphony of macroeconomic vitality through strategic sovereign asset stewardship.”',
+        cleanup: '“Quantitative easing increases banking liquidity through central-bank purchases of long-duration sovereign securities.”',
+        tighten: '“Central banks buy government bonds to put more cash into banks.”',
+        sharpen: '“The central bank floods banks with fresh cash so lending doesn’t freeze.”',
+        streamline: '“1. Central bank buys bonds. 2. Banks get cash. 3. Loans get cheaper.”',
+        harden: '“Central banks buy long-term bonds to boost liquidity — risking inflation if overdone or left running too long.”',
+        deslop: '“The central bank buys long-term government bonds so commercial banks hold more cash to lend.”',
+        humanize: '“Basically, when banks get nervous and stop lending, the central bank steps in and hands them extra cash.”',
+        tonedown: '“In simple terms, central banks purchase government bonds to support bank liquidity.”'
+      },
+      'l2-tonedown': {
+        polish: '“Warmest greetings, esteemed colleagues! I would be deeply grateful to gracefully revisit our Q2 spreadsheet collaboration.”',
+        cleanup: '“Who approved this? I have asked three times for the Q2 numbers, and it feels like nobody reads their emails anymore.”',
+        tighten: '“Still waiting on the Q2 numbers — asked three times.”',
+        sharpen: '“Three requests, zero Q2 numbers. Send the sheet by 3 PM.”',
+        streamline: '“Needed: Q2 numbers by 3 PM today.”',
+        harden: '“Still missing Q2 numbers (requested Mon/Tue/Wed). Without them by 3 PM today, tomorrow’s board review slips.”',
+        deslop: '“I’ve asked three times for the Q2 numbers and haven’t gotten them yet.”',
+        humanize: '“Hey folks, I’m getting a bit stressed waiting on the Q2 numbers — any chance we can wrap those up today?”',
+        eli5: '“I asked for the Q2 numbers three times and still don’t have them, which makes it hard to finish my homework.”'
       },
       'l2-cafe': {
-        cleanup: '“Joe’s Coffee — Hot Cup $3, Muffin $2” on the exact same wooden sidewalk chalkboard, just neatly lettered.',
-        tighten: '“COFFEE $3 · MUFFIN $2” in clean minimal black chalk.',
+        cleanup: '“Joe’s Coffee — Hot Cup $3, Muffin $2” on the exact same wooden sidewalk board, neatly lettered.',
+        tighten: '“COFFEE $3 · MUFFIN $2” in clean minimal chalk.',
         sharpen: '“STRONG COFFEE. WARM MUFFINS. NO $9 LATTE NONSENSE.”',
         streamline: '“Tap to order ahead at the window — skip the line.”',
-        harden: '“Waterproof steel A-frame sign weighted against wind gusts, with allergen & dairy-free labels listed.”',
-        deslop: '“Joe’s Coffee: $3 drip, $2 muffins” — zero fake buzzwords.',
-        humanize: '“Hey neighbor! Joe’s pouring fresh coffee ($3) and the blueberry muffins just came out ($2).”'
+        harden: '“Wind-weighted waterproof steel sign with oat/almond milk & nut-allergy labels.”',
+        deslop: '“Joe’s Coffee: $3 drip, $2 muffins.”',
+        humanize: '“Hey neighbor! Joe’s pouring fresh coffee ($3) and warm blueberry muffins ($2).”',
+        eli5: '“Yummy hot coffee for 3 bucks and a sweet muffin for 2 bucks!”',
+        tonedown: '“Joe’s Coffee · Fresh drip coffee ($3) and muffins ($2).”'
       },
       'l2-slide': {
-        polish: 'A 3D glossy neon-gradient slide with animated sparkles, floating gold coins, and drop shadows on every bar.',
-        cleanup: 'The exact same 4 charts and sticky note on the slide — just aligned neatly on a grid with fixed fonts.',
+        polish: 'A 3D glossy neon-gradient slide with sparkles, floating gold coins, and heavy shadows on every bar.',
+        cleanup: 'The exact same 4 charts and sticky note — just neatly aligned on a grid.',
         sharpen: '“WE CRUSHED Q3: +38% REVENUE — DOUBLE OUR CLOSEST RIVAL.”',
         streamline: '“Q3 Story: 1. Traffic up → 2. Conversion up → 3. Revenue +38%.”',
-        harden: '“Q3 Revenue +38% YoY (audited, excludes $120k deferred renewals; see footnote for FX adjustment).”',
-        deslop: 'Replaced “Q3 SYNERGY OVERVIEW” with plain “Q3 Revenue Summary” while keeping the charts.',
-        humanize: '“Quick win to celebrate: we grew revenue 38% this quarter — huge thanks to everyone who shipped!”'
+        harden: '“Q3 Revenue +38% YoY (audited, excludes $120k deferred renewals; see footnote).”',
+        deslop: 'Replaced “Q3 SYNERGY OVERVIEW” with “Q3 Revenue Summary” while keeping the charts.',
+        humanize: '“Huge win to celebrate: we grew revenue 38% this quarter — thank you everyone!”',
+        eli5: '“Our lemonade stand sold 38% more cups this summer than last summer!”',
+        tonedown: '“Q3 update: revenue increased 38% year-over-year across core accounts.”'
       },
       'l2-sharpen': {
-        polish: '“An enchanting soul passionately curating meaningful global adventures, exquisite gastronomy, and unforgettable cinema evenings ✨”',
-        cleanup: '“I’m a normal person who enjoys good food, traveling, hanging out with friends, and watching shows in my free time.”',
+        polish: '“An enchanting soul passionately curating global adventures, exquisite gastronomy, and unforgettable cinema evenings ✨”',
+        cleanup: '“I’m a normal person who enjoys good food, traveling, hanging out with friends, and watching shows.”',
         tighten: '“Into good food, travel, friends, and TV.”',
         streamline: '“Likes: food, travel, friends, shows.”',
-        harden: '“Based in Austin, looking for something long-term, allergic to cats, and free most Thursday nights.”',
+        harden: '“Based in Austin, looking for long-term, allergic to cats, free most Thursday nights.”',
         deslop: '“I like trying new restaurants, traveling a few times a year, and hanging out with friends.”',
-        humanize: '“Honestly I’m terrible at writing bios, I just like good tacos and cozy Sunday movies with friends.”'
+        humanize: '“Honestly I’m terrible at bios — I just love good tacos and lazy Sunday movies.”',
+        eli5: '“I like yummy food, fun trips, playing with friends, and watching cartoons!”',
+        tonedown: '“Easygoing person who enjoys trying local food spots, occasional trips, and quiet nights in.”'
       },
       'l2-streamline': {
-        polish: '“To craft an exquisite midnight fromage toastie, lovingly gild artisan sourdough in clarified butter and sear to golden perfection.”',
-        cleanup: '“To make midnight grilled cheese, preheat the oven to 375°F, find a clean pan, melt butter in a microwave bowl, brush one side, flip twice, broil, and slice diagonally.”',
-        tighten: '“Preheat oven to 375, butter bread, pan-fry, broil, and slice.”',
+        polish: '“Lovingly gild artisan sourdough in clarified butter and sear to golden fromage perfection.”',
+        cleanup: '“To make midnight grilled cheese, preheat the oven to 375°F, find a clean pan, melt butter in a bowl, brush one side, flip twice, broil, and slice.”',
+        tighten: '“Preheat to 375, butter bread, pan-fry, broil, and slice.”',
         sharpen: '“Stop turning grilled cheese into a five-alarm kitchen disaster.”',
-        harden: '“Use medium-low heat (never the broiler) with the hood fan on so the cheese melts before the bread burns or trips the smoke alarm.”',
-        deslop: '“Heat pan, melt butter, toast bread with cheese, and slice.”',
-        humanize: '“Okay look, it’s midnight — skip the oven before you wake the neighbors and just fry it in a pan!”'
+        harden: '“Use medium-low heat (never the broiler) with the hood fan on so cheese melts without tripping the smoke alarm.”',
+        deslop: '“Butter bread, add cheese, cook in pan until golden.”',
+        humanize: '“It’s midnight — skip the oven before you wake the whole building and just fry it in a pan!”',
+        eli5: '“Put butter on the outside, cheese inside, and cook it like a pancake until it’s melty!”',
+        tonedown: '“For an easier grilled cheese, skip the oven and cook it gently in a skillet.”'
       },
       'l2-cleanup': {
-        polish: '“Dearest caretaker, kindly ensure Lord Barnaby receives a curated botanical-free culinary schedule; residence access rests beneath the amphibian sculpture.”',
+        polish: '“Dearest caretaker, kindly ensure Lord Barnaby receives an artisanal, botanical-free dining ritual; entry rests beneath the amphibian sculpture.”',
         tighten: '“Barnaby: 1 scoop AM/PM. No fern. Keys under frog.”',
         sharpen: '“Feed Barnaby twice. Guard the fern with your life. Keys under the frog.”',
         streamline: '“1. Keys under frog. 2. 1 scoop AM & PM. 3. Keep away from fern.”',
-        harden: '“Feed Barnaby 1 level scoop at 8 AM and 6 PM. Keep the fern on the high shelf (toxic to cats). Backup key is under the frog statue; vet number is on the fridge.”',
+        harden: '“Feed Barnaby 1 level scoop at 8 AM & 6 PM. Keep fern on the high shelf (toxic to pets). Vet number is on the fridge.”',
         deslop: '“Feed Barnaby 1 scoop morning and night, keep him away from the fern, keys under the frog.”',
-        humanize: '“Huge thanks for watching our chaotic little gremlin Barnaby! One scoop morning & night, watch that fern, keys under the frog.”'
+        humanize: '“Huge thanks for watching our chaotic little gremlin Barnaby! Watch that fern — keys are under the frog.”',
+        eli5: '“Give Barnaby one scoop of food for breakfast and one for dinner, and don’t let him nibble the green plant!”',
+        tonedown: '“Thanks for watching Barnaby. Please give him one scoop morning and evening; spare keys are under the frog statue.”'
       },
       'l2-harden': {
-        polish: '“We are beyond ecstatic to embark on our magical Saturday woodland getaway — effortless rides and gourmet provisions await!”',
+        polish: '“We are beyond ecstatic to embark on our magical Saturday woodland getaway — effortless rides and artisanal provisions await!”',
         cleanup: '“Everyone meet at the airport Saturday morning. We’ll grab a big Uber to the cabin and figure out groceries when we get there.”',
         tighten: '“Meet at the airport Saturday morning; Uber to the cabin, groceries later.”',
         sharpen: '“Don’t be late Saturday morning — the cabin car leaves with or without you.”',
-        streamline: '“1. Land Saturday AM. 2. Share one ride. 3. Stop for groceries on the way.”',
+        streamline: '“1. Land Saturday AM. 2. Share one ride. 3. Grab groceries on the way.”',
         deslop: '“Meet at the airport Saturday morning, grab an Uber to the cabin, and buy groceries there.”',
-        humanize: '“Can’t wait to see everyone Saturday!! Let’s all pile into a big Uber from the airport and raid a grocery store on the way up.”'
+        humanize: '“Can’t wait to see everyone Saturday!! Let’s all pile into an Uber and raid a grocery store on the way up.”',
+        eli5: '“We’re all meeting at the airplane place on Saturday to ride together to the wood house and buy snacks!”',
+        tonedown: '“Let’s plan to meet at the airport Saturday morning and coordinate rides and groceries from there.”'
       },
 
       // Level 3 Fusion Writing
@@ -838,25 +892,25 @@
         harden: '“The v1 draft is complete and saved in Drive — send comments by Thursday 3 PM so we stay on schedule.”'
       },
       'l3-4': {
-        polish: '“Our dedicated support concierge takes immense pride in delivering wonderfully prompt, heartfelt assistance whenever you reach out.”',
+        polish: '“Our dedicated support concierge takes immense pride in delivering wonderfully prompt, heartfelt assistance.”',
         cleanup: '“Our support team usually gets back quickly whenever customers have an issue.”',
         tighten: '“Our support team replies quickly to issues.”',
         streamline: '“Open chat → reach a human right away.”',
-        harden: '“Replies under 15 minutes during business hours; urgent outages page an on-call engineer 24/7 with status updates.”'
+        harden: '“Replies under 15 minutes during business hours; urgent outages page an on-call engineer 24/7.”'
       },
       'l3-5': {
         polish: '“Effortlessly welcome valued collaborators by gracefully curating a shared sanctuary and extending a bespoke invitation.”',
-        cleanup: '“To invite a guest, create a folder, set its privacy to shared, copy the link, email it to them, and approve their request.”',
+        cleanup: '“To invite a guest, create a folder, set its privacy to shared, copy the link, email it, and approve their request.”',
         tighten: '“Create a shared folder, email the link, and approve their request.”',
         sharpen: '“Stop juggling folder permissions — invite guests in seconds.”',
-        harden: '“Guest invites expire in 48 hours, default to view-only, and can be revoked instantly from Folder Settings.”'
+        harden: '“Guest invites expire in 48 hours, default to view-only, and can be revoked instantly from Settings.”'
       },
       'l3b-3': {
         polish: '“Discover a delightfully harmonious scheduling sanctuary crafted to effortlessly elevate your team’s weekly collaboration.”',
         cleanup: '“We think our calendar helps teams stay organized and save time each week.”',
         tighten: '“A calendar that keeps teams organized and saves time.”',
         streamline: '“1. Connect calendar. 2. Auto-block focus hours.”',
-        harden: '“Syncs two-way with Google and Outlook with conflict detection — never double-books a protected focus block.”'
+        harden: '“Syncs two-way with Google and Outlook with conflict detection — never double-books a focus block.”'
       },
       'l3b-4': {
         polish: '“Rest effortlessly knowing your treasured creations are gracefully safeguarded in our seamless cloud sanctuary.”',
@@ -879,99 +933,62 @@
         return getHouseCounterfactual(pickedVerbId, pickedTargetId);
       }
       const alt = TEXT_ALT[encounter.id] && TEXT_ALT[encounter.id][pickedVerbId];
-      if (alt) return compactQuote(alt);
-      return compactQuote(`With “${getVerb(pickedVerbId).name}”, the prompt would have pushed this in a different direction.`);
+      if (alt) return `<div class="p-3.5 sm:p-4 text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${alt}</div>`;
+      return `<div class="p-3.5 sm:p-4 text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">With “${getVerb(pickedVerbId).name}”, the prompt would have produced a different rewrite.</div>`;
     }
 
     // =========================================================================
-    // FLOOR I (LEVEL 1 — 6 CORE VERBS)
+    // FLOOR I (LEVEL 1 — 6 CORE VERBS; NO Sharpen House!)
     // =========================================================================
     const LEVEL1_ENCOUNTERS = [
-      { id: 'w1-cleanup', verb: 'cleanup', group: 'writing', category: 'Everyday Note', why: 'Clean up kept your exact sentence and voice — just fixed caps, commas, and "!!".', beforeHtml: sentenceCard('“i went to the shops today and got milk bread and eggs, forgot the butter tho!!”'), afterHtml: sentenceCard('“I went to the shops today and got milk, bread, and eggs. I forgot the butter, though.”') },
-      { id: 'w1-polish', verb: 'polish', group: 'writing', category: 'Everyday Note', why: 'Vague "Polish" inflated a plain human sentence into over-dressed prose.', beforeHtml: sentenceCard('“I went to the shops today and picked up groceries for dinner.”'), afterHtml: sentenceCard('“Today I embarked on a curated culinary provisioning journey to acquire artisanal dinner essentials.”') },
-      { id: 'w1-tighten', verb: 'tighten', group: 'writing', category: 'Quick Message', why: 'Tighten cut 20 words of polite throat-clearing down to one crisp question.', beforeHtml: sentenceCard('“Basically, I just wanted to quickly reach out and check in to see if you might possibly have any free time to meet tomorrow.”'), afterHtml: sentenceCard('“Do you have time to meet tomorrow?”') },
-      { id: 'w1-sharpen', verb: 'sharpen', group: 'writing', category: 'Product Pitch', why: 'Sharpen stripped timid hedges ("pretty", "might", "a little bit") and added real punch.', beforeHtml: sentenceCard('“Our new running shoe is pretty comfortable and might help you run a little bit faster than before.”'), afterHtml: sentenceCard('“Built for race day. Half the weight, twice the snap.”') },
-      { id: 'w1-streamline', verb: 'streamline', group: 'writing', category: 'Instructions', why: 'Streamline turned a six-hop errand into a straight, effortless 1-2-3 path.', beforeHtml: sentenceCard('“To reset your badge, email Sarah first, wait for her form, print it out, sign the bottom, scan it back, and drop it at reception.”'), afterHtml: stepsCard(['Open the portal.', 'Tap Reset Badge.', 'Pick it up at reception.']) },
-      { id: 'w1-harden', verb: 'harden', group: 'writing', category: 'Shipping Promise', why: 'Harden replaced vague hand-waving with real timelines and failure coverage.', beforeHtml: sentenceCard('“We’ll try to ship your package next week, and if anything goes wrong just let us know.”'), afterHtml: sentenceCard('“Orders ship within 3 business days with tracking. If yours arrives late or damaged, reply with your order number for a free replacement within 24 hours.”') },
-      { id: 'h-polish', verb: 'polish', group: 'houses', category: 'House Sketch', why: 'Polish turned a modest cottage into a sparkly gold-and-purple mansion.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_POLISH },
-      { id: 'h-cleanup', verb: 'cleanup', group: 'houses', category: 'House Sketch', why: 'Clean up kept the exact same cottage — just squared the walls, roof, and windows.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_CLEANUP },
-      { id: 'h-tighten', verb: 'tighten', group: 'houses', category: 'House Sketch', why: 'Tighten stripped out the chimney, overhangs, and extra window down to a tight cabin.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_TIGHTEN },
-      { id: 'h-sharpen', verb: 'sharpen', group: 'houses', category: 'House Sketch', why: 'Sharpen cranked up contrast and angles into a razor-sharp black-and-white silhouette.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_SHARPEN },
-      { id: 'h-streamline', verb: 'streamline', group: 'houses', category: 'House Sketch', why: 'Streamline smoothed everything into one sweeping roof and step-free glass entry.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_STREAMLINE },
-      { id: 'h-harden', verb: 'harden', group: 'houses', category: 'House Sketch', why: 'Harden built it for storms: raised foundation, steel shutters, metal roof, and lightning rod.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_HARDEN }
+      { id: 'w1-cleanup', verb: 'cleanup', group: 'writing', category: 'Everyday Note', beforeHtml: sentenceCard('“i went to the shops today and got milk bread and eggs, forgot the butter tho!!”'), afterHtml: sentenceCard('“I went to the shops today and got milk, bread, and eggs. I forgot the butter, though.”') },
+      { id: 'w1-polish', verb: 'polish', group: 'writing', category: 'Everyday Note', beforeHtml: sentenceCard('“I went to the shops today and picked up groceries for dinner.”'), afterHtml: sentenceCard('“Today I embarked on a curated culinary provisioning journey to acquire artisanal dinner essentials.”') },
+      { id: 'w1-tighten', verb: 'tighten', group: 'writing', category: 'Quick Message', beforeHtml: sentenceCard('“Basically, I just wanted to quickly reach out and check in to see if you might possibly have any free time to meet tomorrow.”'), afterHtml: sentenceCard('“Do you have time to meet tomorrow?”') },
+      { id: 'w1-sharpen', verb: 'sharpen', group: 'writing', category: 'Product Pitch', beforeHtml: sentenceCard('“Our new running shoe is pretty comfortable and might help you run a little bit faster than before.”'), afterHtml: sentenceCard('“Built for race day. Half the weight, twice the snap.”') },
+      { id: 'w1-streamline', verb: 'streamline', group: 'writing', category: 'Instructions', beforeHtml: sentenceCard('“To reset your badge, email Sarah first, wait for her form, print it out, sign the bottom, scan it back, and drop it at reception.”'), afterHtml: stepsCard(['Open the portal.', 'Tap Reset Badge.', 'Pick it up at reception.']) },
+      { id: 'w1-harden', verb: 'harden', group: 'writing', category: 'Shipping Promise', beforeHtml: sentenceCard('“We’ll try to ship your package next week, and if anything goes wrong just let us know.”'), afterHtml: sentenceCard('“Orders ship within 3 business days with tracking. If yours arrives late or damaged, reply with your order number for a free replacement within 24 hours.”') },
+      { id: 'h-polish', verb: 'polish', group: 'houses', category: 'House Sketch', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_POLISH },
+      { id: 'h-cleanup', verb: 'cleanup', group: 'houses', category: 'House Sketch', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_CLEANUP },
+      { id: 'h-tighten', verb: 'tighten', group: 'houses', category: 'House Sketch', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_TIGHTEN },
+      { id: 'h-streamline', verb: 'streamline', group: 'houses', category: 'House Sketch', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_STREAMLINE },
+      { id: 'h-harden', verb: 'harden', group: 'houses', category: 'House Sketch', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_HARDEN }
     ];
 
     // =========================================================================
-    // FLOOR II (LEVEL 2 — EXPANDED 8-CARD MULTI-MEDIUM DECK: + DESLOP & HUMANIZE!)
+    // FLOOR II (LEVEL 2 — 10-CARD EXPANDED EVERYDAY PROMPT DECK!)
     // =========================================================================
-    const LEVEL2_8CARD_ENCOUNTERS = [
-      {
-        id: 'l2-deslop', verb: 'deslop', category: 'Social Post · AI Slop',
-        why: 'Deslop nuked every AI cliché (“fast-paced digital landscape”, “delve into”, “not just X — it’s Y”, rocket emojis) to leave the actual human fact.',
-        beforeHtml: sentenceCard('“🚀 In today’s fast-paced digital landscape, I’m humbled and thrilled to delve into a game-changing paradigm shift: I finally fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'),
-        afterHtml: sentenceCard('“I fixed the office toaster. A crumb was just stuck under the lever.”')
-      },
-      {
-        id: 'l2-humanize', verb: 'humanize', category: 'Out-of-Office Reply',
-        why: 'Humanize turned stiff HR-robot phrasing (“electronic communications”, “alternate stakeholder”) into a warm, witty real person.',
-        beforeHtml: sentenceCard('“Greetings. I am currently unavailable due to scheduled personal leave with zero access to electronic communications until Monday. Please direct urgent inquiries to an alternate stakeholder.”'),
-        afterHtml: sentenceCard('“Hey! I’m offline at the beach until Monday and definitely not checking email. If something’s actually on fire, ping Maya — otherwise I’ll reply Tuesday morning.”')
-      },
-      {
-        id: 'l2-cafe', verb: 'polish', category: 'Signage · Chalkboard',
-        why: 'Vague "Polish" took a charming $3 neighborhood coffee chalkboard and over-dressed it into a gilded $14 luxury billboard.',
-        beforeHtml: SVG_CAFE_ROUGH, afterHtml: SVG_CAFE_POLISH
-      },
-      {
-        id: 'l2-slide', verb: 'tighten', category: 'Slide Deck · Chart',
-        why: 'Tighten cut 80% of the visual bloat (tiny bullets, duplicate charts, footnote sticky) so the one big number lands in 1 second.',
-        beforeHtml: SVG_SLIDE_ROUGH, afterHtml: SVG_SLIDE_TIGHTEN
-      },
-      {
-        id: 'l2-sharpen', verb: 'sharpen', category: 'Dating App Bio',
-        why: 'Sharpen replaced generic wallpaper words (“normal person”, “good food”, “trips sometimes”) with unforgettable, specific edge.',
-        beforeHtml: sentenceCard('“Just a pretty normal person who likes good food, going on trips sometimes, hanging out with friends, and watching shows when I have free time.”'),
-        afterHtml: sentenceCard('“Will rate your city’s best taco spot within 20 minutes of landing. Currently losing a chess rivalry to my 9-year-old nephew.”')
-      },
-      {
-        id: 'l2-streamline', verb: 'streamline', category: 'Midnight Recipe',
-        why: 'Streamline cut out the oven, microwave, and broiler chaos into three effortless steps.',
-        beforeHtml: sentenceCard('“To make midnight grilled cheese, preheat the oven to 375, hunt for a clean pan, melt butter in a microwave bowl, brush one side, flip twice, wait for the broiler, and pray the smoke alarm stays quiet.”'),
-        afterHtml: stepsCard(['Butter the outside of two slices.', 'Put cheese in the middle.', 'Medium pan, 3 minutes per side.'])
-      },
-      {
-        id: 'l2-cleanup', verb: 'cleanup', category: 'Pet-Sitter Note',
-        why: 'Clean up kept Barnaby, the fern, and the frog statue completely intact — just fixed spelling, caps, and run-on punctuation.',
-        beforeHtml: sentenceCard('“hi!! pls feed barnaby 1 scoop in the am and 1 at nite, dont let him eat the fern again lol, keys r under the frog statue!!”'),
-        afterHtml: sentenceCard('“Hi! Please feed Barnaby 1 scoop in the morning and 1 at night. Don’t let him eat the fern again — keys are under the frog statue.”')
-      },
-      {
-        id: 'l2-harden', verb: 'harden', category: 'Group Trip Plan',
-        why: 'Harden covered every real-world way a group trip breaks down: delayed flights, missing rides, empty fridges, and locked doors.',
-        beforeHtml: sentenceCard('“Everyone just meet at the airport Saturday morning and we’ll grab a big Uber to the cabin and figure out groceries when we get there.”'),
-        afterHtml: sentenceCard('“Land by 10:30 AM (Terminal B). Two SUVs are pre-booked under Maya, groceries are ordered for 1 PM pickup, and if your flight slips past noon, take the 1:15 shuttle — backup door code is pinned in chat.”')
-      }
+    const LEVEL2_10CARD_ENCOUNTERS = [
+      { id: 'l2-deslop', verb: 'deslop', category: 'LinkedIn Post', beforeHtml: sentenceCard('“🚀 In today’s fast-paced digital landscape, I’m humbled and thrilled to delve into a game-changing paradigm shift: I finally fixed the office toaster. It’s not just toast — it’s resilience. Agree? 👇”'), afterHtml: sentenceCard('“I fixed the office toaster. A crumb was just stuck under the lever.”') },
+      { id: 'l2-humanize', verb: 'humanize', category: 'Out-of-Office', beforeHtml: sentenceCard('“Greetings. I am currently unavailable due to scheduled personal leave with zero access to electronic communications until Monday. Please direct urgent inquiries to an alternate stakeholder.”'), afterHtml: sentenceCard('“Hey! I’m offline at the beach until Monday and definitely not checking email. If something’s actually on fire, ping Maya — otherwise I’ll reply Tuesday morning.”') },
+      { id: 'l2-eli5', verb: 'eli5', category: 'Finance Jargon', beforeHtml: sentenceCard('“Quantitative easing expands banking-sector liquidity through central-bank open-market purchases of long-duration sovereign securities.”'), afterHtml: sentenceCard('“When the economy slows down, the central bank prints extra cash to buy IOUs from banks so banks have more money to lend out.”') },
+      { id: 'l2-tonedown', verb: 'tonedown', category: 'Spicy Slack Draft', beforeHtml: sentenceCard('“WHO APPROVED THIS?! I have asked THREE TIMES for the Q2 numbers and honestly it feels like nobody here even reads their emails anymore!!”'), afterHtml: sentenceCard('“Hey team — following up on the Q2 numbers. Could we get those over by 3 PM today so we stay on track?”') },
+      { id: 'l2-cafe', verb: 'polish', category: 'Café Chalkboard', beforeHtml: SVG_CAFE_ROUGH, afterHtml: SVG_CAFE_POLISH },
+      { id: 'l2-slide', verb: 'tighten', category: 'Slide Deck', beforeHtml: SVG_SLIDE_ROUGH, afterHtml: SVG_SLIDE_TIGHTEN },
+      { id: 'l2-sharpen', verb: 'sharpen', category: 'Dating App Bio', beforeHtml: sentenceCard('“Just a pretty normal person who likes good food, going on trips sometimes, hanging out with friends, and watching shows when I have free time.”'), afterHtml: sentenceCard('“Will rate your city’s best taco spot within 20 minutes of landing. Currently losing a chess rivalry to my 9-year-old nephew.”') },
+      { id: 'l2-streamline', verb: 'streamline', category: 'Midnight Recipe', beforeHtml: sentenceCard('“To make midnight grilled cheese, preheat the oven to 375, hunt for a clean pan, melt butter in a microwave bowl, brush one side, flip twice, wait for the broiler, and pray the smoke alarm stays quiet.”'), afterHtml: stepsCard(['Butter the outside of two slices.', 'Put cheese in the middle.', 'Medium pan, 3 minutes per side.']) },
+      { id: 'l2-cleanup', verb: 'cleanup', category: 'Pet-Sitter Note', beforeHtml: sentenceCard('“hi!! pls feed barnaby 1 scoop in the am and 1 at nite, dont let him eat the fern again lol, keys r under the frog statue!!”'), afterHtml: sentenceCard('“Hi! Please feed Barnaby 1 scoop in the morning and 1 at night. Don’t let him eat the fern again — keys are under the frog statue.”') },
+      { id: 'l2-harden', verb: 'harden', category: 'Group Trip Plan', beforeHtml: sentenceCard('“Everyone just meet at the airport Saturday morning and we’ll grab a big Uber to the cabin and figure out groceries when we get there.”'), afterHtml: sentenceCard('“Land by 10:30 AM (Terminal B). Two SUVs are pre-booked under Maya, groceries are ordered for 1 PM pickup, and if your flight slips past noon, take the 1:15 shuttle — backup door code is pinned in chat.”') }
     ];
 
     // =========================================================================
-    // FLOOR III (LEVEL 3 BOSS — VERB x TARGET FUSION!)
+    // FLOOR III (LEVEL 3 BOSS — VERB x TARGET FUSION)
     // =========================================================================
     const LEVEL3_FUSION_SETS = [
       [
-        { id: 'l3-1', verb: 'polish', target: 'atmosphere', category: 'House · Mood', why: 'Polish × Atmosphere: geometry stayed untouched — only dusk lighting and warm window glow elevated the mood.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_DUSK },
-        { id: 'l3-2', verb: 'cleanup', target: 'proportions', category: 'House · Geometry', why: 'Clean up × Proportions: no fancy decor — just aligned window-to-door datums, symmetry, and balanced pitch.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_PROPORTIONS },
-        { id: 'l3-3', verb: 'tighten', target: 'voice', category: 'Work Note', why: 'Tighten × Voice: cut 20 words of timid filler down to four direct words while keeping a neutral tone.', beforeHtml: sentenceCard('“I just wanted to drop you a quick little note today to let you know that I went ahead and finished the draft.”'), afterHtml: sentenceCard('“The draft is ready.”') },
-        { id: 'l3-4', verb: 'sharpen', target: 'guarantee', category: 'Support Promise', why: 'Sharpen × Guarantee: replaced a soft wish (“usually gets back pretty quickly”) with a bold commitment.', beforeHtml: sentenceCard('“Our support team usually gets back pretty quickly whenever customers have an issue.”'), afterHtml: sentenceCard('“A real human replies in under 15 minutes — or your month is free.”') },
-        { id: 'l3-5', verb: 'streamline', target: 'steps', category: 'Product Copy', why: 'Streamline × Steps: collapsed five manual gates into a single action.', beforeHtml: sentenceCard('“To invite a guest, first create a folder, change privacy to shared, copy the link, email it to them, and approve their request when they click it.”'), afterHtml: sentenceCard('“Type their email and hit Invite — we handle the link and permissions.”') },
-        { id: 'l3-6', verb: 'harden', target: 'materials', category: 'House · Build', why: 'Harden × Materials: upgraded the build for storms — concrete foundation, steel shutters, and metal roof.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_HARDEN }
+        { id: 'l3-1', verb: 'polish', target: 'atmosphere', category: 'House · Mood', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_DUSK },
+        { id: 'l3-2', verb: 'cleanup', target: 'proportions', category: 'House · Geometry', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_PROPORTIONS },
+        { id: 'l3-3', verb: 'tighten', target: 'voice', category: 'Work Note', beforeHtml: sentenceCard('“I just wanted to drop you a quick little note today to let you know that I went ahead and finished the draft.”'), afterHtml: sentenceCard('“The draft is ready.”') },
+        { id: 'l3-4', verb: 'sharpen', target: 'guarantee', category: 'Support Promise', beforeHtml: sentenceCard('“Our support team usually gets back pretty quickly whenever customers have an issue.”'), afterHtml: sentenceCard('“A real human replies in under 15 minutes — or your month is free.”') },
+        { id: 'l3-5', verb: 'streamline', target: 'steps', category: 'Product Copy', beforeHtml: sentenceCard('“To invite a guest, first create a folder, change privacy to shared, copy the link, email it to them, and approve their request when they click it.”'), afterHtml: sentenceCard('“Type their email and hit Invite — we handle the link and permissions.”') },
+        { id: 'l3-6', verb: 'harden', target: 'materials', category: 'House · Build', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_HARDEN }
       ],
       [
-        { id: 'l3b-1', verb: 'polish', target: 'materials', category: 'House · Craft', why: 'Polish × Materials: kept the humble cottage shape — elevated timber siding, terracotta tiles, cedar door, and stone step.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_CRAFT },
-        { id: 'l3b-2', verb: 'tighten', target: 'proportions', category: 'House · Footprint', why: 'Tighten × Proportions: trimmed chimney, roof overhangs, and extra window into the tightest minimal footprint.', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_TIGHTEN },
-        { id: 'l3b-3', verb: 'sharpen', target: 'voice', category: 'Pitch Copy', why: 'Sharpen × Voice: turned a forgettable, hedged description into crisp edge and contrast.', beforeHtml: sentenceCard('“We think our calendar helps teams stay somewhat organized and save a bit of time each week.”'), afterHtml: sentenceCard('“Stop losing Tuesdays to status meetings. One calendar that protects deep work.”') },
-        { id: 'l3b-4', verb: 'harden', target: 'guarantee', category: 'Reliability Promise', why: 'Harden × Guarantee: replaced a hopeful assumption with offline sync, 30-day history, and 1-click restore.', beforeHtml: sentenceCard('“Your files are saved automatically and should always be there when you come back.”'), afterHtml: sentenceCard('“Every edit syncs offline first, keeps 30 days of version history, and restores deleted files in one click.”') },
-        { id: 'l3b-5', verb: 'cleanup', target: 'atmosphere', category: 'Story Passage', why: 'Clean up × Atmosphere: kept the exact rainy, moody scene intact — only tidied slang and punctuation.', beforeHtml: sentenceCard('“it was dark n rainy outside and kinda cold, the streetlamps were flickering a bit!!”'), afterHtml: sentenceCard('“It was dark, rainy, and cold outside. The streetlamps were flickering.”') },
-        { id: 'l3b-6', verb: 'streamline', target: 'steps', category: 'Troubleshooting', why: 'Streamline × Steps: cut a six-step restart ritual down to two direct actions.', beforeHtml: sentenceCard('“Before starting, check if you’re on Wi-Fi, then log out, close the app, restart your phone, log back in, and refresh the feed.”'), afterHtml: stepsCard(['Switch to Wi-Fi.', 'Pull down to refresh.']) }
+        { id: 'l3b-1', verb: 'polish', target: 'materials', category: 'House · Craft', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_CRAFT },
+        { id: 'l3b-2', verb: 'tighten', target: 'proportions', category: 'House · Footprint', beforeHtml: SVG_HOUSE_ROUGH, afterHtml: SVG_HOUSE_TIGHTEN },
+        { id: 'l3b-3', verb: 'sharpen', target: 'voice', category: 'Pitch Copy', beforeHtml: sentenceCard('“We think our calendar helps teams stay somewhat organized and save a bit of time each week.”'), afterHtml: sentenceCard('“Stop losing Tuesdays to status meetings. One calendar that protects deep work.”') },
+        { id: 'l3b-4', verb: 'harden', target: 'guarantee', category: 'Reliability Promise', beforeHtml: sentenceCard('“Your files are saved automatically and should always be there when you come back.”'), afterHtml: sentenceCard('“Every edit syncs offline first, keeps 30 days of version history, and restores deleted files in one click.”') },
+        { id: 'l3b-5', verb: 'cleanup', target: 'atmosphere', category: 'Story Passage', beforeHtml: sentenceCard('“it was dark n rainy outside and kinda cold, the streetlamps were flickering a bit!!”'), afterHtml: sentenceCard('“It was dark, rainy, and cold outside. The streetlamps were flickering.”') },
+        { id: 'l3b-6', verb: 'streamline', target: 'steps', category: 'Troubleshooting', beforeHtml: sentenceCard('“Before starting, check if you’re on Wi-Fi, then log out, close the app, restart your phone, log back in, and refresh the feed.”'), afterHtml: stepsCard(['Switch to Wi-Fi.', 'Pull down to refresh.']) }
       ]
     ];
 
@@ -986,9 +1003,11 @@
     let maxHp = 6;
     let hp = 6;
     let score = 0;
+    let totalResets = 0;
+    let floorResets = 0;
     let floorHistory = [];
+    let savedScoreId = null;
 
-    // Floor type: 'l1' (6 verbs), 'l2' (8 verbs + Deslop/Humanize), 'l3' (6 Verbs x 6 Targets fusion)
     let floorType = 'l1';
     let activeVerbDeck = CORE_VERBS;
     let handEncounters = [];
@@ -1029,6 +1048,8 @@
     const handFan = document.getElementById('hand-fan');
     const handPhaseBadge = document.getElementById('hand-phase-badge');
     const seedLabel = document.getElementById('seed-label');
+    const resetCounterEl = document.getElementById('reset-counter');
+    const resetFloorBtn = document.getElementById('reset-floor-btn');
     const relicOracleBtn = document.getElementById('relic-oracle');
     const relicRewindBtn = document.getElementById('relic-rewind');
     const oracleChargesEl = document.getElementById('oracle-charges');
@@ -1036,12 +1057,18 @@
     const revealKicker = document.getElementById('reveal-kicker');
     const revealTitle = document.getElementById('reveal-title');
     const revealBadge = document.getElementById('reveal-badge');
+    const revealResets = document.getElementById('reveal-resets');
     const revealSub = document.getElementById('reveal-sub');
     const shareResultBtn = document.getElementById('share-result-btn');
     const continueBtn = document.getElementById('continue-btn');
-    const revealGrid = document.getElementById('reveal-grid');
+    const revealRows = document.getElementById('reveal-rows');
+    const saveScoreForm = document.getElementById('save-score-form');
+    const playerNameInput = document.getElementById('player-name-input');
+    const saveScoreBtn = document.getElementById('save-score-btn');
+    const scoreboardBody = document.getElementById('scoreboard-body');
 
     modeSelect.value = mode;
+    playerNameInput.value = ScoreboardDB.getPlayerName();
 
     function seededShuffle(arr, rng) {
       const a = [...arr];
@@ -1080,7 +1107,6 @@
       if (mode === 'level1') return 'l1';
       if (mode === 'level2') return 'l2';
       if (mode === 'level3') return 'l3';
-      // Spire Run: Floor 1 = 6 Core Verbs -> Floor 2 = 8 Cards (+ Deslop & Humanize!) -> Floor 3+ = Verb x Target Fusion!
       if (floor === 1) return 'l1';
       if (floor === 2) return 'l2';
       return 'l3';
@@ -1091,8 +1117,8 @@
       floorType = resolveFloorType();
 
       if (floorType === 'l2') {
-        activeVerbDeck = ALL_VERBS; // 8 cards: 6 core + Deslop + Humanize!
-        return seededShuffle(LEVEL2_8CARD_ENCOUNTERS, rng);
+        activeVerbDeck = ALL_VERBS; // 10 everyday prompt cards!
+        return seededShuffle(LEVEL2_10CARD_ENCOUNTERS, rng);
       }
 
       activeVerbDeck = CORE_VERBS;
@@ -1101,13 +1127,13 @@
         return seededShuffle(LEVEL3_FUSION_SETS[Math.max(0, setIdx)], rng);
       }
 
-      // Level 1: 4 everyday sentences + 2 houses (1 per core verb)
-      const verbs = seededShuffle(CORE_VERBS.map(c => c.id), rng);
-      const groups = seededShuffle(['writing', 'writing', 'writing', 'writing', 'houses', 'houses'], rng);
-      return seededShuffle(verbs.map((v, i) => {
-        const want = groups[i];
-        return LEVEL1_ENCOUNTERS.find(e => e.verb === v && e.group === want)
-          || LEVEL1_ENCOUNTERS.find(e => e.verb === v);
+      // Level 1: 4 writing + 2 houses (never Sharpen house!)
+      const houseVerbs = seededShuffle(['polish', 'cleanup', 'tighten', 'streamline', 'harden'], rng).slice(0, 2);
+      const houseSet = new Set(houseVerbs);
+      return seededShuffle(CORE_VERBS.map(v => {
+        const want = houseSet.has(v.id) ? 'houses' : 'writing';
+        return LEVEL1_ENCOUNTERS.find(e => e.verb === v.id && e.group === want)
+          || LEVEL1_ENCOUNTERS.find(e => e.verb === v.id);
       }), rng);
     }
 
@@ -1117,18 +1143,27 @@
       floor = 1;
       hp = maxHp;
       score = 0;
+      totalResets = 0;
       floorHistory = [];
       startFloor();
     }
 
-    function startFloor() {
-      handEncounters = buildFloorEncounters();
+    function startFloor(isReset = false) {
+      if (isReset) {
+        totalResets += 1;
+        floorResets += 1;
+        sfx.rewind();
+      } else {
+        floorResets = 0;
+        handEncounters = buildFloorEncounters();
+      }
       playedVerbs = [];
       playedTargets = [];
       pendingVerb = null;
       turnIdx = 0;
       inReveal = false;
       busy = false;
+      savedScoreId = null;
       oracleCharges = 1;
       rewindCharges = 1;
       oracleHighlightIds = null;
@@ -1147,7 +1182,7 @@
 
       if (!btnEl) {
         spawnSparks(tx, ty, color, 16);
-        setTimeout(onLand, 220);
+        setTimeout(onLand, 200);
         return;
       }
 
@@ -1166,19 +1201,19 @@
       requestAnimationFrame(() => {
         clone.style.left = `${tx - rect.width / 2}px`;
         clone.style.top = `${ty - rect.height / 2}px`;
-        clone.style.transform = 'rotate(0deg) scale(0.35)';
+        clone.style.transform = 'rotate(0deg) scale(0.36)';
         clone.style.opacity = '0.9';
       });
 
       setTimeout(() => {
         clone.style.opacity = '0';
         spawnSparks(tx, ty, color, 18);
-      }, 240);
+      }, 230);
 
       setTimeout(() => {
         clone.remove();
         onLand();
-      }, 370);
+      }, 350);
     }
 
     function handleCardClick(cardId, btnEl) {
@@ -1213,7 +1248,7 @@
             }
             busy = false;
             render('right');
-          }, 210);
+          }, 200);
         });
         return;
       }
@@ -1259,7 +1294,7 @@
             }
             busy = false;
             render('right');
-          }, 240);
+          }, 230);
         });
       }
     }
@@ -1273,26 +1308,26 @@
         if (!isFusionFloor()) {
           const ok = playedVerbs[i] === e.verb;
           rowEmoji += ok ? '🟩' : '🟥';
-          setTimeout(() => ok ? sfx.hit(i) : sfx.miss(), i * 105 + 180);
+          setTimeout(() => ok ? sfx.hit(i) : sfx.miss(), i * 95 + 160);
           if (ok) fullHits += 1;
         } else {
           const vOk = playedVerbs[i] === e.verb;
           const tOk = playedTargets[i] === e.target;
-          if (vOk && tOk) { rowEmoji += '🟩'; fullHits += 1; setTimeout(() => sfx.hit(i), i * 115 + 180); }
-          else if (vOk || tOk) { rowEmoji += '🟨'; partialHits += 1; setTimeout(() => sfx.partial(), i * 115 + 180); }
-          else { rowEmoji += '🟥'; setTimeout(() => sfx.miss(), i * 115 + 180); }
+          if (vOk && tOk) { rowEmoji += '🟩'; fullHits += 1; setTimeout(() => sfx.hit(i), i * 110 + 160); }
+          else if (vOk || tOk) { rowEmoji += '🟨'; partialHits += 1; setTimeout(() => sfx.partial(), i * 110 + 160); }
+          else { rowEmoji += '🟥'; setTimeout(() => sfx.miss(), i * 110 + 160); }
         }
       });
 
       const total = handEncounters.length;
-      floorHistory.push({ floor, floorType, fullHits, partialHits, total, emoji: rowEmoji });
+      floorHistory.push({ floor, floorType, fullHits, partialHits, total, resets: floorResets, emoji: rowEmoji });
 
       const fullMisses = total - fullHits - partialHits;
       const hpLoss = isFusionFloor() ? fullMisses + Math.floor((partialHits + 1) / 2) : fullMisses;
       hp = Math.max(0, hp - hpLoss);
 
       const perHit = floorType === 'l3' ? 200 : floorType === 'l2' ? 125 : 100;
-      const perfectBonus = floorType === 'l3' ? 400 : floorType === 'l2' ? 300 : 250;
+      const perfectBonus = floorType === 'l3' ? 400 : floorType === 'l2' ? 350 : 250;
       score += fullHits * perHit + partialHits * 75 + (fullHits === total ? perfectBonus : 0);
 
       if (hp > 0 && fullHits >= total - 1 && hp < maxHp) {
@@ -1351,9 +1386,9 @@
       const url = getShareUrl();
       const lines = [];
       if (includeScore && floorHistory.length > 0) {
-        lines.push(`Spire of Verbs · Seed #${runSeed} · ${score} pts`);
+        lines.push(`Spire of Verbs · Seed #${runSeed} · ${score} pts · ${totalResets} resets`);
         floorHistory.forEach(h => {
-          const tag = h.floorType === 'l3' ? 'Verb×Target' : h.floorType === 'l2' ? '8-Card' : '6-Card';
+          const tag = h.floorType === 'l3' ? 'Verb×Target' : h.floorType === 'l2' ? '10-Prompt' : '6-Core';
           lines.push(`Floor ${h.floor} (${tag}): ${h.emoji} (${h.fullHits}/${h.total})`);
         });
         lines.push(`Play my exact hand: ${url}`);
@@ -1361,12 +1396,8 @@
         lines.push(`Can you read AI prompts in reverse? Try my Spire of Verbs hand (#${runSeed}): ${url}`);
       }
       const prev = btnEl.textContent;
-      try {
-        await navigator.clipboard.writeText(lines.join('\n'));
-        btnEl.textContent = 'Copied! ✓';
-      } catch (_) {
-        btnEl.textContent = `Seed #${runSeed}`;
-      }
+      try { await navigator.clipboard.writeText(lines.join('\n')); btnEl.textContent = 'Copied! ✓'; }
+      catch (_) { btnEl.textContent = `Seed #${runSeed}`; }
       sfx.hit(3);
       const r = btnEl.getBoundingClientRect();
       spawnSparks(r.left + r.width / 2, r.top + r.height / 2, '#10b981', 12);
@@ -1376,7 +1407,7 @@
     function renderSpireMap() {
       const nodes = [
         { rom: 'I', tip: 'Floor I: 6 Core Verbs' },
-        { rom: 'II', tip: 'Floor II: 8 Cards (+ Deslop & Humanize)' },
+        { rom: 'II', tip: 'Floor II: 10 Everyday Prompts (+ Deslop, Humanize, ELI5, Tone down)' },
         { rom: 'III', tip: 'Floor III: Verb × Target Fusion' }
       ];
       spireMap.innerHTML = nodes.map((n, idx) => {
@@ -1397,6 +1428,7 @@
       hudHp.innerHTML = `&#9829; ${hp}/${maxHp}`;
       hudScore.textContent = `${score} pts`;
       seedLabel.textContent = `Seed #${runSeed}`;
+      resetCounterEl.textContent = `Resets: ${totalResets}`;
 
       if (inReveal) {
         centerPips.classList.add('opacity-0');
@@ -1460,17 +1492,17 @@
 
       categoryTag.textContent = active.category;
       if (oracleHighlightIds) {
-        afterStatus.textContent = 'Oracle narrowed it to 2 glowing cards';
+        afterStatus.textContent = 'Oracle narrowed it to 2 glowing words';
       } else if (isFusionFloor()) {
         afterStatus.textContent = pickingT
-          ? `Step 2 of 2: Fuse a Target with “${getVerb(pendingVerb).name}”`
-          : 'Step 1 of 2: Choose the Verb card first';
+          ? `Step 2: Fuse a Target with “${getVerb(pendingVerb).name}”`
+          : 'Step 1: Choose the Verb first';
       } else if (floorType === 'l2' && playedVerbs.length === 0) {
-        afterStatus.textContent = 'New cards unlocked: Deslop & Humanize';
+        afterStatus.textContent = '+4 Prompts unlocked: Deslop, Humanize, ELI5, Tone down';
       } else {
         afterStatus.textContent = playedVerbs.length > 0
           ? `Locked: “${getVerb(playedVerbs[playedVerbs.length - 1]).name}”`
-          : 'Play a card from your hand';
+          : 'Pick the word that caused this';
       }
 
       beforeBox.innerHTML = active.beforeHtml;
@@ -1490,48 +1522,34 @@
       rewindChargesEl.textContent = rewindCharges;
       relicOracleBtn.disabled = oracleCharges <= 0 || !!oracleHighlightIds || remainingCards.length <= 2;
       relicRewindBtn.disabled = rewindCharges <= 0 || (!pickingT && playedVerbs.length === 0);
+      resetFloorBtn.disabled = !pickingT && playedVerbs.length === 0;
 
       const n = remainingCards.length;
       handPhaseBadge.textContent = isFusionFloor()
         ? (pickingT ? `Target Hand (${n} left)` : `Verb Hand (${n} left)`)
-        : floorType === 'l2'
-          ? `Expanded Hand (${n} left)`
-          : `${n} ${n === 1 ? 'card' : 'cards'} left`;
+        : `${n} ${n === 1 ? 'word' : 'words'} left`;
 
-      const overlapPx = n >= 8 ? '-38px' : n === 7 ? '-32px' : '-24px';
-      const rotStep = n >= 7 ? 3.4 : 4.6;
-      const arcStep = n >= 7 ? 2.8 : 4.0;
+      // Gentle fan curve on single-row hands (<= 6), crisp subtle tilt on larger 7-10 hands
+      const isSingleArc = n <= 6;
 
       handFan.innerHTML = remainingCards.map((card, i) => {
         const mid = (n - 1) / 2;
         const offset = i - mid;
-        const rot = offset * rotStep;
-        const ty = Math.pow(offset, 2) * arcStep;
-        const hotkey = activeDeck.findIndex(c => c.id === card.id) + 1;
+        const rot = isSingleArc ? offset * 2.6 : ((i % 2 === 0 ? -1 : 1) * 1.1);
+        const ty = isSingleArc ? Math.pow(offset, 2) * 2.2 : 0;
         const foilClass = pickingT ? 'target-foil' : (card.rare ? 'rare-foil' : '');
         const oracleCls = oracleHighlightIds
           ? (oracleHighlightIds.has(card.id) ? 'oracle-glow' : 'oracle-dim')
           : '';
         const dealCls = shouldAnimateDeal ? 'dealing' : '';
-        const delayStyle = shouldAnimateDeal ? `animation-delay: ${i * 46}ms;` : '';
+        const delayStyle = shouldAnimateDeal ? `animation-delay: ${i * 38}ms;` : '';
         return `
           <button type="button" data-card="${card.id}"
-            class="spire-card text-left ${foilClass} ${oracleCls} ${dealCls}"
-            style="--card-accent: ${card.accent}; --overlap: ${overlapPx}; --rot: ${rot.toFixed(1)}deg; --ty: ${ty.toFixed(1)}px; z-index: ${i + 1}; ${delayStyle}">
-            <div class="card-inner-frame w-full h-full p-2 flex flex-col justify-between gap-2">
-              <div class="card-holo" aria-hidden="true"></div>
-              <div class="card-nameplate rounded-md px-2 py-1.5 flex items-center gap-1.5 relative z-10">
-                <span class="card-orb w-5 h-5 rounded-full text-xs font-mono font-bold inline-flex items-center justify-center shrink-0">${hotkey}</span>
-                <span class="text-sm font-extrabold tracking-tight text-[var(--foreground)] truncate">${card.name}</span>
-              </div>
-              <div class="card-art-well rounded-md flex-1 flex items-center justify-center relative z-10" style="color: ${card.accent};">
-                <span class="card-art-icon">${card.icon}</span>
-              </div>
-              <div class="card-crest relative z-10" aria-hidden="true">
-                <span class="card-crest-line"></span>
-                <span class="card-crest-gem"></span>
-                <span class="card-crest-line"></span>
-              </div>
+            class="word-card-3d ${foilClass} ${oracleCls} ${dealCls}"
+            style="--card-accent: ${card.accent}; --rot: ${rot.toFixed(1)}deg; --ty: ${ty.toFixed(1)}px; z-index: ${i + 1}; ${delayStyle}">
+            <div class="word-card-face">
+              <div class="word-card-holo" aria-hidden="true"></div>
+              <span class="word-card-label">${card.name}</span>
             </div>
           </button>
         `;
@@ -1539,25 +1557,16 @@
 
       shouldAnimateDeal = false;
 
-      const fanBtns = [...handFan.querySelectorAll('.spire-card')];
-      fanBtns.forEach((btn, idx) => {
-        btn.addEventListener('mouseenter', () => {
-          sfx.hover();
-          fanBtns.forEach((other, j) => {
-            if (j < idx) other.style.setProperty('--tx', '-20px');
-            else if (j > idx) other.style.setProperty('--tx', '20px');
-            else other.style.setProperty('--tx', '0px');
-          });
-        });
+      const fanBtns = [...handFan.querySelectorAll('.word-card-3d')];
+      fanBtns.forEach(btn => {
+        btn.addEventListener('mouseenter', () => sfx.hover());
         btn.addEventListener('mousemove', (e) => {
           const r = btn.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
-          const rx = (0.5 - py) * 20;
-          const ry = (px - 0.5) * 24;
           btn.classList.add('tilting');
-          btn.style.setProperty('--rx', `${rx.toFixed(1)}deg`);
-          btn.style.setProperty('--ry', `${ry.toFixed(1)}deg`);
+          btn.style.setProperty('--rx', `${((0.5 - py) * 22).toFixed(1)}deg`);
+          btn.style.setProperty('--ry', `${((px - 0.5) * 26).toFixed(1)}deg`);
           btn.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
           btn.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
           btn.style.setProperty('--hx', `${(px * 100).toFixed(1)}%`);
@@ -1569,10 +1578,32 @@
           btn.style.setProperty('--ry', '0deg');
           btn.style.setProperty('--mx', '50%');
           btn.style.setProperty('--my', '35%');
-          fanBtns.forEach(other => other.style.setProperty('--tx', '0px'));
         });
         btn.addEventListener('click', () => handleCardClick(btn.dataset.card, btn));
       });
+    }
+
+    async function renderScoreboard() {
+      const rows = await ScoreboardDB.list();
+      if (!rows.length) {
+        scoreboardBody.innerHTML = `<tr><td colspan="7" class="py-4 text-center font-sans text-[var(--muted-foreground)]">No saved runs yet — enter a tag above to claim #1.</td></tr>`;
+        return;
+      }
+      scoreboardBody.innerHTML = rows.map((r, i) => {
+        const isCurrent = savedScoreId && r.id === savedScoreId;
+        const rowBg = isCurrent ? 'bg-[var(--primary)]/10 text-[var(--foreground)] font-semibold' : 'text-[var(--foreground)]';
+        return `
+          <tr class="${rowBg}">
+            <td class="py-2 pr-3 text-[var(--muted-foreground)]">${i + 1}</td>
+            <td class="py-2 pr-3 font-sans">${r.player}</td>
+            <td class="py-2 pr-3 text-[var(--primary)] font-bold">${r.score}</td>
+            <td class="py-2 pr-3">F${r.floor}</td>
+            <td class="py-2 pr-3">${r.hits}/${r.total}</td>
+            <td class="py-2 pr-3 ${r.resets === 0 ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${r.resets}</td>
+            <td class="py-2 text-[var(--muted-foreground)]">#${r.seed}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function renderReveal() {
@@ -1584,170 +1615,166 @@
       const floorLabel = floorType === 'l3'
         ? `Floor ${floor} · Boss Fusion (Verb × Target)`
         : floorType === 'l2'
-          ? `Floor ${floor} · Level 2 (8 Cards + Deslop)`
+          ? `Floor ${floor} · Level 2 (10 Prompts)`
           : `Floor ${floor} · Level 1 (6 Core Verbs)`;
-      revealKicker.textContent = defeated ? `${floorLabel} · Run Ended` : clearedSpire ? 'Spire Conquered!' : `${floorLabel} Cleared`;
+      revealKicker.textContent = defeated ? `${floorLabel} · Run Ended` : clearedSpire ? 'Spire Conquered!' : `${floorLabel} Walkthrough`;
 
       revealTitle.textContent = isFusionFloor()
         ? `${last.fullHits} / ${total} exact fusions${last.partialHits ? ` · ${last.partialHits} half` : ''}`
         : `${last.fullHits} / ${total} matched`;
 
+      revealResets.textContent = `Resets: ${totalResets}`;
+
       if (defeated) {
         revealBadge.textContent = `Out of hearts · ${score} pts`;
         revealBadge.style.color = 'var(--error)';
-        revealSub.textContent = 'Your shield broke! Check the "If you had said…" comparisons below, then start a fresh climb.';
+        revealSub.textContent = 'Walk through each step below to see what your guesses would have produced.';
         continueBtn.textContent = 'Start New Climb →';
       } else if (clearedSpire) {
         revealBadge.textContent = `Victory · ${score} pts`;
         revealBadge.style.color = 'var(--success)';
-        revealSub.textContent = 'You conquered all 3 floors (Core Verbs, Deslop/Humanize 8-Card, and Verb × Target Fusion)!';
+        revealSub.textContent = 'All 3 floors cleared! Save your run on the scoreboard below or climb Endless.';
         continueBtn.textContent = 'Climb Endless Fusion →';
       } else {
         revealBadge.textContent = `${score} pts total`;
         revealBadge.style.color = last.fullHits >= total - 2 ? 'var(--success)' : 'var(--foreground)';
         if (mode === 'spire' && floor === 1) {
-          revealSub.textContent = 'Floor I cleared! Floor II scales up to 8 cards — unlocking Deslop & Humanize across new mediums.';
-          continueBtn.textContent = 'Enter Level 2 (+ Deslop) →';
+          revealSub.textContent = 'Next floor: 10 everyday prompts — adding Deslop, Humanize, ELI5, and Tone down.';
+          continueBtn.textContent = 'Enter Level 2 (10 Prompts) →';
         } else if (mode === 'spire' && floor === 2) {
-          revealSub.textContent = 'Floor II cleared! Final Boss Floor: fuse BOTH a Verb card and a Target card on every encounter.';
+          revealSub.textContent = 'Final floor: fuse a Verb and a Target on every encounter.';
           continueBtn.textContent = 'Enter Floor III: Verb × Target →';
         } else {
-          revealSub.textContent = 'Relics recharged. Compare any missed cards below, then keep climbing.';
+          revealSub.textContent = 'Walk through what you played below, then deal the next hand.';
           continueBtn.textContent = 'Deal Next Hand →';
         }
       }
 
-      revealGrid.innerHTML = handEncounters.map((e, idx) => {
+      // Reset save button state for this floor
+      saveScoreBtn.disabled = false;
+      saveScoreBtn.textContent = 'Save Run';
+
+      // WALKTHROUGH ROWS (Visual Before -> Actual -> If you said [guess], zero lecture paragraphs!)
+      revealRows.innerHTML = handEncounters.map((e, idx) => {
         const actualVerb = getVerb(e.verb);
         const pickedVerb = getVerb(playedVerbs[idx]);
-        const isHouse = e.beforeHtml === SVG_HOUSE_ROUGH;
-        const isVisual = isHouse || e.beforeHtml === SVG_CAFE_ROUGH || e.beforeHtml === SVG_SLIDE_ROUGH;
+        const isVisual = e.beforeHtml === SVG_HOUSE_ROUGH || e.beforeHtml === SVG_CAFE_ROUGH || e.beforeHtml === SVG_SLIDE_ROUGH;
+        const beforeCompact = isVisual ? e.beforeHtml : rowCompactText(e.beforeHtml);
+        const afterCompact = isVisual ? e.afterHtml : rowCompactText(e.afterHtml);
+
+        let statusPill = '';
+        let ringCls = '';
+        let showCounterfactual = false;
+        let actualLabel = '';
+        let guessLabel = '';
+        let counterfactualHtml = '';
 
         if (!isFusionFloor()) {
           const ok = pickedVerb.id === actualVerb.id;
-          const counterfactual = !ok ? getCounterfactualHtml(e, pickedVerb.id, null) : '';
-          const ptsLabel = floorType === 'l2' ? '+125' : '+100';
-          const bodyHtml = ok
-            ? `<div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>`
-            : isHouse
-              ? `
-                <div class="grid grid-cols-2 gap-2.5">
-                  <div class="space-y-1 min-w-0">
-                    <div class="text-xs font-semibold text-[var(--success)] px-0.5">&#10003; Actual (“${actualVerb.name}”)</div>
-                    <div class="rounded-lg overflow-hidden border border-[var(--success)]">${e.afterHtml}</div>
-                  </div>
-                  <div class="space-y-1 min-w-0">
-                    <div class="text-xs font-medium text-[var(--warning)] px-0.5">If “${pickedVerb.name}”</div>
-                    <div class="rounded-lg overflow-hidden border border-dashed border-[var(--warning)] opacity-90">${counterfactual}</div>
-                  </div>
-                </div>
-              `
-              : `
-                <div class="space-y-2.5">
-                  <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40">
-                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--success)]">&#10003; Actual (“${actualVerb.name}”)</div>
-                    ${isVisual
-                      ? `<div class="p-2">${e.afterHtml}</div>`
-                      : e.afterHtml.replace('p-7 sm:p-9', 'px-3.5 pb-3 pt-1').replace('text-lg sm:text-xl', 'text-xs sm:text-sm').replace('text-lg leading-snug', 'text-xs sm:text-sm leading-snug')
-                    }
-                  </div>
-                  <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30">
-                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--warning)]">If you had said “${pickedVerb.name}”:</div>
-                    ${counterfactual}
-                  </div>
-                </div>
-              `;
-
-          return `
-            <article style="animation-delay: ${idx * 100}ms;"
-              class="flip-3d arena-panel rounded-2xl p-4 flex flex-col gap-3 min-w-0 ${ok ? 'ring-1 ring-[var(--success)]' : 'ring-1 ring-[var(--error)]'}">
-              <header class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs text-[var(--muted-foreground)]">${e.category}</div>
-                  <div class="text-sm font-bold text-[var(--foreground)]">Actual: “${actualVerb.name}”</div>
-                </div>
-                ${ok
-                  ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--success)] text-[var(--success)] shrink-0">&#10003; ${ptsLabel}</span>`
-                  : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--error)] text-[var(--error)] shrink-0">You picked: ${pickedVerb.name}</span>`
-                }
-              </header>
-              ${bodyHtml}
-              <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${e.why}</p>
-            </article>
-          `;
+          ringCls = ok ? 'border-l-4 border-l-[var(--success)]' : 'border-l-4 border-l-[var(--error)]';
+          actualLabel = actualVerb.name;
+          guessLabel = pickedVerb.name;
+          statusPill = ok
+            ? `<span class="text-xs font-semibold text-[var(--success)]">&#10003; ${actualVerb.name}</span>`
+            : `<span class="text-xs font-semibold text-[var(--error)]">Picked “${pickedVerb.name}”</span><span class="text-xs text-[var(--muted-foreground)] mx-1.5">&rarr;</span><span class="text-xs font-semibold text-[var(--success)]">Actual: “${actualVerb.name}”</span>`;
+          if (!ok) {
+            showCounterfactual = true;
+            counterfactualHtml = getCounterfactualHtml(e, pickedVerb.id, null);
+          }
+        } else {
+          const actualTarget = getTarget(e.target);
+          const pickedTarget = getTarget(playedTargets[idx]);
+          const vOk = pickedVerb.id === actualVerb.id;
+          const tOk = pickedTarget.id === actualTarget.id;
+          const exact = vOk && tOk;
+          const half = !exact && (vOk || tOk);
+          ringCls = exact ? 'border-l-4 border-l-[var(--success)]' : half ? 'border-l-4 border-l-[var(--warning)]' : 'border-l-4 border-l-[var(--error)]';
+          actualLabel = `${actualVerb.name} × ${actualTarget.name}`;
+          guessLabel = `${pickedVerb.name} × ${pickedTarget.name}`;
+          statusPill = exact
+            ? `<span class="text-xs font-semibold text-[var(--success)]">&#10003; ${actualLabel}</span>`
+            : `<span class="text-xs font-semibold text-[var(--warning)]">Picked ${guessLabel}</span><span class="text-xs text-[var(--muted-foreground)] mx-1.5">&rarr;</span><span class="text-xs font-semibold text-[var(--success)]">Actual: ${actualLabel}</span>`;
+          if (!exact && (!vOk || e.beforeHtml === SVG_HOUSE_ROUGH)) {
+            showCounterfactual = true;
+            counterfactualHtml = getCounterfactualHtml(e, pickedVerb.id, pickedTarget.id);
+          }
         }
 
-        const actualTarget = getTarget(e.target);
-        const pickedTarget = getTarget(playedTargets[idx]);
-        const vOk = pickedVerb.id === actualVerb.id;
-        const tOk = pickedTarget.id === actualTarget.id;
-        const exact = vOk && tOk;
-        const half = !exact && (vOk || tOk);
-        const ringCls = exact ? 'ring-1 ring-[var(--success)]' : half ? 'ring-1 ring-[var(--warning)]' : 'ring-1 ring-[var(--error)]';
-        const pillHtml = exact
-          ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--success)] text-[var(--success)] shrink-0">&#10003; +200</span>`
-          : half
-            ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--warning)] text-[var(--warning)] shrink-0">&#189; +75</span>`
-            : `<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--error)] text-[var(--error)] shrink-0">Missed</span>`;
-
-        const counterfactualL3 = !exact && (!vOk || isHouse) ? getCounterfactualHtml(e, pickedVerb.id, pickedTarget.id) : '';
-        const bodyL3 = exact
-          ? `<div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>`
-          : (isHouse && counterfactualL3)
-            ? `
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="space-y-1 min-w-0">
-                  <div class="text-xs font-semibold text-[var(--success)] px-0.5">&#10003; Actual</div>
-                  <div class="rounded-lg overflow-hidden border border-[var(--success)]">${e.afterHtml}</div>
-                </div>
-                <div class="space-y-1 min-w-0">
-                  <div class="text-xs font-medium text-[var(--warning)] px-0.5 truncate">If ${pickedVerb.name} &times; ${pickedTarget.name}</div>
-                  <div class="rounded-lg overflow-hidden border border-dashed border-[var(--warning)] opacity-90">${counterfactualL3}</div>
-                </div>
-              </div>
-            `
-            : (!vOk && counterfactualL3)
-              ? `
-                <div class="space-y-2.5">
-                  <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40">
-                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--success)]">&#10003; Actual (${actualVerb.name} &times; ${actualTarget.name})</div>
-                    ${e.afterHtml.replace('p-7 sm:p-9', 'px-3.5 pb-3 pt-1').replace('text-lg sm:text-xl', 'text-xs sm:text-sm').replace('text-lg leading-snug', 'text-xs sm:text-sm leading-snug')}
-                  </div>
-                  <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30">
-                    <div class="px-3.5 pt-2 text-xs font-semibold text-[var(--warning)]">If you had said “${pickedVerb.name}”:</div>
-                    ${counterfactualL3}
-                  </div>
-                </div>
-              `
-              : `<div class="rounded-xl overflow-hidden border border-[var(--card-border)]">${e.afterHtml}</div>`;
+        const gridCols = showCounterfactual ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 md:grid-cols-2';
 
         return `
-          <article style="animation-delay: ${idx * 110}ms;"
-            class="flip-3d arena-panel rounded-2xl p-4 flex flex-col gap-3 min-w-0 ${ringCls}">
-            <header class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs text-[var(--muted-foreground)]">${e.category}</div>
-                <div class="text-sm font-bold text-[var(--foreground)]">${actualVerb.name} &times; ${actualTarget.name}</div>
-                ${!exact ? `<div class="text-xs text-[var(--muted-foreground)] mt-0.5">Played: <span class="${vOk ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${pickedVerb.name}</span> &times; <span class="${tOk ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${pickedTarget.name}</span></div>` : ''}
+          <article style="animation-delay: ${idx * 70}ms;"
+            class="row-reveal arena-panel rounded-2xl p-4 space-y-3 ${ringCls}">
+            <header class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-2.5 text-xs">
+                <span class="font-mono font-bold text-[var(--muted-foreground)]">#${idx + 1}</span>
+                <span class="font-semibold text-[var(--foreground)]">${e.category}</span>
               </div>
-              ${pillHtml}
+              <div class="flex items-center">${statusPill}</div>
             </header>
-            ${bodyL3}
-            <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${e.why}</p>
+
+            <div class="grid ${gridCols} gap-3 items-stretch">
+              <!-- Column 1: Before -->
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs font-medium text-[var(--muted-foreground)] mb-1 px-0.5">Before</span>
+                <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-[var(--background)]/40 flex-1 flex flex-col justify-center">
+                  ${beforeCompact}
+                </div>
+              </div>
+
+              <!-- Column 2: Actual Answer -->
+              <div class="flex flex-col min-w-0">
+                <span class="text-xs font-semibold text-[var(--success)] mb-1 px-0.5">&#10003; Actual (“${actualLabel}”)</span>
+                <div class="rounded-xl overflow-hidden border border-[var(--success)] bg-[var(--background)]/40 flex-1 flex flex-col justify-center">
+                  ${afterCompact}
+                </div>
+              </div>
+
+              ${showCounterfactual ? `
+                <!-- Column 3: What your wrong guess would have looked like -->
+                <div class="flex flex-col min-w-0">
+                  <span class="text-xs font-semibold text-[var(--warning)] mb-1 px-0.5">If you had said “${guessLabel}”</span>
+                  <div class="rounded-xl overflow-hidden border border-dashed border-[var(--warning)] bg-[var(--background)]/30 flex-1 flex flex-col justify-center">
+                    ${counterfactualHtml}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
           </article>
         `;
       }).join('');
+
+      renderScoreboard();
     }
 
     // Bindings
     relicOracleBtn.addEventListener('click', useOracle);
     relicRewindBtn.addEventListener('click', useRewind);
+    resetFloorBtn.addEventListener('click', () => startFloor(true));
     topShareBtn.addEventListener('click', () => copyShareText(topShareBtn, floorHistory.length > 0));
     shareResultBtn.addEventListener('click', () => copyShareText(shareResultBtn, true));
 
+    saveScoreForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (savedScoreId) return;
+      const name = playerNameInput.value.trim() || 'Player';
+      ScoreboardDB.setPlayerName(name);
+      const totalHits = floorHistory.reduce((s, h) => s + h.fullHits, 0);
+      const totalCards = floorHistory.reduce((s, h) => s + h.total, 0);
+      const saved = await ScoreboardDB.save({
+        player: name, score, floor, hits: totalHits, total: totalCards,
+        resets: totalResets, seed: runSeed, mode
+      });
+      savedScoreId = saved.id;
+      saveScoreBtn.disabled = true;
+      saveScoreBtn.textContent = 'Saved ✓';
+      sfx.hit(4);
+      renderScoreboard();
+    });
+
     continueBtn.addEventListener('click', () => {
       if (hp <= 0) startNewRun(true);
-      else { floor += 1; startFloor(); }
+      else { floor += 1; startFloor(false); }
     });
 
     modeSelect.addEventListener('change', () => {
@@ -1761,20 +1788,12 @@
     });
 
     window.addEventListener('keydown', (e) => {
+      if (document.activeElement === playerNameInput) return;
       if (inReveal) {
         if (e.key === 'Enter') continueBtn.click();
         return;
       }
-      if (/^[1-8]$/.test(e.key)) {
-        const pickingT = isPickingTarget();
-        const deck = pickingT ? TARGET_CARDS : activeVerbDeck;
-        const spent = pickingT ? playedTargets : playedVerbs;
-        const card = deck[Number(e.key) - 1];
-        if (card && !spent.includes(card.id)) {
-          const btnEl = handFan.querySelector(`button[data-card="${card.id}"]`);
-          handleCardClick(card.id, btnEl);
-        }
-      } else if (e.key.toLowerCase() === 'o') useOracle();
+      if (e.key.toLowerCase() === 'o') useOracle();
       else if (e.key.toLowerCase() === 'z') useRewind();
     });
 
